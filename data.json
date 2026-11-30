@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048119281,
+  "updatedAt": 1796048126099,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -49,7 +49,7 @@
         {
           "id": "st_1796048101332_3g8h",
           "title": "C",
-          "done": true
+          "done": false
         }
       ]
     }
