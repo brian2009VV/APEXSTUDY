@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796047929930,
+  "updatedAt": 1796048101332,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -45,12 +45,31 @@
           "id": "st_1796047810477_0",
           "title": "第一階段核心任務",
           "done": false
+        },
+        {
+          "id": "st_1796048101332_3g8h",
+          "title": "C",
+          "done": false
         }
       ]
     }
   ],
   "dailyPlans": {
-    "2026-11-30": [],
+    "2026-11-30": [
+      {
+        "id": "dt_1796048101331",
+        "title": "C",
+        "category": "學術",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "originDate": "2026-11-30",
+        "originTaskId": "dt_1796048101331",
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796048101332_3g8h"
+      }
+    ],
     "2026-11-29": [],
     "2026-12-01": [],
     "2026-12-02": [],
