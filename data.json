@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048289461,
+  "updatedAt": 1796048292611,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -59,7 +59,7 @@
         {
           "id": "st_1796048289461_pw9p",
           "title": "C",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -73,11 +73,12 @@
         "priority": "medium",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796048289461",
         "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796048289461_pw9p"
+        "subtaskId": "st_1796048289461_pw9p",
+        "completedOnDate": "2026-11-30"
       }
     ],
     "2026-11-29": [],
