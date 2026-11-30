@@ -1,9 +1,14 @@
 {
-  "updatedAt": 1796047332843,
+  "updatedAt": 1796047360501,
   "subjects": [
     {
       "id": "sub_1796047331351",
       "name": "學術",
+      "color": "crimson"
+    },
+    {
+      "id": "sub_1796047360501",
+      "name": "語言",
       "color": "crimson"
     }
   ],
