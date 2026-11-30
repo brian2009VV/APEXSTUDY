@@ -1,10 +1,15 @@
 {
-  "updatedAt": 1796047297841,
+  "updatedAt": 1796047331351,
   "subjects": [
     {
       "id": "sub_auto_ktzld",
       "name": "語文",
       "color": "zinc"
+    },
+    {
+      "id": "sub_1796047331351",
+      "name": "學術",
+      "color": "crimson"
     }
   ],
   "goals": [
