@@ -1,7 +1,14 @@
 {
-  "updatedAt": 1796044967022,
+  "updatedAt": 1796044982255,
   "goals": [],
-  "keyDates": [],
+  "keyDates": [
+    {
+      "id": "kd_1796044982255",
+      "title": "VVVV",
+      "date": "2027-01-16",
+      "tag": "核心考試"
+    }
+  ],
   "longTasks": [
     {
       "id": "lt_1796044929158",
