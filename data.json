@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046897709,
+  "updatedAt": 1796046899171,
   "subjects": [
     {
       "id": "sub_1",
@@ -43,13 +43,7 @@
     }
   ],
   "goals": [],
-  "keyDates": [
-    {
-      "id": "kd_1796046325119",
-      "title": "VVVV",
-      "date": "2026-12-07"
-    }
-  ],
+  "keyDates": [],
   "longTasks": [
     {
       "id": "lt_1796045719103",
