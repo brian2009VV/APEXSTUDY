@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046925830,
+  "updatedAt": 1796046929635,
   "subjects": [
     {
       "id": "sub_1",
@@ -114,21 +114,7 @@
         "originTaskId": "dt_1796045775259"
       }
     ],
-    "2026-11-27": [
-      {
-        "id": "dt_1796045780305",
-        "title": "VVV",
-        "category": "程式練習",
-        "priority": "medium",
-        "timeSlot": "",
-        "hours": 1,
-        "done": true,
-        "carriedToDate": "2026-11-30",
-        "completedOnDate": "2026-11-30",
-        "originDate": "2026-11-27",
-        "originTaskId": "dt_1796045780305"
-      }
-    ],
+    "2026-11-27": [],
     "2026-11-24": [],
     "2026-11-23": []
   },
