@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044929158,
+  "updatedAt": 1796044931953,
   "goals": [],
   "keyDates": [],
   "longTasks": [
@@ -39,7 +39,17 @@
         "done": false
       }
     ],
-    "2026-11-29": []
+    "2026-11-29": [
+      {
+        "id": "dt_1796044931953_m2cd",
+        "title": "[溫中文] CC",
+        "category": "語文",
+        "priority": "high",
+        "timeSlot": "待安排",
+        "hours": 1.5,
+        "done": false
+      }
+    ]
   },
   "journals": {
     "2026-11-30": {
