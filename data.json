@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045762240,
+  "updatedAt": 1796045764231,
   "subjects": [
     {
       "id": "sub_1",
@@ -94,7 +94,7 @@
         "priority": "high",
         "timeSlot": "09:00 - 10:30",
         "hours": 1.5,
-        "done": false
+        "done": true
       },
       {
         "id": "dt_1796045400858",
