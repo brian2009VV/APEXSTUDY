@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048887187,
+  "updatedAt": 1796048892639,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -73,7 +73,7 @@
     {
       "id": "lt_1796048887187",
       "title": "清華面試特訓",
-      "category": "學術",
+      "category": "其他",
       "deadline": "2027-01-16",
       "completed": false,
       "subtasks": [
