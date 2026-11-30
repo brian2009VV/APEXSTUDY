@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046371415,
+  "updatedAt": 1796046376036,
   "subjects": [
     {
       "id": "sub_1",
@@ -136,7 +136,7 @@
         "priority": "medium",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "originDate": "2026-11-24",
         "originTaskId": "dt_1796046361096"
       }
@@ -188,9 +188,8 @@
         "priority": "medium",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "carriedToDate": "2026-11-30",
-        "completedOnDate": "2026-11-30"
+        "done": false,
+        "carriedToDate": "2026-11-30"
       }
     ]
   },
