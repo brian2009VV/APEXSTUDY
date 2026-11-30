@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045775259,
+  "updatedAt": 1796045780305,
   "subjects": [
     {
       "id": "sub_1",
@@ -125,6 +125,17 @@
       {
         "id": "dt_1796045775259",
         "title": "CC",
+        "category": "程式練習",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false
+      }
+    ],
+    "2026-11-27": [
+      {
+        "id": "dt_1796045780305",
+        "title": "VVV",
         "category": "程式練習",
         "priority": "medium",
         "timeSlot": "",
