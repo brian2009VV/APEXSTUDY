@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048892639,
+  "updatedAt": 1796048906174,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -48,13 +48,7 @@
       "category": "學術",
       "deadline": "2027-01-16",
       "completed": false,
-      "subtasks": [
-        {
-          "id": "st_1796048848052_0",
-          "title": "第一階段核心任務",
-          "done": false
-        }
-      ]
+      "subtasks": []
     },
     {
       "id": "lt_1796048870668",
