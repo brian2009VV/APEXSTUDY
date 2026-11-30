@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045298060,
+  "updatedAt": 1796045404322,
   "subjects": [
     {
       "id": "sub_1",
@@ -28,6 +28,16 @@
     },
     {
       "id": "sub_auto_33e2s",
+      "name": "語文",
+      "color": "zinc"
+    },
+    {
+      "id": "sub_auto_l5rzq",
+      "name": "數學",
+      "color": "zinc"
+    },
+    {
+      "id": "sub_auto_ktzld",
       "name": "語文",
       "color": "zinc"
     }
@@ -59,6 +69,15 @@
         "priority": "high",
         "timeSlot": "09:00 - 10:30",
         "hours": 1.5,
+        "done": false
+      },
+      {
+        "id": "dt_1796045400858",
+        "title": "CC",
+        "category": "英文閱讀",
+        "priority": "medium",
+        "timeSlot": "09:00 - 10:00",
+        "hours": 1,
         "done": false
       }
     ],
