@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048910875,
+  "updatedAt": 1796049023139,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -65,6 +65,20 @@
       "deadline": "2027-01-16",
       "completed": false,
       "subtasks": []
+    },
+    {
+      "id": "lt_1796049023139",
+      "title": "IELTS特訓",
+      "category": "語言",
+      "deadline": "2027-08-31",
+      "completed": false,
+      "subtasks": [
+        {
+          "id": "st_1796049023139_0",
+          "title": "第一階段核心任務",
+          "done": false
+        }
+      ]
     }
   ],
   "dailyPlans": {
