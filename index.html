@@ -896,10 +896,114 @@
             <input type="number" id="dt-hours-input" step="0.5" min="0.5" max="12" value="1.0" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
           </div>
         </div>
+
+        <!-- 加入／連結至長期任務設定區 -->
+        <div id="dt-longterm-link-section" class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group text-crimson-500"></i>
+              <span>加入／連結至長期任務</span>
+            </label>
+            <span id="dt-lt-already-linked-tag" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-crimson-500/15 text-crimson-500 border border-crimson-500/30">已雙向綁定</span>
+          </div>
+          <select id="dt-lt-link-mode" onchange="handleDailyModalLtModeChange()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+            <option value="none">不連結（僅限當日任務）</option>
+            <option value="existing">加入至現有長期任務（作為新子任務）</option>
+            <option value="new">建立為全新長期任務</option>
+          </select>
+
+          <!-- 選擇現有長期任務 -->
+          <div id="dt-lt-existing-box" class="hidden space-y-1.5">
+            <select id="dt-lt-existing-select" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+            </select>
+            <p class="text-[11px] text-zinc-500">儲存時將自動在此長期任務下建立對應子任務並雙向同步進度。</p>
+          </div>
+
+          <!-- 建立全新長期任務 -->
+          <div id="dt-lt-new-box" class="hidden space-y-2">
+            <div>
+              <label class="block text-[11px] text-zinc-500 mb-1">新長期任務名稱（留空則預設同當日任務名稱）</label>
+              <input type="text" id="dt-lt-new-title" placeholder="例如：完成本階段閱讀與練習計畫" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-500 mb-1">預計截止日</label>
+              <input type="date" id="dt-lt-new-deadline" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- 已連結提示 -->
+          <div id="dt-lt-linked-info" class="hidden text-xs text-zinc-600 dark:text-zinc-300 bg-white dark:bg-obsidian-900 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+            <span id="dt-lt-linked-name" class="truncate font-semibold"></span>
+            <button type="button" onclick="unlinkDailyTaskInModal()" class="text-[11px] text-red-500 hover:underline shrink-0 font-semibold">解除連結</button>
+          </div>
+        </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('dailytask-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
         <button onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white">儲存任務</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B. 當日任務一鍵加入至長期任務視窗 -->
+  <div id="promote-lt-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+        <h3 class="font-bold text-lg flex items-center gap-2">
+          <i class="fa-solid fa-arrow-up-right-from-square text-crimson-500"></i>
+          <span>加入至長期任務</span>
+        </h3>
+        <button onclick="closeModal('promote-lt-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="hidden" id="promote-dt-id" />
+
+      <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800">
+        <div class="text-[10px] font-bold text-zinc-500 uppercase">選取的當日任務</div>
+        <div id="promote-dt-preview" class="text-sm font-bold mt-0.5 text-zinc-900 dark:text-white break-words"></div>
+      </div>
+
+      <!-- 模式切換標籤 -->
+      <div class="grid grid-cols-2 gap-1.5 bg-zinc-100 dark:bg-obsidian-850 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
+        <button type="button" id="promote-tab-existing" onclick="switchPromoteMode('existing')" class="py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition">
+          歸入現有長期任務
+        </button>
+        <button type="button" id="promote-tab-new" onclick="switchPromoteMode('new')" class="py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition">
+          建立為新長期任務
+        </button>
+      </div>
+
+      <!-- 模式 1：歸入現有長期任務 -->
+      <div id="promote-panel-existing" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">選擇目標長期任務</label>
+          <select id="promote-existing-select" class="w-full px-3 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+          </select>
+        </div>
+        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將把此任務作為新子任務加入所選長期任務，並立即同步當前完成狀態。</p>
+      </div>
+
+      <!-- 模式 2：建立為新長期任務 -->
+      <div id="promote-panel-new" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">長期任務標題</label>
+          <input type="text" id="promote-new-title" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">科目分類</label>
+            <select id="promote-new-category" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">預計截止日</label>
+            <input type="date" id="promote-new-deadline" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('promote-lt-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
+        <button onclick="confirmPromoteToLongTerm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm">確認加入並綁定</button>
       </div>
     </div>
   </div>
@@ -1776,20 +1880,15 @@
 
     function populateSubjectDropdowns(selectedValue = null) {
       const subjects = appState.subjects && appState.subjects.length ? appState.subjects : DEFAULT_SUBJECTS;
-      const dropdownIds = ['lt-category-input', 'dt-category-input'];
+      const dropdownIds = ['lt-category-input', 'dt-category-input', 'promote-new-category'];
 
       dropdownIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const currentVal = selectedValue || el.value || subjects[0].name;
-        el.innerHTML = subjects.map(s => `
-          <option value="${escapeHTML(s.name)}">${escapeHTML(s.name)}</option>
-        `).join('');
-
-        if (subjects.some(s => s.name === currentVal)) {
-          el.value = currentVal;
-        } else {
-          el.value = subjects[0].name;
+        const selectEl = document.getElementById(id);
+        if (!selectEl) return;
+        const currentVal = selectedValue || selectEl.value;
+        selectEl.innerHTML = subjects.map(s => `<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)}</option>`).join('');
+        if (currentVal && subjects.some(s => s.name === currentVal)) {
+          selectEl.value = currentVal;
         }
       });
     }
@@ -1797,30 +1896,22 @@
     function renderLongTaskFilterBar() {
       const bar = document.getElementById('longterm-filter-bar');
       if (!bar) return;
-      const subjects = appState.subjects || [];
-      if (longTaskFilter !== 'ALL' && !subjects.some(s => s.name === longTaskFilter)) {
-        longTaskFilter = 'ALL';
-      }
-
+      const subjects = appState.subjects && appState.subjects.length ? appState.subjects : DEFAULT_SUBJECTS;
       const allBtnClass = longTaskFilter === 'ALL'
-        ? 'lt-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-crimson-600 text-white shrink-0 transition'
-        : 'lt-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-zinc-100 dark:bg-obsidian-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-obsidian-700 shrink-0 transition';
+        ? 'px-2.5 py-1 rounded-lg bg-crimson-600 text-white font-semibold shrink-0 transition'
+        : 'px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 font-medium shrink-0 transition';
 
-      const subBtns = subjects.map(s => {
-        const isActive = longTaskFilter === s.name;
-        const style = SUBJECT_COLOR_STYLES[s.color] || SUBJECT_COLOR_STYLES.zinc;
-        const cls = isActive
-          ? 'lt-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-crimson-600 text-white shrink-0 flex items-center gap-1.5 transition'
-          : 'lt-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-zinc-100 dark:bg-obsidian-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-obsidian-700 shrink-0 flex items-center gap-1.5 transition';
-        return `
-          <button onclick="setLongTaskFilter('${escapeHTML(s.name).replace(/'/g, "\\'")}')" data-filter="${escapeHTML(s.name)}" class="${cls}">
-            <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : style.dot}"></span>
-            <span>${escapeHTML(s.name)}</span>
-          </button>
-        `;
-      }).join('');
-
-      bar.innerHTML = `<button onclick="setLongTaskFilter('ALL')" data-filter="ALL" class="${allBtnClass}">全部</button>${subBtns}`;
+      bar.innerHTML = `
+        <button onclick="setLongTaskFilter('ALL')" data-filter="ALL" class="${allBtnClass}">全部</button>
+        ${subjects.map(s => {
+          const isActive = longTaskFilter === s.name;
+          const style = getSubjectStyle(s.name);
+          const btnClass = isActive
+            ? 'px-2.5 py-1 rounded-lg bg-crimson-600 text-white font-semibold shrink-0 transition flex items-center gap-1.5'
+            : 'px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 font-medium shrink-0 transition flex items-center gap-1.5';
+          return `<button onclick="setLongTaskFilter('${escapeHTML(s.name)}')" data-filter="${escapeHTML(s.name)}" class="${btnClass}"><span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>${escapeHTML(s.name)}</button>`;
+        }).join('')}
+      `;
     }
 
     window.selectNewSubjectColor = function(colorKey) {
@@ -1843,17 +1934,24 @@
       const container = document.getElementById('subjects-manage-list');
       if (!container) return;
       const subjects = appState.subjects || [];
-      const colorKeys = Object.keys(SUBJECT_COLOR_STYLES);
+      const colorOptions = Object.keys(SUBJECT_COLOR_STYLES);
 
-      container.innerHTML = subjects.map(sub => {
-        const style = SUBJECT_COLOR_STYLES[sub.color] || SUBJECT_COLOR_STYLES.zinc;
+      container.innerHTML = subjects.map(s => {
+        const style = getSubjectStyle(s.name);
         return `
-          <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center gap-2">
-            <button type="button" onclick="cycleSubjectColor('${sub.id}')" class="w-5 h-5 rounded-full ${style.dot} shrink-0 ring-2 ring-white dark:ring-obsidian-900 shadow-sm cursor-pointer" title="點擊切換顏色 (${colorKeys.join('/')})"></button>
-            <input type="text" value="${escapeHTML(sub.name)}" onchange="renameSubject('${sub.id}', this.value)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-            <button type="button" onclick="deleteSubject('${sub.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800 shrink-0 transition" title="刪除科目">
-              <i class="fa-solid fa-trash text-xs"></i>
-            </button>
+          <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0 ${style.dot}"></span>
+              <input type="text" value="${escapeHTML(s.name)}" onchange="renameSubject('${s.id}', this.value)" class="w-full px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <select onchange="changeSubjectColor('${s.id}', this.value)" class="px-1.5 py-1 rounded-lg text-[11px] bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none">
+                ${colorOptions.map(ck => `<option value="${ck}" ${s.color === ck ? 'selected' : ''}>${ck}</option>`).join('')}
+              </select>
+              <button type="button" onclick="deleteSubject('${s.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800 transition" title="刪除科目">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -1866,50 +1964,36 @@
         showToast('請輸入科目名稱', 'error');
         return;
       }
-      if (appState.subjects.some(s => s.name === name)) {
+      if ((appState.subjects || []).some(s => s.name === name)) {
         showToast('已存在相同名稱的科目', 'error');
         return;
       }
-
       appState.subjects.push({
         id: 'sub_' + Date.now(),
         name,
         color: selectedNewSubColor
       });
-
       input.value = '';
       persistState();
       renderSubjectsManageList();
       populateSubjectDropdowns(name);
       renderLongTaskFilterBar();
-      renderAll();
       showToast(`已新增科目「${name}」`, 'success');
     };
 
-    window.renameSubject = function(subId, newNameRaw) {
-      const newName = newNameRaw.trim();
-      const sub = appState.subjects.find(s => s.id === subId);
-      if (!sub) return;
-      if (!newName) {
-        showToast('科目名稱不可為空', 'error');
-        renderSubjectsManageList();
-        return;
-      }
+    window.renameSubject = function(subId, newRawName) {
+      const newName = newRawName.trim();
+      if (!newName) return;
+      const sub = (appState.subjects || []).find(s => s.id === subId);
+      if (!sub || sub.name === newName) return;
       const oldName = sub.name;
-      if (oldName === newName) return;
-
-      if (appState.subjects.some(s => s.id !== subId && s.name === newName)) {
-        showToast('此科目名稱已被使用', 'error');
-        renderSubjectsManageList();
-        return;
-      }
-
       sub.name = newName;
-      appState.longTasks.forEach(lt => {
+
+      (appState.longTasks || []).forEach(lt => {
         if (lt.category === oldName) lt.category = newName;
       });
       Object.values(appState.dailyPlans || {}).forEach(list => {
-        list.forEach(dt => {
+        (Array.isArray(list) ? list : []).forEach(dt => {
           if (dt.category === oldName) dt.category = newName;
         });
       });
@@ -1917,135 +2001,106 @@
 
       persistState();
       renderSubjectsManageList();
-      populateSubjectDropdowns();
       renderAll();
-      showToast(`已將科目更新為「${newName}」`, 'success');
+      showToast(`已將「${oldName}」更新為「${newName}」`, 'success');
     };
 
-    window.cycleSubjectColor = function(subId) {
-      const sub = appState.subjects.find(s => s.id === subId);
+    window.changeSubjectColor = function(subId, newColor) {
+      const sub = (appState.subjects || []).find(s => s.id === subId);
       if (!sub) return;
-      const keys = Object.keys(SUBJECT_COLOR_STYLES);
-      const nextIdx = (keys.indexOf(sub.color) + 1) % keys.length;
-      sub.color = keys[nextIdx];
+      sub.color = newColor;
       persistState();
       renderSubjectsManageList();
       renderAll();
     };
 
     window.deleteSubject = function(subId) {
-      if (appState.subjects.length <= 1) {
-        showToast('至少需保留 1 個科目分類', 'error');
+      if ((appState.subjects || []).length <= 1) {
+        showToast('至少需保留一個科目分類', 'error');
         return;
       }
       const target = appState.subjects.find(s => s.id === subId);
       if (!target) return;
+      appState.subjects = appState.subjects.filter(s => s.id !== subId);
+      const fallbackName = appState.subjects[0].name;
 
-      const remaining = appState.subjects.filter(s => s.id !== subId);
-      const fallbackName = remaining[0].name;
-
-      appState.longTasks.forEach(lt => {
+      (appState.longTasks || []).forEach(lt => {
         if (lt.category === target.name) lt.category = fallbackName;
       });
       Object.values(appState.dailyPlans || {}).forEach(list => {
-        list.forEach(dt => {
+        (Array.isArray(list) ? list : []).forEach(dt => {
           if (dt.category === target.name) dt.category = fallbackName;
         });
       });
       if (longTaskFilter === target.name) longTaskFilter = 'ALL';
 
-      appState.subjects = remaining;
       persistState();
       renderSubjectsManageList();
-      populateSubjectDropdowns();
       renderAll();
-      showToast(`已刪除「${target.name}」，相關任務已歸入「${fallbackName}」`, 'info');
+      showToast(`已刪除科目「${target.name}」`, 'info');
     };
 
-    // ==================== 主題切換 & 導覽視圖切換 ====================
-    window.toggleTheme = function() {
-      const html = document.documentElement;
-      const icon = document.getElementById('theme-icon');
-      const authIcon = document.getElementById('auth-theme-icon');
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        localStorage.setItem(THEME_STORAGE, 'light');
-        if (icon) icon.className = 'fa-solid fa-moon';
-        if (authIcon) authIcon.className = 'fa-solid fa-moon';
+    // ==================== 主題與導覽控制 ====================
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
       } else {
-        html.classList.add('dark');
-        localStorage.setItem(THEME_STORAGE, 'dark');
-        if (icon) icon.className = 'fa-solid fa-sun';
-        if (authIcon) authIcon.className = 'fa-solid fa-sun';
+        document.documentElement.classList.add('dark');
       }
+      updateThemeIcon();
+    }
+
+    window.toggleTheme = function() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem(THEME_STORAGE, isDark ? 'dark' : 'light');
+      updateThemeIcon();
       if (!document.getElementById('view-analytics').classList.contains('hidden')) {
         renderAnalyticsCharts();
       }
     };
 
-    function initTheme() {
-      const saved = localStorage.getItem(THEME_STORAGE);
-      const html = document.documentElement;
-      const icon = document.getElementById('theme-icon');
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const iconClass = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-zinc-700';
+      const mainIcon = document.getElementById('theme-icon');
       const authIcon = document.getElementById('auth-theme-icon');
-      if (saved === 'light') {
-        html.classList.remove('dark');
-        if (icon) icon.className = 'fa-solid fa-moon';
-        if (authIcon) authIcon.className = 'fa-solid fa-moon';
-      } else {
-        html.classList.add('dark');
-        if (icon) icon.className = 'fa-solid fa-sun';
-        if (authIcon) authIcon.className = 'fa-solid fa-sun';
-      }
+      if (mainIcon) mainIcon.className = iconClass;
+      if (authIcon) authIcon.className = iconClass;
     }
 
     window.switchMainTab = function(tab) {
-      const views = {
-        planner: document.getElementById('view-planner'),
-        calendar: document.getElementById('view-calendar'),
-        analytics: document.getElementById('view-analytics')
-      };
-      const navBtns = {
-        planner: document.getElementById('nav-planner-desktop'),
-        calendar: document.getElementById('nav-calendar-desktop'),
-        analytics: document.getElementById('nav-analytics-desktop')
-      };
+      const plannerView = document.getElementById('view-planner');
+      const calendarView = document.getElementById('view-calendar');
+      const analyticsView = document.getElementById('view-analytics');
+      const topDeck = document.getElementById('top-command-deck');
 
-      Object.entries(views).forEach(([key, el]) => {
-        if (!el) return;
-        if (key === tab) el.classList.remove('hidden');
-        else el.classList.add('hidden');
-      });
+      const btnPlanner = document.getElementById('nav-planner-desktop');
+      const btnCalendar = document.getElementById('nav-calendar-desktop');
+      const btnAnalytics = document.getElementById('nav-analytics-desktop');
 
-      Object.entries(navBtns).forEach(([key, btn]) => {
-        if (!btn) return;
-        if (key === tab) {
-          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition';
-        } else {
-          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300/70 dark:hover:bg-obsidian-800 transition';
-        }
-      });
+      const activeBtnClass = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition';
+      const inactiveBtnClass = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300/70 dark:hover:bg-obsidian-800 transition';
 
-      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        const mobTab = btn.dataset.mobTab;
-        const isActive = (tab === 'calendar' && mobTab === 'calendar')
-          || (tab === 'analytics' && mobTab === 'analytics')
-          || (tab === 'planner' && mobTab === 'daily');
-        if (isActive) {
-          btn.classList.remove('text-zinc-500', 'dark:text-zinc-400', 'font-medium');
-          btn.classList.add('text-crimson-600', 'dark:text-crimson-400', 'font-bold');
-        } else {
-          btn.classList.add('text-zinc-500', 'dark:text-zinc-400', 'font-medium');
-          btn.classList.remove('text-crimson-600', 'dark:text-crimson-400', 'font-bold');
-        }
-      });
+      if (btnPlanner) btnPlanner.className = tab === 'planner' ? activeBtnClass : inactiveBtnClass;
+      if (btnCalendar) btnCalendar.className = tab === 'calendar' ? activeBtnClass : inactiveBtnClass;
+      if (btnAnalytics) btnAnalytics.className = tab === 'analytics' ? activeBtnClass : inactiveBtnClass;
 
-      if (tab === 'calendar') {
-        const [y, m] = selectedDate.split('-').map(Number);
-        calendarViewYear = y;
-        calendarViewMonth = m - 1;
+      plannerView.classList.add('hidden');
+      calendarView.classList.add('hidden');
+      analyticsView.classList.add('hidden');
+
+      if (tab === 'planner') {
+        plannerView.classList.remove('hidden');
+        topDeck.classList.remove('hidden');
+      } else if (tab === 'calendar') {
+        calendarView.classList.remove('hidden');
+        topDeck.classList.remove('hidden');
         renderCalendarView();
-      } else if (tab === 'analytics') {
+      } else {
+        analyticsView.classList.remove('hidden');
+        topDeck.classList.add('hidden');
         renderAnalyticsCharts();
       }
     };
@@ -2053,11 +2108,11 @@
     window.switchMobileSection = function(section) {
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         if (btn.dataset.mobTab === section) {
-          btn.classList.remove('text-zinc-500', 'dark:text-zinc-400', 'font-medium');
           btn.classList.add('text-crimson-600', 'dark:text-crimson-400', 'font-bold');
+          btn.classList.remove('text-zinc-500', 'dark:text-zinc-400', 'font-medium');
         } else {
-          btn.classList.add('text-zinc-500', 'dark:text-zinc-400', 'font-medium');
           btn.classList.remove('text-crimson-600', 'dark:text-crimson-400', 'font-bold');
+          btn.classList.add('text-zinc-500', 'dark:text-zinc-400', 'font-medium');
         }
       });
 
@@ -2074,118 +2129,104 @@
       }
 
       switchMainTab('planner');
-      const panels = {
-        daily: document.getElementById('panel-daily'),
-        longterm: document.getElementById('panel-longterm'),
-        wellbeing: document.getElementById('panel-wellbeing')
+      const targetMap = {
+        daily: 'panel-daily',
+        longterm: 'panel-longterm',
+        wellbeing: 'panel-wellbeing'
       };
-
-      if (window.innerWidth < 1024) {
-        Object.entries(panels).forEach(([key, el]) => {
-          if (key === section) {
-            el.classList.remove('hidden');
-          } else {
-            el.classList.add('hidden');
-          }
-        });
-      }
-    };
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024) {
-        ['panel-daily', 'panel-longterm', 'panel-wellbeing'].forEach(id => {
-          document.getElementById(id)?.classList.remove('hidden');
-        });
-      }
-    });
-
-    // ==================== Modal 控制 ====================
-    window.openModal = function(id) {
-      const el = document.getElementById(id);
+      const el = document.getElementById(targetMap[section]);
       if (el) {
-        el.classList.remove('hidden');
-        el.classList.add('flex');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     };
 
-    window.closeModal = function(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
       }
-    };
+    }
 
-    // ==================== 1. 最終目標 (Ultimate Goals) ====================
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    // ==================== 1. 最終目標管理 (含即時進度調整) ====================
     function renderGoals() {
       const container = document.getElementById('ultimate-goals-list');
       if (!appState.goals.length) {
-        container.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定最終目標，點擊右上角「新增目標」建立你的核心方向</div>`;
+        container.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定最終目標，點擊右上角「新增目標」開始規劃</div>`;
         return;
       }
+
       container.innerHTML = appState.goals.map(g => {
-        const pct = Math.max(0, Math.min(100, Number(g.progress) || 0));
-        const isDone = pct >= 100;
+        const prog = Math.min(100, Math.max(0, Number(g.progress || 0)));
+        const isDone = prog >= 100;
         return `
-        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${isDone ? 'border-emerald-500/50' : 'border-zinc-200/80 dark:border-zinc-800'} flex flex-col justify-between gap-2.5 group">
-          <div>
+          <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${isDone ? 'border-emerald-500/40' : 'border-zinc-200/80 dark:border-zinc-800'} flex flex-col justify-between gap-2.5 group">
             <div class="flex items-start justify-between gap-2">
-              <h4 class="font-bold text-sm text-zinc-900 dark:text-white leading-snug flex items-center gap-1.5">
-                ${isDone ? '<span class="text-emerald-500" title="已達成"><i class="fa-solid fa-circle-check"></i></span>' : ''}
-                <span>${escapeHTML(g.title)}</span>
-              </h4>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-crimson-500 font-bold">TARGET OBJECTIVE</span>
+                  ${isDone ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-trophy mr-0.5"></i>已達成</span>` : ''}
+                  ${g.targetDate ? `<button onclick="jumpToCalendarDate('${g.targetDate}')" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition" title="在月曆檢視此預計達成日"><i class="fa-regular fa-calendar mr-1"></i>${g.targetDate}</button>` : ''}
+                </div>
+                <h4 class="font-bold text-sm mt-0.5 leading-snug ${isDone ? 'text-emerald-600 dark:text-emerald-400' : ''}">${escapeHTML(g.title)}</h4>
+                ${g.mantra ? `<p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1">「${escapeHTML(g.mantra)}」</p>` : ''}
+              </div>
               <div class="flex items-center gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
-                <button onclick="openGoalModal('${g.id}')" class="p-1 text-zinc-400 hover:text-crimson-500" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
-                <button onclick="deleteGoal('${g.id}')" class="p-1 text-zinc-400 hover:text-red-500" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
+                <button onclick="openGoalModal('${g.id}')" class="p-1.5 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 text-zinc-400 hover:text-crimson-500" title="編輯目標與進度"><i class="fa-solid fa-pen text-xs"></i></button>
+                <button onclick="deleteGoal('${g.id}')" class="p-1.5 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 text-zinc-400 hover:text-red-500" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
             </div>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1">「${escapeHTML(g.mantra || '專注當下，持續精進')}」</p>
+
             ${g.statusNote ? `
-              <div class="mt-1.5 px-2 py-1 rounded-lg bg-white/80 dark:bg-obsidian-900/90 border border-zinc-200/70 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-300 line-clamp-1">
-                <i class="fa-solid fa-flag-checkered text-crimson-500 mr-1 text-[10px]"></i>${escapeHTML(g.statusNote)}
+              <div class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-obsidian-900 border border-zinc-200/70 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-flag-checkered text-crimson-500 text-[10px] shrink-0"></i>
+                <span class="truncate">${escapeHTML(g.statusNote)}</span>
               </div>
             ` : ''}
-            ${g.targetDate ? `
-              <button onclick="jumpToCalendarDate('${g.targetDate}')" class="text-[10px] font-mono text-amber-600 dark:text-amber-400 hover:underline mt-1.5 flex items-center gap-1" title="在月曆中檢視此目標日期">
-                <i class="fa-regular fa-flag"></i>預計達成：${escapeHTML(g.targetDate)}
-              </button>
-            ` : ''}
-          </div>
-          <div class="space-y-1.5 pt-1">
-            <div class="flex justify-between items-center text-[11px] font-mono">
-              <span class="text-zinc-500">達成進度</span>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="adjustGoalProgress('${g.id}', -5)" class="w-5 h-5 rounded bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition" title="進度 -5%">
-                  <i class="fa-solid fa-minus text-[9px]"></i>
-                </button>
-                <span class="font-bold min-w-[36px] text-center ${isDone ? 'text-emerald-500' : 'text-crimson-600 dark:text-crimson-400'}">${pct}%</span>
-                <button type="button" onclick="adjustGoalProgress('${g.id}', 5)" class="w-5 h-5 rounded bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition" title="進度 +5%">
-                  <i class="fa-solid fa-plus text-[9px]"></i>
-                </button>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-mono">
+                <span class="text-zinc-500">總體進度</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adjustGoalProgress('${g.id}', -5)" class="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white text-[10px] font-bold transition" title="進度減少 5%">-5%</button>
+                  <span class="font-bold ${isDone ? 'text-emerald-500' : 'text-crimson-500'} min-w-[34px] text-center">${prog}%</span>
+                  <button type="button" onclick="adjustGoalProgress('${g.id}', 5)" class="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white text-[10px] font-bold transition" title="進度增加 5%">+5%</button>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
+                <div class="h-full ${isDone ? 'bg-emerald-500' : 'bg-gradient-to-r from-crimson-700 to-crimson-500'} transition-all duration-300" style="width: ${prog}%"></div>
               </div>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
-              <div class="h-full ${isDone ? 'bg-emerald-500' : 'bg-gradient-to-r from-crimson-700 to-crimson-500'} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-            </div>
           </div>
-        </div>
-      `}).join('');
+        `;
+      }).join('');
     }
 
-    window.adjustGoalProgress = function(id, delta) {
-      const g = appState.goals.find(item => item.id === id);
+    window.adjustGoalProgress = function(goalId, delta) {
+      const g = appState.goals.find(item => item.id === goalId);
       if (!g) return;
-      const nextVal = Math.max(0, Math.min(100, (Number(g.progress) || 0) + delta));
+      const oldVal = Number(g.progress || 0);
+      const nextVal = Math.min(100, Math.max(0, oldVal + delta));
+      if (oldVal === nextVal) return;
       g.progress = nextVal;
       persistState();
       renderGoals();
-      if (nextVal === 100 && delta > 0) {
-        showToast(`恭喜達成最終目標「${g.title}」！`, 'success');
+      if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
+      if (nextVal === 100) {
+        showToast(`恭喜！最終目標「${g.title}」已達成 100%！`, 'success');
       }
     };
 
     window.openGoalModal = function(id = null) {
-      const titleEl = document.getElementById('goal-modal-title');
+      const modalTitle = document.getElementById('goal-modal-title');
       const idInput = document.getElementById('goal-edit-id');
       const titleInput = document.getElementById('goal-title-input');
       const mantraInput = document.getElementById('goal-mantra-input');
@@ -2197,7 +2238,7 @@
       if (id) {
         const g = appState.goals.find(item => item.id === id);
         if (!g) return;
-        titleEl.textContent = '編輯最終目標';
+        modalTitle.textContent = '編輯最終目標';
         idInput.value = g.id;
         titleInput.value = g.title;
         mantraInput.value = g.mantra || '';
@@ -2206,7 +2247,7 @@
         progInput.value = g.progress || 0;
         progVal.textContent = (g.progress || 0) + '%';
       } else {
-        titleEl.textContent = '新增最終目標';
+        modalTitle.textContent = '新增最終目標';
         idInput.value = '';
         titleInput.value = '';
         mantraInput.value = '';
@@ -2224,16 +2265,16 @@
       const mantra = document.getElementById('goal-mantra-input').value.trim();
       const statusNote = document.getElementById('goal-statusnote-input').value.trim();
       const targetDate = document.getElementById('goal-targetdate-input').value;
-      const progress = Math.max(0, Math.min(100, Number(document.getElementById('goal-progress-input').value) || 0));
+      const progress = parseInt(document.getElementById('goal-progress-input').value, 10) || 0;
 
       if (!title) {
-        showToast('請輸入目標名稱', 'error');
+        showToast('請輸入最終目標名稱', 'error');
         return;
       }
 
       if (id) {
         const idx = appState.goals.findIndex(g => g.id === id);
-        if (idx !== -1) appState.goals[idx] = { ...appState.goals[idx], title, mantra, statusNote, targetDate, progress };
+        if (idx !== -1) appState.goals[idx] = { id, title, mantra, statusNote, targetDate, progress };
       } else {
         appState.goals.push({ id: 'g_' + Date.now(), title, mantra, statusNote, targetDate, progress });
       }
@@ -2241,7 +2282,7 @@
       renderGoals();
       if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
       closeModal('goal-modal');
-      showToast('最終目標已儲存', 'success');
+      showToast('最終目標已更新', 'success');
     };
 
     window.deleteGoal = function(id) {
@@ -2249,54 +2290,43 @@
       persistState();
       renderGoals();
       if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
-      showToast('已移除目標', 'info');
+      showToast('已刪除目標', 'info');
     };
 
-    // ==================== 2. 重要日子倒數 (Key Dates - 無標籤) ====================
-    function calcDaysLeft(targetDateStr) {
-      const today = new Date(getTodayStr() + 'T00:00:00');
-      const target = new Date(targetDateStr + 'T00:00:00');
-      const diffMs = target - today;
-      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-    }
-
+    // ==================== 2. 重要日子倒數管理（無標籤純淨設計） ====================
     function renderKeyDates() {
       const container = document.getElementById('key-dates-list');
       if (!appState.keyDates.length) {
-        container.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定重要日子倒數</div>`;
+        container.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚無重要日子倒數</div>`;
         return;
       }
 
+      const today = new Date(getTodayStr() + 'T00:00:00');
       const sorted = [...appState.keyDates].sort((a, b) => a.date.localeCompare(b.date));
-      container.innerHTML = sorted.map(kd => {
-        const daysLeft = calcDaysLeft(kd.date);
-        let badgeStyle = 'bg-zinc-200 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300';
-        let daysText = `${daysLeft} 天`;
-        let urgentBorder = 'border-zinc-200/80 dark:border-zinc-800';
 
-        if (daysLeft < 0) {
-          daysText = `已過 ${Math.abs(daysLeft)} 天`;
-          badgeStyle = 'bg-zinc-500/15 text-zinc-500';
-        } else if (daysLeft === 0) {
-          daysText = '就是今天！';
-          badgeStyle = 'bg-crimson-600 text-white animate-pulse';
-          urgentBorder = 'border-crimson-500';
-        } else if (daysLeft <= 14) {
-          badgeStyle = 'bg-crimson-600/20 text-crimson-600 dark:text-crimson-400 border border-crimson-500/40';
-          urgentBorder = 'border-crimson-500/40';
+      container.innerHTML = sorted.map(kd => {
+        const target = new Date(kd.date + 'T00:00:00');
+        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        let badgeHtml = '';
+        if (diffDays > 0) {
+          badgeHtml = `<span class="font-mono font-black text-base text-crimson-500">${diffDays}</span> <span class="text-[10px] text-zinc-500">天</span>`;
+        } else if (diffDays === 0) {
+          badgeHtml = `<span class="px-2 py-0.5 rounded bg-crimson-600 text-white text-xs font-black animate-pulse">就在今天</span>`;
+        } else {
+          badgeHtml = `<span class="text-xs font-mono text-zinc-400">已過 ${Math.abs(diffDays)} 天</span>`;
         }
 
         return `
-          <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${urgentBorder} flex items-center justify-between gap-2 group">
-            <div class="min-w-0 cursor-pointer" onclick="jumpToCalendarDate('${kd.date}')" title="在月曆中檢視">
-              <h4 class="font-bold text-sm truncate hover:text-crimson-500 transition">${escapeHTML(kd.title)}</h4>
-              <div class="text-[11px] font-mono text-zinc-500 mt-1">${kd.date} (${getWeekdayStr(kd.date)})</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="px-2.5 py-1 rounded-xl text-xs font-black font-mono ${badgeStyle}">
-                ${daysLeft >= 0 && daysLeft !== 0 ? '<span class="text-[10px] font-normal mr-0.5">剩</span>' : ''}${daysText}
+          <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-2 group">
+            <div class="min-w-0 cursor-pointer" onclick="jumpToCalendarDate('${kd.date}')" title="點擊在月曆檢視">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold truncate group-hover:text-crimson-500 transition">${escapeHTML(kd.title)}</span>
               </div>
-              <div class="flex flex-col sm:flex-row gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
+              <div class="text-[11px] font-mono text-zinc-500 mt-0.5">${kd.date} (${getWeekdayStr(kd.date)})</div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="text-right">${badgeHtml}</div>
+              <div class="flex items-center gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
                 <button onclick="openDateModal('${kd.id}')" class="p-1 text-zinc-400 hover:text-crimson-500"><i class="fa-solid fa-pen text-xs"></i></button>
                 <button onclick="deleteKeyDate('${kd.id}')" class="p-1 text-zinc-400 hover:text-red-500"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
@@ -2307,7 +2337,7 @@
     }
 
     window.openDateModal = function(id = null) {
-      const titleEl = document.getElementById('date-modal-title');
+      const modalTitle = document.getElementById('date-modal-title');
       const idInput = document.getElementById('date-edit-id');
       const titleInput = document.getElementById('date-title-input');
       const dateInput = document.getElementById('date-target-input');
@@ -2315,17 +2345,300 @@
       if (id) {
         const kd = appState.keyDates.find(item => item.id === id);
         if (!kd) return;
-        titleEl.textContent = '編輯重要日子';
+        modalTitle.textContent = '編輯重要日子';
         idInput.value = kd.id;
         titleInput.value = kd.title;
         dateInput.value = kd.date;
       } else {
-        titleEl.textContent = '新增重要日子倒數';
+        modalTitle.textContent = '新增重要日子';
         idInput.value = '';
         titleInput.value = '';
         dateInput.value = getTodayStr(7);
       }
       openModal('date-modal');
+    };
+
+    window.unlinkDailyTaskInModal = function() {
+      modalUnlinkRequested = true;
+      document.getElementById('dt-lt-linked-info').classList.add('hidden');
+      document.getElementById('dt-lt-already-linked-tag').classList.add('hidden');
+      const modeSel = document.getElementById('dt-lt-link-mode');
+      modeSel.classList.remove('hidden');
+      modeSel.value = 'none';
+      handleDailyModalLtModeChange();
+    };
+
+    function bindTaskLineageToLongTerm(dailyTask, ltId, stId) {
+      const { rootDate, rootId } = resolveRootOrigin(dailyTask, selectedDate);
+      Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
+        if (!Array.isArray(dayList)) return;
+        dayList.forEach(item => {
+          const itemRoot = resolveRootOrigin(item, dateKey);
+          if (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId) {
+            item.longTermId = ltId;
+            item.subtaskId = stId;
+          }
+        });
+      });
+    }
+
+    function attachDailyTaskToLongTerm(dailyTask, mode, options = {}) {
+      if (!dailyTask || mode === 'none') return;
+
+      if (mode === 'existing') {
+        const targetLt = (appState.longTasks || []).find(item => item.id === options.existingLtId);
+        if (!targetLt) return;
+        const cleanSubTitle = dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
+        const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        if (!Array.isArray(targetLt.subtasks)) targetLt.subtasks = [];
+        targetLt.subtasks.push({
+          id: newSubId,
+          title: cleanSubTitle,
+          done: Boolean(dailyTask.done)
+        });
+        recalculateLongTaskCompletion(targetLt, false);
+        bindTaskLineageToLongTerm(dailyTask, targetLt.id, newSubId);
+      } else if (mode === 'new') {
+        const cleanTitle = (options.newTitle || '').trim() || dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
+        const category = options.newCategory || dailyTask.category || (appState.subjects[0] ? appState.subjects[0].name : '英語閱讀');
+        const deadline = options.newDeadline || getTodayStr(21);
+        const newLtId = 'lt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+        appState.longTasks.push({
+          id: newLtId,
+          title: cleanTitle,
+          category,
+          deadline,
+          completed: Boolean(dailyTask.done),
+          subtasks: [
+            {
+              id: newSubId,
+              title: cleanTitle,
+              done: Boolean(dailyTask.done)
+            }
+          ]
+        });
+        bindTaskLineageToLongTerm(dailyTask, newLtId, newSubId);
+      }
+    }
+
+    window.openDailyTaskModal = function(id = null) {
+      const modalTitle = document.getElementById('dailytask-modal-title');
+      const idInput = document.getElementById('dt-edit-id');
+      const titleInput = document.getElementById('dt-title-input');
+      const prioInput = document.getElementById('dt-priority-input');
+      const slotInput = document.getElementById('dt-timeslot-input');
+      const hoursInput = document.getElementById('dt-hours-input');
+      const modeSel = document.getElementById('dt-lt-link-mode');
+      const linkedInfo = document.getElementById('dt-lt-linked-info');
+      const linkedName = document.getElementById('dt-lt-linked-name');
+      const linkedTag = document.getElementById('dt-lt-already-linked-tag');
+
+      modalUnlinkRequested = false;
+      populateExistingLongTermSelect(document.getElementById('dt-lt-existing-select'));
+      document.getElementById('dt-lt-new-title').value = '';
+      document.getElementById('dt-lt-new-deadline').value = getTodayStr(21);
+
+      if (id) {
+        const list = appState.dailyPlans[selectedDate] || [];
+        const t = list.find(item => item.id === id);
+        if (!t) return;
+        modalTitle.textContent = '編輯學習任務';
+        idInput.value = t.id;
+        titleInput.value = t.title;
+        populateSubjectDropdowns(t.category);
+        prioInput.value = t.priority || 'medium';
+        slotInput.value = t.timeSlot || '';
+        hoursInput.value = t.hours || 1.0;
+
+        const linkedLt = t.longTermId ? (appState.longTasks || []).find(item => item.id === t.longTermId) : null;
+        if (linkedLt) {
+          modeSel.classList.add('hidden');
+          modeSel.value = 'none';
+          document.getElementById('dt-lt-existing-box').classList.add('hidden');
+          document.getElementById('dt-lt-new-box').classList.add('hidden');
+          linkedInfo.classList.remove('hidden');
+          linkedTag.classList.remove('hidden');
+          linkedName.textContent = `長期任務：${linkedLt.title}`;
+        } else {
+          modeSel.classList.remove('hidden');
+          modeSel.value = 'none';
+          linkedInfo.classList.add('hidden');
+          linkedTag.classList.add('hidden');
+          handleDailyModalLtModeChange();
+        }
+      } else {
+        modalTitle.textContent = '新增學習任務';
+        idInput.value = '';
+        titleInput.value = '';
+        populateSubjectDropdowns();
+        prioInput.value = 'medium';
+        slotInput.value = '';
+        hoursInput.value = '1.0';
+        modeSel.classList.remove('hidden');
+        modeSel.value = 'none';
+        linkedInfo.classList.add('hidden');
+        linkedTag.classList.add('hidden');
+        handleDailyModalLtModeChange();
+      }
+      openModal('dailytask-modal');
+    };
+
+    window.saveDailyTask = function() {
+      const id = document.getElementById('dt-edit-id').value;
+      const title = document.getElementById('dt-title-input').value.trim();
+      const category = document.getElementById('dt-category-input').value;
+      const priority = document.getElementById('dt-priority-input').value;
+      const timeSlot = document.getElementById('dt-timeslot-input').value.trim();
+      const hours = parseFloat(document.getElementById('dt-hours-input').value) || 1.0;
+      const linkMode = document.getElementById('dt-lt-link-mode').value;
+      const existingLtId = document.getElementById('dt-lt-existing-select').value;
+      const newLtTitle = document.getElementById('dt-lt-new-title').value.trim();
+      const newLtDeadline = document.getElementById('dt-lt-new-deadline').value;
+
+      if (!title) {
+        showToast('請輸入任務內容', 'error');
+        return;
+      }
+
+      if (linkMode === 'existing' && !existingLtId) {
+        showToast('請選擇現有長期任務，或改選「建立為全新長期任務」', 'error');
+        return;
+      }
+
+      if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
+      const list = appState.dailyPlans[selectedDate];
+      let targetTask = null;
+
+      if (id) {
+        const idx = list.findIndex(t => t.id === id);
+        if (idx !== -1) {
+          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
+          if (modalUnlinkRequested) {
+            delete list[idx].longTermId;
+            delete list[idx].subtaskId;
+          }
+          targetTask = list[idx];
+        }
+      } else {
+        const newId = 'dt_' + Date.now();
+        targetTask = {
+          id: newId,
+          title,
+          category,
+          priority,
+          timeSlot,
+          hours,
+          done: false,
+          originDate: selectedDate,
+          originTaskId: newId
+        };
+        list.push(targetTask);
+      }
+
+      if (targetTask && linkMode !== 'none') {
+        attachDailyTaskToLongTerm(targetTask, linkMode, {
+          existingLtId,
+          newTitle: newLtTitle || title,
+          newCategory: category,
+          newDeadline: newLtDeadline
+        });
+      }
+
+      persistState();
+      renderDailySection();
+      renderLongTasks();
+      closeModal('dailytask-modal');
+      showToast(linkMode !== 'none' ? '學習任務已儲存並連結至長期任務！' : '學習任務已儲存', 'success');
+    };
+
+    // ==================== 當日任務一鍵加入長期任務視窗邏輯 ====================
+    let promoteMode = 'existing';
+
+    window.switchPromoteMode = function(mode) {
+      promoteMode = mode;
+      const tabEx = document.getElementById('promote-tab-existing');
+      const tabNew = document.getElementById('promote-tab-new');
+      const panelEx = document.getElementById('promote-panel-existing');
+      const panelNew = document.getElementById('promote-panel-new');
+
+      if (mode === 'existing') {
+        tabEx.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition';
+        tabNew.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition';
+        panelEx.classList.remove('hidden');
+        panelNew.classList.add('hidden');
+      } else {
+        tabNew.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition';
+        tabEx.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition';
+        panelNew.classList.remove('hidden');
+        panelEx.classList.add('hidden');
+      }
+    };
+
+    window.openPromoteToLongTermModal = function(dtId) {
+      const list = appState.dailyPlans[selectedDate] || [];
+      const task = list.find(t => t.id === dtId);
+      if (!task) return;
+
+      document.getElementById('promote-dt-id').value = task.id;
+      document.getElementById('promote-dt-preview').textContent = task.title;
+      document.getElementById('promote-new-title').value = task.title.replace(/^\[[^\]]+\]\s*/, '').trim() || task.title;
+      populateSubjectDropdowns(task.category);
+      document.getElementById('promote-new-deadline').value = getTodayStr(21);
+
+      const selectEl = document.getElementById('promote-existing-select');
+      populateExistingLongTermSelect(selectEl);
+
+      // 優先預設選中同科目的長期任務
+      const sameCatLt = (appState.longTasks || []).find(lt => lt.category === task.category && !lt.completed)
+        || (appState.longTasks || []).find(lt => lt.category === task.category);
+      if (sameCatLt && selectEl) {
+        selectEl.value = sameCatLt.id;
+      }
+
+      if ((appState.longTasks || []).length > 0) {
+        switchPromoteMode('existing');
+      } else {
+        switchPromoteMode('new');
+      }
+
+      openModal('promote-lt-modal');
+    };
+
+    window.confirmPromoteToLongTerm = function() {
+      const dtId = document.getElementById('promote-dt-id').value;
+      const list = appState.dailyPlans[selectedDate] || [];
+      const task = list.find(t => t.id === dtId);
+      if (!task) return;
+
+      if (promoteMode === 'existing') {
+        const ltId = document.getElementById('promote-existing-select').value;
+        if (!ltId) {
+          showToast('請選擇目標長期任務，或切換至「建立為新長期任務」', 'error');
+          return;
+        }
+        attachDailyTaskToLongTerm(task, 'existing', { existingLtId: ltId });
+      } else {
+        const newTitle = document.getElementById('promote-new-title').value.trim();
+        const newCategory = document.getElementById('promote-new-category').value;
+        const newDeadline = document.getElementById('promote-new-deadline').value;
+        if (!newTitle) {
+          showToast('請輸入長期任務標題', 'error');
+          return;
+        }
+        attachDailyTaskToLongTerm(task, 'new', {
+          newTitle,
+          newCategory,
+          newDeadline
+        });
+      }
+
+      persistState();
+      renderDailySection();
+      renderLongTasks();
+      closeModal('promote-lt-modal');
+      showToast('已成功加入並雙向綁定至長期任務！', 'success');
     };
 
     window.saveKeyDate = function() {
@@ -2537,6 +2850,44 @@
       `;
     }
 
+    function populateExistingLongTermSelect(selectEl) {
+      if (!selectEl) return;
+      const list = appState.longTasks || [];
+      if (!list.length) {
+        selectEl.innerHTML = `<option value="">尚無現有長期任務（請改選建立新長期任務）</option>`;
+        return;
+      }
+      selectEl.innerHTML = list.map(lt => {
+        const statusPrefix = lt.completed ? '[已完成] ' : '';
+        return `<option value="${lt.id}">${statusPrefix}${escapeHTML(lt.title)} (${escapeHTML(lt.category)})</option>`;
+      }).join('');
+    }
+
+    window.handleDailyModalLtModeChange = function() {
+      const mode = document.getElementById('dt-lt-link-mode').value;
+      const exBox = document.getElementById('dt-lt-existing-box');
+      const newBox = document.getElementById('dt-lt-new-box');
+      if (exBox) exBox.classList.toggle('hidden', mode !== 'existing');
+      if (newBox) newBox.classList.toggle('hidden', mode !== 'new');
+    };
+
+    function syncLongTermFromDailyTask(dailyTask) {
+      if (!dailyTask || !dailyTask.longTermId) return false;
+      const lt = (appState.longTasks || []).find(item => item.id === dailyTask.longTermId);
+      if (!lt) return false;
+
+      if (dailyTask.subtaskId && Array.isArray(lt.subtasks)) {
+        const st = lt.subtasks.find(s => s.id === dailyTask.subtaskId);
+        if (st) {
+          st.done = Boolean(dailyTask.done);
+        }
+        recalculateLongTaskCompletion(lt, true);
+      } else {
+        lt.completed = Boolean(dailyTask.done);
+      }
+      return true;
+    }
+
     // ==================== 3. 長期任務與階段里程碑（支援與每日任務雙向同步） ====================
     window.setLongTaskFilter = function(cat) {
       longTaskFilter = cat;
@@ -2686,7 +3037,7 @@
       const newId = 'dt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       appState.dailyPlans[selectedDate].push({
         id: newId,
-        title: `[${lt.title}] ${st.title}`,
+        title: st.title,
         category: lt.category,
         priority: 'high',
         timeSlot: '待安排',
@@ -2855,8 +3206,12 @@
         const originBadgeHtml = isCarriedOver
           ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30" title="源自 ${escapeHTML(rootDate)} 補做任務（全鏈同步）"><i class="fa-solid fa-clock-rotate-left mr-0.5 text-[9px]"></i>補做 · ${escapeHTML(rootDate.slice(5))}</span>`
           : `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">今日新增</span>`;
-        const ltBadgeHtml = t.longTermId
-          ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-crimson-500/10 text-crimson-500 border border-crimson-500/25" title="已連結長期任務，完成時自動同步"><i class="fa-solid fa-link text-[9px]"></i></span>`
+        const linkedLt = t.longTermId ? (appState.longTasks || []).find(item => item.id === t.longTermId) : null;
+        const ltBadgeHtml = linkedLt
+          ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 max-w-[160px] truncate" title="已連結長期任務：${escapeHTML(linkedLt.title)}"><i class="fa-solid fa-link mr-0.5 text-[9px]"></i>長期任務：${escapeHTML(linkedLt.title)}</span>`
+          : '';
+        const promoteBtnHtml = !linkedLt
+          ? `<button onclick="openPromoteToLongTermModal('${t.id}')" class="px-1.5 py-0.5 rounded bg-crimson-600/10 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition flex items-center gap-0.5" title="將此任務加入長期任務"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i><span class="hidden sm:inline">加入長期</span></button>`
           : '';
 
         return `
@@ -2873,31 +3228,19 @@
               </div>
               <p class="text-sm font-semibold leading-snug break-words ${t.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(t.title)}</p>
             </div>
-            <div class="flex flex-col gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
-              <button onclick="openDailyTaskModal('${t.id}')" class="p-1 text-zinc-400 hover:text-crimson-500"><i class="fa-solid fa-pen text-xs"></i></button>
-              <button onclick="deleteDailyTask('${t.id}')" class="p-1 text-zinc-400 hover:text-red-500"><i class="fa-solid fa-trash text-xs"></i></button>
+            <div class="flex flex-col items-end gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
+              ${promoteBtnHtml}
+              <div class="flex items-center gap-1">
+                <button onclick="openDailyTaskModal('${t.id}')" class="p-1 text-zinc-400 hover:text-crimson-500" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                <button onclick="deleteDailyTask('${t.id}')" class="p-1 text-zinc-400 hover:text-red-500" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
+              </div>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function syncLongTermFromDailyTask(dailyTask) {
-      if (!dailyTask || !dailyTask.longTermId) return false;
-      const lt = appState.longTasks.find(item => item.id === dailyTask.longTermId);
-      if (!lt) return false;
-
-      if (dailyTask.subtaskId && Array.isArray(lt.subtasks)) {
-        const st = lt.subtasks.find(s => s.id === dailyTask.subtaskId);
-        if (st) {
-          st.done = Boolean(dailyTask.done);
-        }
-        recalculateLongTaskCompletion(lt, true);
-      } else {
-        lt.completed = Boolean(dailyTask.done);
-      }
-      return true;
-    }
+    let modalUnlinkRequested = false;
 
     // 解析任務的最原始溯源錨點 (rootOriginDate, rootOriginTaskId)
     function resolveRootOrigin(task, fallbackDate) {
@@ -3025,83 +3368,71 @@
       showToast(`已從以往（${fromDatesLabel}）匯入 ${importedCount} 項未完成任務！`, 'success');
     };
 
-    window.openDailyTaskModal = function(id = null) {
-      const modalTitle = document.getElementById('dailytask-modal-title');
-      const idInput = document.getElementById('dt-edit-id');
-      const titleInput = document.getElementById('dt-title-input');
-      const prioInput = document.getElementById('dt-priority-input');
-      const slotInput = document.getElementById('dt-timeslot-input');
-      const hoursInput = document.getElementById('dt-hours-input');
-
-      if (id) {
-        const list = appState.dailyPlans[selectedDate] || [];
-        const t = list.find(item => item.id === id);
-        if (!t) return;
-        modalTitle.textContent = '編輯學習任務';
-        idInput.value = t.id;
-        titleInput.value = t.title;
-        populateSubjectDropdowns(t.category);
-        prioInput.value = t.priority || 'medium';
-        slotInput.value = t.timeSlot || '';
-        hoursInput.value = t.hours || 1.0;
-      } else {
-        modalTitle.textContent = '新增學習任務';
-        idInput.value = '';
-        titleInput.value = '';
-        populateSubjectDropdowns();
-        prioInput.value = 'medium';
-        slotInput.value = '';
-        hoursInput.value = '1.0';
-      }
-      openModal('dailytask-modal');
-    };
-
-    window.saveDailyTask = function() {
-      const id = document.getElementById('dt-edit-id').value;
-      const title = document.getElementById('dt-title-input').value.trim();
-      const category = document.getElementById('dt-category-input').value;
-      const priority = document.getElementById('dt-priority-input').value;
-      const timeSlot = document.getElementById('dt-timeslot-input').value.trim();
-      const hours = parseFloat(document.getElementById('dt-hours-input').value) || 1.0;
-
-      if (!title) {
-        showToast('請輸入任務內容', 'error');
-        return;
-      }
-
-      if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
-      const list = appState.dailyPlans[selectedDate];
-
-      if (id) {
-        const idx = list.findIndex(t => t.id === id);
-        if (idx !== -1) list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
-      } else {
-        const newId = 'dt_' + Date.now();
-        list.push({
-          id: newId,
-          title,
-          category,
-          priority,
-          timeSlot,
-          hours,
-          done: false,
-          originDate: selectedDate,
-          originTaskId: newId
-        });
-      }
-
-      persistState();
-      renderDailySection();
-      closeModal('dailytask-modal');
-      showToast('學習任務已儲存', 'success');
-    };
-
     window.deleteDailyTask = function(id) {
       if (!appState.dailyPlans[selectedDate]) return;
+      const targetTask = appState.dailyPlans[selectedDate].find(t => t.id === id);
+      if (!targetTask) return;
+
+      // 1. 從當日任務清單移除該筆任務
       appState.dailyPlans[selectedDate] = appState.dailyPlans[selectedDate].filter(t => t.id !== id);
+
+      let updatedLongTerm = false;
+      let revertedSubtaskTitle = '';
+
+      // 2. 若該任務有連結至長期任務，掃描所有日期檢查該子任務的剩餘出現情況
+      if (targetTask.longTermId) {
+        const lt = (appState.longTasks || []).find(item => item.id === targetTask.longTermId);
+        if (lt) {
+          const remainingLinkedTasks = [];
+          Object.values(appState.dailyPlans || {}).forEach(dayList => {
+            if (!Array.isArray(dayList)) return;
+            dayList.forEach(dt => {
+              if (dt.longTermId === targetTask.longTermId && (dt.subtaskId || null) === (targetTask.subtaskId || null)) {
+                remainingLinkedTasks.push(dt);
+              }
+            });
+          });
+
+          // 若該子任務只出現在剛才刪除的那日，或剩餘其他日期的關聯任務皆未完成，則同步更新為未完成
+          const hasAnyRemainingDone = remainingLinkedTasks.some(dt => Boolean(dt.done));
+
+          if (targetTask.subtaskId && Array.isArray(lt.subtasks)) {
+            const st = lt.subtasks.find(s => s.id === targetTask.subtaskId);
+            if (st) {
+              const nextStDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
+              if (st.done !== nextStDone) {
+                st.done = nextStDone;
+                updatedLongTerm = true;
+                if (!nextStDone) revertedSubtaskTitle = st.title;
+              }
+            }
+            const prevLtCompleted = Boolean(lt.completed);
+            recalculateLongTaskCompletion(lt, false);
+            if (Boolean(lt.completed) !== prevLtCompleted) {
+              updatedLongTerm = true;
+            }
+          } else {
+            const nextLtDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
+            if (Boolean(lt.completed) !== nextLtDone) {
+              lt.completed = nextLtDone;
+              updatedLongTerm = true;
+              if (!nextLtDone) revertedSubtaskTitle = lt.title;
+            }
+          }
+        }
+      }
+
       persistState();
       renderDailySection();
-      showToast('已刪除任務', 'info');
+      if (updatedLongTerm) {
+        renderLongTasks();
+      }
+
+      if (revertedSubtaskTitle) {
+        showToast(`已刪除任務，並將長期任務「${revertedSubtaskTitle}」同步更新為未完成`, 'info');
+      } else {
+        showToast('已刪除任務', 'info');
+      }
     };
 
     window.openImportFromLongTermModal = function() {
