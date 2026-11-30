@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796049023139,
+  "updatedAt": 1796049027524,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -72,13 +72,7 @@
       "category": "語言",
       "deadline": "2027-08-31",
       "completed": false,
-      "subtasks": [
-        {
-          "id": "st_1796049023139_0",
-          "title": "第一階段核心任務",
-          "done": false
-        }
-      ]
+      "subtasks": []
     }
   ],
   "dailyPlans": {
