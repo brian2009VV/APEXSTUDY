@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048439385,
+  "updatedAt": 1796048445622,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -40,33 +40,7 @@
       "category": "學術",
       "deadline": "2027-01-16",
       "completed": false,
-      "subtasks": [
-        {
-          "id": "st_1796047810477_0",
-          "title": "第一階段核心任務",
-          "done": false
-        },
-        {
-          "id": "st_1796048101332_3g8h",
-          "title": "C",
-          "done": false
-        },
-        {
-          "id": "st_1796048279991_4hob",
-          "title": "VV",
-          "done": false
-        },
-        {
-          "id": "st_1796048289461_pw9p",
-          "title": "C",
-          "done": false
-        },
-        {
-          "id": "st_1796048302059_epqw",
-          "title": "C",
-          "done": false
-        }
-      ]
+      "subtasks": []
     }
   ],
   "dailyPlans": {
