@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796049560645,
+  "updatedAt": 1796049579995,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -128,7 +128,7 @@
         "id": "dt_1796049560645",
         "title": "中國現代文學史",
         "category": "學術",
-        "priority": "medium",
+        "priority": "high",
         "timeSlot": "",
         "hours": 1.5,
         "done": false,
