@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044960755,
+  "updatedAt": 1796044965789,
   "goals": [],
   "keyDates": [],
   "longTasks": [
@@ -62,6 +62,17 @@
       },
       {
         "id": "dt_cp_1796044957855_0",
+        "title": "CC",
+        "category": "數學",
+        "priority": "high",
+        "timeSlot": "09:00 - 10:30",
+        "hours": 1.5,
+        "done": false
+      }
+    ],
+    "2026-12-02": [
+      {
+        "id": "dt_cp_1796044965789_0",
         "title": "CC",
         "category": "數學",
         "priority": "high",
