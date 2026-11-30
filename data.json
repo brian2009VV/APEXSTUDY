@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045719103,
+  "updatedAt": 1796045724617,
   "subjects": [
     {
       "id": "sub_1",
@@ -104,6 +104,17 @@
         "timeSlot": "09:00 - 10:00",
         "hours": 1,
         "done": false
+      },
+      {
+        "id": "dt_1796045724617_xse5",
+        "title": "[溫中文] 5",
+        "category": "程式練習",
+        "priority": "high",
+        "timeSlot": "待安排",
+        "hours": 1,
+        "done": false,
+        "longTermId": "lt_1796045719103",
+        "subtaskId": "st_1796045719103_0"
       }
     ],
     "2026-11-29": [
