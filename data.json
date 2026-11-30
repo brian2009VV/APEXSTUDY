@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048457932,
+  "updatedAt": 1796048463425,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -52,7 +52,7 @@
   "dailyPlans": {
     "2026-11-30": [
       {
-        "id": "dt_1796048457932_0c0j",
+        "id": "dt_1796048463425_og1c",
         "title": "[清華中文筆試特訓] 5",
         "category": "學術",
         "priority": "high",
@@ -62,7 +62,7 @@
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796048456763_0",
         "originDate": "2026-11-30",
-        "originTaskId": "dt_1796048457932_0c0j"
+        "originTaskId": "dt_1796048463425_og1c"
       }
     ],
     "2026-11-29": [],
