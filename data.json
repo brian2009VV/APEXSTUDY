@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048908644,
+  "updatedAt": 1796048910875,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -64,13 +64,7 @@
       "category": "其他",
       "deadline": "2027-01-16",
       "completed": false,
-      "subtasks": [
-        {
-          "id": "st_1796048887187_0",
-          "title": "第一階段核心任務",
-          "done": false
-        }
-      ]
+      "subtasks": []
     }
   ],
   "dailyPlans": {
