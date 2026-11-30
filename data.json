@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045735816,
+  "updatedAt": 1796045745712,
   "subjects": [
     {
       "id": "sub_1",
@@ -128,26 +128,7 @@
         "done": true
       }
     ],
-    "2026-12-01": [
-      {
-        "id": "dt_1796044947942_4b9z",
-        "title": "[溫中文] CC",
-        "category": "語文",
-        "priority": "high",
-        "timeSlot": "待安排",
-        "hours": 1.5,
-        "done": true
-      },
-      {
-        "id": "dt_cp_1796044957855_0",
-        "title": "CC",
-        "category": "數學",
-        "priority": "high",
-        "timeSlot": "09:00 - 10:30",
-        "hours": 1.5,
-        "done": true
-      }
-    ],
+    "2026-12-01": [],
     "2026-12-02": []
   },
   "journals": {
