@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045005502,
+  "updatedAt": 1796045014795,
   "goals": [
     {
       "id": "g_1796045005502",
@@ -82,7 +82,7 @@
         "priority": "high",
         "timeSlot": "09:00 - 10:30",
         "hours": 1.5,
-        "done": false
+        "done": true
       }
     ],
     "2026-12-02": []
@@ -116,6 +116,15 @@
       "reflection": ""
     },
     "2026-11-29": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-03": {
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
