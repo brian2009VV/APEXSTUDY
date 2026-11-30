@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046921008,
+  "updatedAt": 1796046925830,
   "subjects": [
     {
       "id": "sub_1",
@@ -129,21 +129,7 @@
         "originTaskId": "dt_1796045780305"
       }
     ],
-    "2026-11-24": [
-      {
-        "id": "dt_1796046361096",
-        "title": "A",
-        "category": "英文閱讀",
-        "priority": "medium",
-        "timeSlot": "",
-        "hours": 1,
-        "done": true,
-        "carriedToDate": "2026-12-01",
-        "completedOnDate": "2026-12-01",
-        "originDate": "2026-11-24",
-        "originTaskId": "dt_1796046361096"
-      }
-    ],
+    "2026-11-24": [],
     "2026-11-23": []
   },
   "journals": {
