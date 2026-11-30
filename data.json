@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048848053,
+  "updatedAt": 1796048870668,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -51,6 +51,20 @@
       "subtasks": [
         {
           "id": "st_1796048848052_0",
+          "title": "第一階段核心任務",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "lt_1796048870668",
+      "title": "清華數學筆試特訓",
+      "category": "學術",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": [
+        {
+          "id": "st_1796048870668_0",
           "title": "第一階段核心任務",
           "done": false
         }
