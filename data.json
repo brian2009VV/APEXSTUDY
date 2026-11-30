@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045745712,
+  "updatedAt": 1796045748938,
   "subjects": [
     {
       "id": "sub_1",
@@ -65,7 +65,7 @@
       "title": "溫中文",
       "category": "程式練習",
       "deadline": "2026-12-21",
-      "completed": false,
+      "completed": true,
       "subtasks": [
         {
           "id": "st_1796045719103_0",
@@ -75,12 +75,12 @@
         {
           "id": "st_1796045719103_1",
           "title": "5",
-          "done": false
+          "done": true
         },
         {
           "id": "st_1796045719103_2",
           "title": "5",
-          "done": false
+          "done": true
         }
       ]
     }
