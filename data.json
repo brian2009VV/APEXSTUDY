@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046929635,
+  "updatedAt": 1796046931083,
   "subjects": [
     {
       "id": "sub_1",
@@ -99,21 +99,7 @@
       }
     ],
     "2026-12-02": [],
-    "2026-11-28": [
-      {
-        "id": "dt_1796045775259",
-        "title": "CC",
-        "category": "程式練習",
-        "priority": "medium",
-        "timeSlot": "",
-        "hours": 1,
-        "done": true,
-        "carriedToDate": "2026-11-30",
-        "completedOnDate": "2026-11-30",
-        "originDate": "2026-11-28",
-        "originTaskId": "dt_1796045775259"
-      }
-    ],
+    "2026-11-28": [],
     "2026-11-27": [],
     "2026-11-24": [],
     "2026-11-23": []
