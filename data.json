@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796047430509,
+  "updatedAt": 1796047438994,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -9,7 +9,7 @@
     {
       "id": "sub_1796047360501",
       "name": "語言",
-      "color": "crimson"
+      "color": "blue"
     }
   ],
   "goals": [
