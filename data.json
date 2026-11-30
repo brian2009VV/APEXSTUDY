@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796047423809,
+  "updatedAt": 1796047426786,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -39,7 +39,7 @@
       "bedtime": "02:45",
       "waketime": "07:45",
       "sleepHours": 5,
-      "sleepQuality": "普通",
+      "sleepQuality": "欠佳",
       "mood": "平靜穩定",
       "energy": 3,
       "reflection": "APEXSTUDY啟動！全新開始！"
