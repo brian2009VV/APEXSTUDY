@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044950127,
+  "updatedAt": 1796044952002,
   "goals": [],
   "keyDates": [],
   "longTasks": [
@@ -12,7 +12,7 @@
         {
           "id": "st_1796044929158_0",
           "title": "CC",
-          "done": true
+          "done": false
         },
         {
           "id": "st_1796044929158_1",
