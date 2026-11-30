@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046912868,
+  "updatedAt": 1796046915356,
   "subjects": [
     {
       "id": "sub_1",
@@ -47,19 +47,7 @@
   "longTasks": [],
   "dailyPlans": {
     "2026-11-30": [],
-    "2026-11-29": [
-      {
-        "id": "dt_1796044931953_m2cd",
-        "title": "[溫中文] CC",
-        "category": "語文",
-        "priority": "high",
-        "timeSlot": "待安排",
-        "hours": 1.5,
-        "done": true,
-        "originDate": "2026-11-29",
-        "originTaskId": "dt_1796044931953_m2cd"
-      }
-    ],
+    "2026-11-29": [],
     "2026-12-01": [
       {
         "id": "dt_cp_1796046380470_0_0",
