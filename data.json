@@ -1,5 +1,37 @@
 {
-  "updatedAt": 1796045090231,
+  "updatedAt": 1796045298060,
+  "subjects": [
+    {
+      "id": "sub_1",
+      "name": "英文閱讀",
+      "color": "blue"
+    },
+    {
+      "id": "sub_2",
+      "name": "程式練習",
+      "color": "crimson"
+    },
+    {
+      "id": "sub_3",
+      "name": "通識筆記",
+      "color": "amber"
+    },
+    {
+      "id": "sub_4",
+      "name": "日常運動",
+      "color": "emerald"
+    },
+    {
+      "id": "sub_auto_qreeg",
+      "name": "數學",
+      "color": "zinc"
+    },
+    {
+      "id": "sub_auto_33e2s",
+      "name": "語文",
+      "color": "zinc"
+    }
+  ],
   "goals": [
     {
       "id": "g_1796045005502",
@@ -67,7 +99,7 @@
     "2026-11-30": {
       "bedtime": "23:30",
       "waketime": "07:00",
-      "sleepHours": 8.5,
+      "sleepHours": 7.5,
       "sleepQuality": "良好",
       "mood": "專注充實",
       "energy": 4,
@@ -104,6 +136,87 @@
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2027-01-16": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2027-01-09": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2027-01-29": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2027-01-14": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2027-01-30": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2027-01-28": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-11-24": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-11-26": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-11-27": {
+      "bedtime": "01:30",
+      "waketime": "07:00",
+      "sleepHours": 5.5,
       "sleepQuality": "良好",
       "mood": "專注充實",
       "energy": 4,
