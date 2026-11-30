@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796047053639,
+  "updatedAt": 1796047244683,
   "subjects": [
     {
       "id": "sub_1",
@@ -42,7 +42,16 @@
       "color": "zinc"
     }
   ],
-  "goals": [],
+  "goals": [
+    {
+      "id": "g_1796047244683",
+      "title": "全力以赴‧考入清華",
+      "mantra": "Talent without working hard is nothing",
+      "statusNote": "",
+      "targetDate": "2027-01-16",
+      "progress": 0
+    }
+  ],
   "keyDates": [],
   "longTasks": [],
   "dailyPlans": {
