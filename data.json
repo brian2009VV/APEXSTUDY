@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044574727,
+  "updatedAt": 1796044578781,
   "goals": [],
   "keyDates": [],
   "longTasks": [],
@@ -23,7 +23,7 @@
         "priority": "medium",
         "timeSlot": "09:00 - 10:30",
         "hours": 1.5,
-        "done": false
+        "done": true
       }
     ]
   },
