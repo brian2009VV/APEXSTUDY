@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796049027524,
+  "updatedAt": 1796049054659,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -40,7 +40,13 @@
       "category": "學術",
       "deadline": "2027-01-16",
       "completed": false,
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "st_1796049054658_otak",
+          "title": "C",
+          "done": false
+        }
+      ]
     },
     {
       "id": "lt_1796048848053",
@@ -76,7 +82,21 @@
     }
   ],
   "dailyPlans": {
-    "2026-11-30": [],
+    "2026-11-30": [
+      {
+        "id": "dt_1796049054658",
+        "title": "C",
+        "category": "其他",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "originDate": "2026-11-30",
+        "originTaskId": "dt_1796049054658",
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796049054658_otak"
+      }
+    ],
     "2026-11-29": [],
     "2026-12-01": [],
     "2026-12-02": [],
