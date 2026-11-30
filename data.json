@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046896111,
+  "updatedAt": 1796046897709,
   "subjects": [
     {
       "id": "sub_1",
@@ -42,16 +42,7 @@
       "color": "zinc"
     }
   ],
-  "goals": [
-    {
-      "id": "g_1796045005502",
-      "title": "VV",
-      "mantra": "CC",
-      "targetDate": "2027-01-16",
-      "progress": 59,
-      "statusNote": "DD木"
-    }
-  ],
+  "goals": [],
   "keyDates": [
     {
       "id": "kd_1796046325119",
