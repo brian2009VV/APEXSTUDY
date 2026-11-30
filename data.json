@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045014795,
+  "updatedAt": 1796045024696,
   "goals": [
     {
       "id": "g_1796045005502",
@@ -17,31 +17,7 @@
       "tag": "核心考試"
     }
   ],
-  "longTasks": [
-    {
-      "id": "lt_1796044929158",
-      "title": "溫中文",
-      "category": "語文",
-      "deadline": "2027-06-30",
-      "subtasks": [
-        {
-          "id": "st_1796044929158_0",
-          "title": "CC",
-          "done": false
-        },
-        {
-          "id": "st_1796044929158_1",
-          "title": "VV",
-          "done": false
-        },
-        {
-          "id": "st_1796044929158_2",
-          "title": "KK",
-          "done": false
-        }
-      ]
-    }
-  ],
+  "longTasks": [],
   "dailyPlans": {
     "2026-11-30": [
       {
