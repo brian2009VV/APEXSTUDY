@@ -1,41 +1,6 @@
 {
-  "updatedAt": 1796047277884,
+  "updatedAt": 1796047297841,
   "subjects": [
-    {
-      "id": "sub_1",
-      "name": "英文閱讀",
-      "color": "blue"
-    },
-    {
-      "id": "sub_2",
-      "name": "程式練習",
-      "color": "crimson"
-    },
-    {
-      "id": "sub_3",
-      "name": "通識筆記",
-      "color": "amber"
-    },
-    {
-      "id": "sub_4",
-      "name": "日常運動",
-      "color": "emerald"
-    },
-    {
-      "id": "sub_auto_qreeg",
-      "name": "數學",
-      "color": "zinc"
-    },
-    {
-      "id": "sub_auto_33e2s",
-      "name": "語文",
-      "color": "zinc"
-    },
-    {
-      "id": "sub_auto_l5rzq",
-      "name": "數學",
-      "color": "zinc"
-    },
     {
       "id": "sub_auto_ktzld",
       "name": "語文",
