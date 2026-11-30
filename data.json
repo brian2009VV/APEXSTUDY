@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046931083,
+  "updatedAt": 1796046937116,
   "subjects": [
     {
       "id": "sub_1",
@@ -48,56 +48,7 @@
   "dailyPlans": {
     "2026-11-30": [],
     "2026-11-29": [],
-    "2026-12-01": [
-      {
-        "id": "dt_cp_1796046380470_0_0",
-        "title": "A",
-        "category": "英文閱讀",
-        "priority": "medium",
-        "timeSlot": "",
-        "hours": 1,
-        "done": true,
-        "carriedToDate": "2026-11-30",
-        "originDate": "2026-11-24",
-        "originTaskId": "dt_1796046361096"
-      },
-      {
-        "id": "dt_cp_1796046380470_1_0",
-        "title": "CC",
-        "category": "英文閱讀",
-        "priority": "medium",
-        "timeSlot": "09:00 - 10:00",
-        "hours": 1,
-        "done": false,
-        "originDate": "2026-11-30",
-        "originTaskId": "dt_1796045400858"
-      },
-      {
-        "id": "dt_cp_1796046380470_2_1",
-        "title": "[溫中文] 5",
-        "category": "程式練習",
-        "priority": "high",
-        "timeSlot": "待安排",
-        "hours": 1,
-        "done": false,
-        "longTermId": "lt_1796045719103",
-        "subtaskId": "st_1796045719103_0",
-        "originDate": "2026-11-30",
-        "originTaskId": "dt_1796045724617_xse5"
-      },
-      {
-        "id": "dt_cp_1796046766668_0_0",
-        "title": "DDDD",
-        "category": "英文閱讀",
-        "priority": "medium",
-        "timeSlot": "",
-        "hours": 1,
-        "done": true,
-        "originDate": "2026-11-23",
-        "originTaskId": "dt_1796046757131",
-        "completedOnDate": "2026-12-01"
-      }
-    ],
+    "2026-12-01": [],
     "2026-12-02": [],
     "2026-11-28": [],
     "2026-11-27": [],
