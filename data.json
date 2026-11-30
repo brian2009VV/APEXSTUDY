@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048279991,
+  "updatedAt": 1796048282101,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -54,7 +54,7 @@
         {
           "id": "st_1796048279991_4hob",
           "title": "VV",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -68,11 +68,12 @@
         "priority": "medium",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796048279991",
         "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796048279991_4hob"
+        "subtaskId": "st_1796048279991_4hob",
+        "completedOnDate": "2026-11-30"
       }
     ],
     "2026-11-29": [],
