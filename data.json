@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045859201,
+  "updatedAt": 1796045869726,
   "subjects": [
     {
       "id": "sub_1",
@@ -48,7 +48,8 @@
       "title": "VV",
       "mantra": "CC",
       "targetDate": "2027-01-16",
-      "progress": 48
+      "progress": 44,
+      "statusNote": "DD木"
     }
   ],
   "keyDates": [
