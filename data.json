@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044561479,
+  "updatedAt": 1796044574727,
   "goals": [],
   "keyDates": [],
   "longTasks": [],
@@ -10,6 +10,17 @@
         "title": "CC",
         "category": "數學",
         "priority": "high",
+        "timeSlot": "09:00 - 10:30",
+        "hours": 1.5,
+        "done": false
+      }
+    ],
+    "2026-11-29": [
+      {
+        "id": "dt_1796044574727",
+        "title": "VVV",
+        "category": "數學",
+        "priority": "medium",
         "timeSlot": "09:00 - 10:30",
         "hours": 1.5,
         "done": false
@@ -36,6 +47,15 @@
       "reflection": ""
     },
     "2026-12-02": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-11-29": {
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
