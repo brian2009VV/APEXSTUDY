@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APEX STUDY // 個人學習規劃與狀態追蹤系統 (Google Drive 版)</title>
+  <title>APEX STUDY // 個人學習規劃與狀態追蹤系統</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -14,8 +14,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- Chart.js for Analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Google Identity Services (GIS) for OAuth 2.0 -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <script>
     tailwind.config = {
@@ -91,7 +89,147 @@
 <body class="bg-zinc-100 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-white tech-grid-bg min-h-screen flex flex-col">
 
   <!-- Toast 通知容器 (取代 alert) -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== 全屏安全登入與倉庫綁定遮罩 (未解鎖前不可關閉) ==================== -->
+  <div id="auth-gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 backdrop-blur-xl p-4 overflow-y-auto tech-grid-bg">
+    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-7 shadow-2xl space-y-5 my-auto relative overflow-hidden">
+      <!-- 頂部紅光裝飾線 -->
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-crimson-900 via-crimson-500 to-crimson-900"></div>
+
+      <!-- 品牌與加密聲明 -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-900 flex items-center justify-center text-white shadow-lg shadow-crimson-600/30 border border-crimson-500/40">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black tracking-wider text-lg text-zinc-900 dark:text-white">APEX STUDY</span>
+              <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-500 border border-crimson-500/30">AES-256</span>
+            </div>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">端對端加密個人學習與狀態追蹤庫</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-100 dark:bg-obsidian-800 text-zinc-600 dark:text-zinc-300 hover:border-crimson-500 border border-transparent transition" title="切換深淺色">
+          <i id="auth-theme-icon" class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+
+      <!-- 模式切換分頁：登入 vs 首次設定 / 綁定倉庫 -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition">
+          <i class="fa-solid fa-key mr-1"></i> 帳號密碼登入
+        </button>
+        <button type="button" id="auth-tab-setup" onclick="switchAuthTab('setup')" class="py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
+          <i class="fa-brands fa-github mr-1"></i> 首次設定 / 綁定倉庫
+        </button>
+      </div>
+
+      <!-- 分頁 A：帳號密碼登入 (Login) -->
+      <form id="auth-login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div id="login-repo-status-banner" class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs">
+          <span class="text-zinc-500 flex items-center gap-1.5">
+            <i class="fa-brands fa-github text-crimson-500"></i>
+            <span id="login-bound-repo-text">尚未綁定 GitHub 倉庫</span>
+          </span>
+          <button type="button" onclick="switchAuthTab('setup')" class="text-crimson-500 hover:underline font-semibold">設定連線</button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-zinc-700 dark:text-zinc-300">個人帳號 (Username)</label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+              <input type="text" id="login-username" required autocomplete="username" placeholder="輸入您設定的登入帳號" class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-zinc-700 dark:text-zinc-300">加密解密密碼 (Password)</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+              <input type="password" id="login-password" required autocomplete="current-password" placeholder="輸入密碼以解密 GitHub 資料" class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none pt-0.5">
+            <input type="checkbox" id="login-remember" checked class="w-4 h-4 rounded accent-crimson-600 cursor-pointer" />
+            <span>在此設備記住登入狀態（下次開啟自動解密進入）</span>
+          </label>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/25 flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-unlock-keyhole"></i>
+          <span>解密並進入學習系統</span>
+        </button>
+      </form>
+
+      <!-- 分頁 B：首次設定 / 綁定倉庫 (Setup) -->
+      <form id="auth-setup-form" onsubmit="handleSetupSubmit(event)" class="hidden space-y-3.5">
+        <!-- 快速貼入跨設備連接碼 -->
+        <div class="p-3 rounded-xl bg-crimson-600/10 border border-crimson-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-crimson-600 dark:text-crimson-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i> 已有其他設備？貼入「跨設備連接碼」
+            </span>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="setup-connect-code" placeholder="貼上 Base64 連接碼自動填入倉庫資訊..." class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            <button type="button" onclick="applyConnectCodeToSetup()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shrink-0 transition">
+              解析填入
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">設定帳號 (Username)</label>
+            <input type="text" id="setup-username" required placeholder="例如：alex2027" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">設定加密密碼</label>
+            <input type="password" id="setup-password" required placeholder="至少 6 位字元" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">GitHub 用戶名 (Owner)</label>
+            <input type="text" id="setup-owner" required placeholder="例如：octocat" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">倉庫名稱 (Repo)</label>
+            <input type="text" id="setup-repo" required placeholder="例如：study-tracker" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-semibold">GitHub Personal Access Token (PAT)</label>
+            <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer" class="text-[10px] text-crimson-500 hover:underline">
+              前往 GitHub 產生 Token <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+            </a>
+          </div>
+          <input type="password" id="setup-token" required placeholder="github_pat_... 或 ghp_... (需具備 Contents 讀寫權限)" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
+          <input type="checkbox" id="setup-remember" checked class="w-4 h-4 rounded accent-crimson-600 cursor-pointer" />
+          <span>在此設備記住登入狀態</span>
+        </label>
+
+        <button type="submit" id="setup-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/25 flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-link"></i>
+          <span>驗證倉庫並初始化加密同步</span>
+        </button>
+      </form>
+
+      <p class="text-[11px] text-center text-zinc-400 leading-relaxed">
+        所有資料均於瀏覽器端以 <span class="font-mono text-zinc-500 dark:text-zinc-300">PBKDF2 + AES-256-GCM</span> 加密後存入倉庫 <span class="font-mono">data.json</span>，密碼不會上傳至任何伺服器。
+      </p>
+    </div>
+  </div>
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-obsidian-900/90 border-b border-zinc-200 dark:border-zinc-800/80">
@@ -104,26 +242,19 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-black tracking-wider text-base sm:text-lg bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent">APEX STUDY</span>
-            <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400 border border-crimson-500/30">G-DRIVE SYNC</span>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400 border border-crimson-500/30">E2EE GITHUB</span>
           </div>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">個人學習規劃與狀態追蹤 · 資料存於個人雲端硬碟</p>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">個人學習規劃與狀態追蹤系統</p>
         </div>
       </div>
 
-      <!-- Google Drive 同步狀態與操作按鈕區 -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- 快速連接 / 同步按鈕 (當已設定 Client ID 但未授權時顯示) -->
-        <button onclick="connectGoogleDrive()" id="quick-connect-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/30 transition">
-          <i class="fa-brands fa-google-drive"></i>
-          <span class="hidden sm:inline">連接 Google Drive</span>
-          <span class="sm:hidden">連接</span>
-        </button>
-
-        <!-- Google Drive 同步狀態膠囊 -->
-        <button onclick="openSyncModal()" id="sync-status-btn" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 transition cursor-pointer" title="Google Drive 同步設定與狀態">
-          <i class="fa-brands fa-google-drive text-crimson-500 text-xs"></i>
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
-          <span id="sync-label" class="max-w-[120px] sm:max-w-[190px] truncate font-semibold">未設定 Client ID</span>
+      <!-- 同步狀態與操作按鈕區 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- GitHub 加密同步狀態膠囊 -->
+        <button onclick="openSyncModal()" id="sync-status-btn" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 transition cursor-pointer" title="帳號與 GitHub 同步設定">
+          <i class="fa-brands fa-github text-crimson-500 text-xs"></i>
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="sync-label" class="max-w-[125px] sm:max-w-[190px] truncate font-semibold">已加密同步 · GitHub</span>
         </button>
 
         <!-- 數據統計切換按鈕 (桌面端) -->
@@ -137,9 +268,9 @@
           <i id="theme-icon" class="fa-solid fa-sun"></i>
         </button>
 
-        <!-- 系統設定 / 備份管理 -->
-        <button onclick="openModal('settings-modal')" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="使用指南與資料管理">
-          <i class="fa-solid fa-sliders"></i>
+        <!-- 鎖定畫面快捷按鈕 -->
+        <button onclick="lockSession()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="登出並鎖定畫面">
+          <i class="fa-solid fa-lock"></i>
         </button>
       </div>
     </div>
@@ -158,7 +289,7 @@
             <h2 class="font-bold text-base sm:text-lg tracking-tight">最終目標 // ULTIMATE GOALS</h2>
           </div>
           <button onclick="openGoalModal()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/30 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-plus"></i> 設定目標
+            <i class="fa-solid fa-plus"></i> 新增目標
           </button>
         </div>
         <div id="ultimate-goals-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -183,7 +314,7 @@
       </div>
     </section>
 
-    <!-- 主規劃與日誌視圖 -->
+    <!-- 主規劃工作區 -->
     <div id="view-planner" class="space-y-6">
       <!-- 日期選擇與當日狀態總覽控制條 -->
       <div class="bg-white dark:bg-obsidian-900 rounded-2xl p-3 sm:p-4 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -194,14 +325,14 @@
           </button>
           <div class="flex items-center gap-2 bg-zinc-100 dark:bg-obsidian-800 px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700/70">
             <i class="fa-regular fa-calendar text-crimson-500"></i>
-            <input type="date" id="active-date-picker" onchange="selectDate(this.value)" class="bg-transparent text-sm font-bold focus:outline-none cursor-pointer dark:color-scheme-dark" />
+            <input type="date" id="active-date-picker" onchange="selectDate(this.value)" class="bg-transparent text-sm font-bold focus:outline-none cursor-pointer" />
             <span id="active-date-weekday" class="text-xs font-semibold px-2 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400">週一</span>
           </div>
           <button onclick="changeSelectedDate(1)" class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 flex items-center justify-center transition" title="後一天">
             <i class="fa-solid fa-chevron-right"></i>
           </button>
           <button onclick="goToToday()" class="px-3 h-10 rounded-xl text-xs font-bold bg-zinc-100 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 transition">
-            今天
+            回到今天
           </button>
         </div>
 
@@ -225,15 +356,15 @@
       <!-- 主工作區三欄佈局 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- 欄位 1：長期任務與階段里程碑 (Long-term Tasks) -->
+        <!-- 欄位 1：長期任務與階段里程碑 -->
         <div id="panel-longterm" class="lg:col-span-4 bg-white dark:bg-obsidian-900 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm card-glow space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i class="fa-solid fa-layer-group text-crimson-500"></i>
-                <span>長期任務拆解</span>
+                <span>長期任務與里程碑</span>
               </h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">拆解階段子任務，一鍵排入當日計畫</p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">拆解階段目標，一鍵排入今日計畫</p>
             </div>
             <button onclick="openLongTaskModal()" class="px-3 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
               <i class="fa-solid fa-plus"></i> 新增
@@ -250,18 +381,16 @@
           </div>
 
           <!-- 長期任務列表 -->
-          <div id="longterm-tasks-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
-            <!-- 動態渲染長期任務卡片 -->
-          </div>
+          <div id="longterm-tasks-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- 欄位 2：每日學習任務規劃 (Daily Study Planner) -->
+        <!-- 欄位 2：每日學習任務規劃 -->
         <div id="panel-daily" class="lg:col-span-4 bg-white dark:bg-obsidian-900 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm card-glow space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i class="fa-solid fa-list-check text-crimson-500"></i>
-                <span>每日學習任務規劃</span>
+                <span>當日學習任務規劃</span>
               </h3>
               <p id="daily-panel-subtitle" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">聚焦今日執行清單</p>
             </div>
@@ -270,7 +399,7 @@
             </button>
           </div>
 
-          <!-- 快捷工具列：複製昨日未完成 & 從長期任務匯入 -->
+          <!-- 快捷工具列 -->
           <div class="grid grid-cols-2 gap-2">
             <button onclick="copyYesterdayUnfinished()" class="px-2.5 py-2 rounded-xl bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 border border-zinc-200 dark:border-zinc-700/70 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
               <i class="fa-solid fa-clock-rotate-left text-crimson-500"></i>
@@ -285,7 +414,7 @@
           <!-- 進度條 -->
           <div class="space-y-1">
             <div class="flex justify-between text-xs font-medium">
-              <span class="text-zinc-500">當日完成進度</span>
+              <span class="text-zinc-500">今日完成進度</span>
               <span id="daily-progress-text" class="font-mono font-bold text-crimson-500">0 / 0</span>
             </div>
             <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
@@ -294,20 +423,18 @@
           </div>
 
           <!-- 每日任務清單 -->
-          <div id="daily-tasks-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
-            <!-- 動態渲染當日任務 -->
-          </div>
+          <div id="daily-tasks-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- 欄位 3：每日身心狀態與心得日誌 (Daily Wellness & Reflection) -->
+        <!-- 欄位 3：每日身心狀態與心得日誌 -->
         <div id="panel-wellbeing" class="lg:col-span-4 bg-white dark:bg-obsidian-900 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm card-glow space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i class="fa-solid fa-heart-pulse text-crimson-500"></i>
-                <span>睡眠、心情與心得日誌</span>
+                <span>睡眠、心情與每日心得</span>
               </h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">作息與復盤筆記（自動即時儲存）</p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">作息與復盤日誌（自動加密同步）</p>
             </div>
             <span id="journal-saved-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
               <i class="fa-solid fa-check"></i> 已儲存
@@ -318,7 +445,7 @@
           <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
-                <i class="fa-solid fa-moon text-crimson-500"></i> 睡眠時間與品質
+                <i class="fa-solid fa-moon text-crimson-500"></i> 睡眠時長與品質
               </span>
               <span id="sleep-duration-display" class="text-sm font-black font-mono text-crimson-600 dark:text-crimson-400">7.5 小時</span>
             </div>
@@ -353,7 +480,7 @@
             </div>
           </div>
 
-          <!-- 2. 每日心情與能量指數 (1-5) -->
+          <!-- 2. 每日心情與能量指數 (1 - 5) -->
           <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
@@ -386,19 +513,25 @@
             </div>
 
             <div>
-              <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
+              <div class="flex justify-between text-[11px] text-zinc-500 mb-1.5">
                 <span>能量指數 (1 - 5)</span>
                 <span id="energy-value-display" class="font-mono font-bold text-crimson-500">4 / 5</span>
               </div>
-              <input type="range" id="energy-slider" min="1" max="5" step="1" value="4" oninput="handleEnergyChange(this.value)" class="w-full accent-crimson-600 cursor-pointer" />
+              <div class="grid grid-cols-5 gap-1.5" id="energy-selector-group">
+                <button type="button" onclick="handleEnergyChange(1)" data-energy="1" class="energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 transition">1</button>
+                <button type="button" onclick="handleEnergyChange(2)" data-energy="2" class="energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 transition">2</button>
+                <button type="button" onclick="handleEnergyChange(3)" data-energy="3" class="energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 transition">3</button>
+                <button type="button" onclick="handleEnergyChange(4)" data-energy="4" class="energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 transition">4</button>
+                <button type="button" onclick="handleEnergyChange(5)" data-energy="5" class="energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-700 transition">5</button>
+              </div>
             </div>
           </div>
 
-          <!-- 3. 每日心得復盤 -->
+          <!-- 3. 每日心得筆記 -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
-                <i class="fa-solid fa-pen-nib text-crimson-500"></i> 每日學習心得復盤
+                <i class="fa-solid fa-pen-nib text-crimson-500"></i> 每日學習心得與反思
               </span>
               <button type="button" onclick="insertReflectionTemplate()" class="text-[11px] text-crimson-500 hover:underline font-medium">
                 + 插入復盤模板
@@ -410,7 +543,7 @@
       </div>
     </div>
 
-    <!-- 數據統計與歷史回顧視圖 (Analytics & History) -->
+    <!-- 數據統計與歷史回顧視圖 -->
     <section id="view-analytics" class="hidden space-y-6">
       <div class="bg-white dark:bg-obsidian-900 rounded-2xl p-4 sm:p-6 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
@@ -419,7 +552,7 @@
               <i class="fa-solid fa-chart-area text-crimson-500"></i>
               <span>學習效能與作息數據分析</span>
             </h2>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">追蹤任務完成率、睡眠時數與各科目投入時間</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">追蹤任務完成率、睡眠時數與情緒狀態的長期關聯</p>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="setAnalyticsRange(7)" id="range-7-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-crimson-600 text-white transition">近 7 天</button>
@@ -459,7 +592,7 @@
           <!-- 雙軸折線長條圖：完成率 vs 睡眠時數 -->
           <div class="lg:col-span-8 p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
             <h4 class="text-sm font-bold mb-3 flex items-center justify-between">
-              <span>每日任務完成率 (%) 與睡眠時數 (hr) 趨勢對照</span>
+              <span>每日學習完成率 (%) 與睡眠時數 (hr) 趨勢</span>
               <span class="text-[11px] font-normal text-zinc-500">點擊長條可跳轉至該日復盤</span>
             </h4>
             <div class="relative h-64 sm:h-72 w-full">
@@ -467,13 +600,13 @@
             </div>
           </div>
 
-          <!-- 圓環圖：各科目投入時間分佈 -->
+          <!-- 圓餅圖：心情分佈統計 -->
           <div class="lg:col-span-4 p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between">
-            <h4 class="text-sm font-bold mb-3">各科目投入時間分佈 (hr)</h4>
+            <h4 class="text-sm font-bold mb-3">區間心情分佈比例</h4>
             <div class="relative h-56 w-full flex items-center justify-center">
-              <canvas id="subjectChart"></canvas>
+              <canvas id="moodChart"></canvas>
             </div>
-            <div id="subject-legend-custom" class="mt-3 grid grid-cols-2 gap-1.5 text-xs"></div>
+            <div id="mood-legend-custom" class="mt-3 grid grid-cols-2 gap-1.5 text-xs"></div>
           </div>
         </div>
 
@@ -483,9 +616,7 @@
             <i class="fa-solid fa-book-open text-crimson-500"></i>
             <span>近期心得日誌時間軸</span>
           </h4>
-          <div id="history-journal-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- 動態渲染近期有填寫心得的日期卡片 -->
-          </div>
+          <div id="history-journal-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
       </div>
     </section>
@@ -497,7 +628,7 @@
     <div class="grid grid-cols-4 h-16">
       <button onclick="switchMobileSection('daily')" data-mob-tab="daily" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-crimson-600 dark:text-crimson-400 font-bold">
         <i class="fa-solid fa-list-check text-base"></i>
-        <span class="text-[10px]">每日任務</span>
+        <span class="text-[10px]">今日任務</span>
       </button>
       <button onclick="switchMobileSection('longterm')" data-mob-tab="longterm" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500 dark:text-zinc-400 font-medium">
         <i class="fa-solid fa-layer-group text-base"></i>
@@ -509,123 +640,100 @@
       </button>
       <button onclick="switchMobileSection('analytics')" data-mob-tab="analytics" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500 dark:text-zinc-400 font-medium">
         <i class="fa-solid fa-chart-line text-base"></i>
-        <span class="text-[10px]">數據分析</span>
+        <span class="text-[10px]">數據統計</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== MODALS (彈出視窗) ==================== -->
 
-  <!-- 1. Google Drive 同步設定精靈 Modal -->
-  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+  <!-- 1. 帳號與 GitHub 同步設定視窗 -->
+  <div id="sync-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
         <h3 class="font-bold text-lg flex items-center gap-2">
-          <i class="fa-brands fa-google-drive text-crimson-500"></i>
-          <span>Google Drive 無伺服器同步設定精靈</span>
+          <i class="fa-brands fa-github text-crimson-500"></i>
+          <span>帳號與 GitHub 加密同步</span>
         </h3>
         <button onclick="closeModal('sync-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- 當前連線與檔案狀態 -->
+      <!-- 目前連線與帳號狀態 -->
       <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-crimson-500">Google Drive 同步狀態</span>
-          <span id="drive-status-badge" class="text-[11px] px-2 py-0.5 rounded bg-zinc-200 dark:bg-obsidian-800 font-mono font-bold">未設定 Client ID</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-crimson-500">端對端加密連線資訊</span>
+          <span id="modal-sync-badge" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-mono font-bold">AES-256 已啟用</span>
         </div>
-
-        <div id="drive-file-info-box" class="hidden p-3 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 text-xs space-y-1.5">
-          <div class="flex justify-between">
-            <span class="text-zinc-500">雲端檔案名稱：</span>
-            <span class="font-mono font-bold text-zinc-900 dark:text-white">study_tracker_data.json</span>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[10px] text-zinc-500">登入帳號</div>
+            <div id="modal-account-username" class="font-bold font-mono truncate mt-0.5">--</div>
           </div>
-          <div class="flex justify-between">
-            <span class="text-zinc-500">最後同步時間：</span>
-            <span id="drive-last-sync-time" class="font-mono text-emerald-500 font-semibold">--</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-zinc-500">權限範圍 (Scope)：</span>
-            <span class="font-mono text-zinc-400">drive.file (僅限本應用檔案)</span>
+          <div class="p-2.5 rounded-lg bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[10px] text-zinc-500">目標 GitHub 倉庫</div>
+            <div id="modal-repo-fullname" class="font-bold font-mono truncate mt-0.5">--</div>
           </div>
         </div>
+        <div class="text-[11px] text-zinc-500 flex items-center justify-between">
+          <span>上次雲端寫入時間：</span>
+          <span id="modal-last-sync-time" class="font-mono">--</span>
+        </div>
 
-        <!-- 連接 / 立即同步按鈕群 -->
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button onclick="connectGoogleDrive()" id="modal-connect-drive-btn" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-md shadow-crimson-600/20 flex items-center justify-center gap-2 transition">
-            <i class="fa-brands fa-google"></i>
-            <span>連接並授權 Google Drive</span>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="forcePushGitHub()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-cloud-arrow-up"></i> 立即同步上傳
           </button>
-          <button onclick="manualSyncNow()" id="modal-sync-now-btn" class="hidden py-2.5 px-3.5 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-rotate text-crimson-500"></i>
-            <span>立即同步</span>
-          </button>
-          <button onclick="disconnectGoogleDrive()" id="modal-disconnect-btn" class="hidden py-2.5 px-3 rounded-xl text-xs font-bold bg-red-600/15 text-red-500 hover:bg-red-600 hover:text-white border border-red-500/30 items-center justify-center gap-1.5 transition" title="中斷目前工作階段連線">
-            <i class="fa-solid fa-link-slash"></i>
+          <button type="button" onclick="pullFromGitHubManual()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-cloud-arrow-down text-crimson-500"></i> 從雲端拉取
           </button>
         </div>
       </div>
 
-      <!-- Step 1: 填入 Google OAuth Client ID -->
-      <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <label for="google-client-id-input" class="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
-            步驟 1：貼上您的 Google OAuth Client ID
-          </label>
-          <span class="text-[10px] text-zinc-400">僅儲存在您的瀏覽器本機</span>
-        </div>
-
-        <div class="flex gap-2">
-          <input type="text" id="google-client-id-input" placeholder="123456789-xxxxxx.apps.googleusercontent.com" class="flex-1 px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-          <button onclick="saveGoogleClientId()" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 transition shrink-0">
-            儲存
-          </button>
-        </div>
-
-        <!-- 一鍵複製當前網域 (已授權的 JavaScript 來源) -->
-        <div class="pt-1 space-y-1.5">
-          <div class="text-[11px] text-zinc-500">步驟 2：在 Google Cloud Console 的「已授權的 JavaScript 來源」貼入下方網域：</div>
-          <div class="flex items-center gap-2 bg-white dark:bg-obsidian-900 px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800">
-            <code id="current-origin-display" class="text-xs font-mono text-crimson-500 flex-1 truncate">https://yourname.github.io</code>
-            <button onclick="copyOriginUrl()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white transition shrink-0">
-              <i class="fa-regular fa-copy mr-1"></i>複製網域
-            </button>
-          </div>
-        </div>
-
-        <!-- 簡潔設定指引 -->
-        <details class="text-xs text-zinc-500 dark:text-zinc-400 pt-1">
-          <summary class="cursor-pointer font-semibold text-zinc-700 dark:text-zinc-300 hover:text-crimson-500">
-            如何免費取得 Google Client ID？（點擊展開說明）
-          </summary>
-          <ol class="list-decimal list-inside space-y-1.5 mt-2 pl-1 leading-relaxed text-[11px]">
-            <li>前往 <b>Google Cloud Console</b> 建立專案，並啟用 <b>Google Drive API</b>。</li>
-            <li>在「OAuth 同意畫面」選擇<b>外部 (External)</b>，並在「測試人員」加入您自己的 Gmail。</li>
-            <li>前往「憑證」→「建立憑證」→「OAuth 用戶端 ID」→ 選擇<b>網頁應用程式</b>。</li>
-            <li>將上方複製的<b>網域</b>貼入「已授權的 JavaScript 來源」，建立後複製 <b>Client ID</b> 貼到上方儲存即可。</li>
-          </ol>
-        </details>
-      </div>
-
-      <!-- 本地 JSON 檔案雙重保險備份 -->
+      <!-- 跨設備連接碼 (一鍵複製給手機/平板使用) -->
       <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
-        <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">本地 JSON 檔案匯出 / 匯入（雙重備份）</span>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="exportDataJSON()" class="py-2 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-download text-crimson-500"></i> 匯出 JSON
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">跨設備連接碼 (快速綁定新裝置)</span>
+          <span class="text-[10px] text-crimson-500 font-semibold">含倉庫與 Token</span>
+        </div>
+        <p class="text-[11px] text-zinc-500 leading-relaxed">
+          在手機或平板開啟網址後，切換至「首次設定 / 綁定倉庫」並貼入此連接碼，即可免手動輸入長串 Token。
+        </p>
+        <div class="flex gap-2">
+          <input type="text" id="modal-connect-code-display" readonly class="flex-1 px-2.5 py-2 rounded-xl text-xs font-mono bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 text-zinc-500 select-all" />
+          <button type="button" onclick="copyConnectCode()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white transition shrink-0">
+            <i class="fa-regular fa-copy mr-1"></i>複製
           </button>
-          <label class="py-2 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i class="fa-solid fa-upload text-crimson-500"></i> 匯入 JSON
+        </div>
+      </div>
+
+      <!-- 本機明文 JSON 備份與還原 -->
+      <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">本機明文 JSON 備份與還原</span>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="exportDataJSON()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-download text-crimson-500"></i> 匯出明文備份
+          </button>
+          <label class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-upload text-crimson-500"></i> 匯入還原
             <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
           </label>
         </div>
+      </div>
+
+      <!-- 登出並鎖定 -->
+      <div class="pt-1">
+        <button type="button" onclick="lockSession()" class="w-full py-3 rounded-xl text-xs font-bold bg-red-600/15 text-red-500 hover:bg-red-600 hover:text-white border border-red-500/30 flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>登出並鎖定畫面</span>
+        </button>
       </div>
     </div>
   </div>
 
   <!-- 2. 新增/編輯最終目標視窗 -->
-  <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div id="goal-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="goal-modal-title" class="font-bold text-lg">設定最終目標</h3>
@@ -635,11 +743,11 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-semibold mb-1">目標名稱</label>
-          <input type="text" id="goal-title-input" placeholder="例如：達成年度核心考試目標" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          <input type="text" id="goal-title-input" placeholder="例如：清華大學自動化系保送錄取" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1">目標備註 / 激勵宣言</label>
-          <input type="text" id="goal-mantra-input" placeholder="例如：每天完成排程，穩步累積實力" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          <label class="block text-xs font-semibold mb-1">核心宣言 / 激勵副標題</label>
+          <input type="text" id="goal-mantra-input" placeholder="例如：每天進步 1%，把不可能變成日常" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">預計達成日期</label>
@@ -661,7 +769,7 @@
   </div>
 
   <!-- 3. 新增/編輯重要日子視窗 -->
-  <div id="date-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div id="date-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="date-modal-title" class="font-bold text-lg">設定重要日子倒數</h3>
@@ -670,8 +778,8 @@
       <input type="hidden" id="date-edit-id" />
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold mb-1">重要日子名稱</label>
-          <input type="text" id="date-title-input" placeholder="例如：正式筆試日 / 階段模擬考" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          <label class="block text-xs font-semibold mb-1">事件名稱</label>
+          <input type="text" id="date-title-input" placeholder="例如：清華大學保送生筆試" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">目標日期</label>
@@ -695,7 +803,7 @@
   </div>
 
   <!-- 4. 新增/編輯長期任務視窗 -->
-  <div id="longtask-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div id="longtask-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="longtask-modal-title" class="font-bold text-lg">長期任務與子里程碑</h3>
@@ -705,7 +813,7 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-semibold mb-1">長期任務名稱</label>
-          <input type="text" id="lt-title-input" placeholder="例如：數學一輪系統複習" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          <input type="text" id="lt-title-input" placeholder="例如：高等數學一輪複習全冊" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -723,8 +831,8 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1">階段性子任務（每行一項，自動計算進度）</label>
-          <textarea id="lt-subtasks-input" rows="4" placeholder="第1章 基礎概念梳理&#10;第2章 核心題型專項訓練&#10;第3章 歷屆試題限時模考" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
+          <label class="block text-xs font-semibold mb-1">階段子任務（每行一項，自動計算進度）</label>
+          <textarea id="lt-subtasks-input" rows="4" placeholder="第1章 函數與極限&#10;第2章 導數與微分&#10;第3章 積分學專題" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -735,7 +843,7 @@
   </div>
 
   <!-- 5. 新增/編輯每日學習任務視窗 -->
-  <div id="dailytask-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div id="dailytask-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="dailytask-modal-title" class="font-bold text-lg">規劃學習任務</h3>
@@ -745,7 +853,7 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-semibold mb-1">任務內容</label>
-          <input type="text" id="dt-title-input" placeholder="例如：完成模擬卷選擇題並訂正錯題" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          <input type="text" id="dt-title-input" placeholder="例如：完成真題選擇題並訂正" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -785,10 +893,10 @@
   </div>
 
   <!-- 6. 從長期任務匯入視窗 -->
-  <div id="import-lt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div id="import-lt-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg">從長期任務拆解匯入當日</h3>
+        <h3 class="font-bold text-lg">從長期任務拆解匯入今日</h3>
         <button onclick="closeModal('import-lt-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p class="text-xs text-zinc-500">點選以下尚未完成的階段子任務，直接排入選定日期的學習清單：</p>
@@ -796,105 +904,39 @@
     </div>
   </div>
 
-  <!-- 7. Google Drive 雲端資料合併衝突詢問 Modal -->
-  <div id="conflict-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-obsidian-900 border border-crimson-500/50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center gap-2.5 text-crimson-500">
-        <i class="fa-solid fa-code-branch text-xl"></i>
-        <h3 class="font-bold text-lg text-zinc-900 dark:text-white">發現雲端與本機皆有資料</h3>
-      </div>
-      <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-        您的 Google Drive 中已存在 <code class="font-mono text-crimson-500">study_tracker_data.json</code>，同時此瀏覽器本機也有尚未同步的編輯記錄。請選擇同步方式：
-      </p>
-      <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 text-xs space-y-1">
-        <div>雲端檔案最後更新：<span id="conflict-remote-time" class="font-mono font-bold text-emerald-500">--</span></div>
-        <div>本機快取最後更新：<span id="conflict-local-time" class="font-mono font-bold text-amber-500">--</span></div>
-      </div>
-      <div class="flex flex-col gap-2 pt-1">
-        <button onclick="resolveSyncConflict('merge')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white transition">
-          智慧合併兩邊資料（保留最新修改，推薦）
-        </button>
-        <button onclick="resolveSyncConflict('remote')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">
-          以 Google Drive 雲端資料為準（覆蓋本機）
-        </button>
-        <button onclick="resolveSyncConflict('local')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition">
-          以目前本機資料覆蓋雲端
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 8. 系統設定與使用引導視窗 -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
-        <h3 class="font-bold text-lg flex items-center gap-2">
-          <i class="fa-solid fa-compass text-crimson-500"></i>
-          <span>隱私架構說明與資料管理</span>
-        </h3>
-        <button onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="space-y-3 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800">
-          <p class="font-bold text-crimson-500 mb-1">1. 公開託管、私密儲存（Zero-Knowledge 架構）</p>
-          <p>本網頁程式碼完全不含任何個人資料或金鑰，可放心託管在公開的 GitHub Pages。您的所有學習任務、目標與日記皆透過 OAuth 2.0 加密通道直接存入<b>您個人 Google Drive</b> 中的 <code>study_tracker_data.json</code>。</p>
-        </div>
-        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800">
-          <p class="font-bold text-crimson-500 mb-1">2. 最小權限安全保障</p>
-          <p>應用程式僅請求 <code>https://www.googleapis.com/auth/drive.file</code> 權限，僅能讀寫由本網站建立的資料檔，無法存取您雲端硬碟內的其他檔案。</p>
-        </div>
-      </div>
-      <div class="border-t border-zinc-200 dark:border-zinc-800 pt-4 flex flex-col sm:flex-row gap-2 justify-between">
-        <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">
-          <i class="fa-solid fa-download text-crimson-500"></i> 匯出本地備份 (JSON)
-        </button>
-        <button onclick="clearAllDataConfirm()" id="clear-all-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600/15 text-red-500 hover:bg-red-600 hover:text-white border border-red-500/30 transition">
-          <i class="fa-solid fa-trash-can"></i> 清空本機資料 (雙擊確認)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== JAVASCRIPT & GOOGLE DRIVE REST API v3 ==================== -->
+  <!-- ==================== JAVASCRIPT (WEB CRYPTO E2EE + GITHUB REST API) ==================== -->
   <script>
-    // 本地儲存 Key（公開 HTML 不含任何硬編碼個人資料或金鑰）
-    const STORAGE_KEY = 'apex_study_gdrive_v1_data';
-    const CLIENT_ID_STORAGE = 'apex_study_gdrive_client_id';
-    const DRIVE_FILE_ID_STORAGE = 'apex_study_gdrive_file_id';
+    // 儲存鍵名
+    const REPO_CFG_KEY = 'apex_study_github_repo_cfg_v1';
+    const SESSION_CREDS_KEY = 'apex_study_session_creds_v1';
+    const LOCAL_CACHE_KEY = 'apex_study_e2ee_local_cache_v1';
     const THEME_STORAGE = 'apex_study_theme';
-    const DRIVE_FILE_NAME = 'study_tracker_data.json';
-    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
-    // 預設乾淨空白狀態（無預填個人私隱）
-    function createEmptyState() {
-      return {
-        updatedAt: 0,
-        hasLocalEdits: false,
-        goals: [],
-        keyDates: [],
-        longTasks: [],
-        dailyPlans: {}, // key: 'YYYY-MM-DD' -> array of tasks
-        journals: {}    // key: 'YYYY-MM-DD' -> { bedtime, waketime, sleepHours, sleepQuality, mood, energy, reflection }
-      };
-    }
+    // 執行階段記憶體狀態
+    let repoConfig = null;       // { owner, repo, token }
+    let activeCredentials = null;// { username, password }
+    let currentFileSha = null;   // GitHub data.json 目前的 SHA
+    let lastSyncTimestamp = null;
+    let syncDebounceTimer = null;
+    let isSyncingNow = false;
 
-    let appState = createEmptyState();
+    let appState = {
+      updatedAt: 0,
+      ownerUsername: '',
+      goals: [],
+      keyDates: [],
+      longTasks: [],
+      dailyPlans: {},
+      journals: {}
+    };
+
     let selectedDate = getTodayStr();
     let longTaskFilter = 'ALL';
     let analyticsRange = 7;
     let trendChartInstance = null;
-    let subjectChartInstance = null;
+    let moodChartInstance = null;
 
-    // Google Drive OAuth & Sync 狀態變數
-    let googleClientId = localStorage.getItem(CLIENT_ID_STORAGE) || '';
-    let driveFileId = localStorage.getItem(DRIVE_FILE_ID_STORAGE) || '';
-    let accessToken = null;
-    let tokenClient = null;
-    let driveSyncDebounceTimer = null;
-    let pendingRemotePayload = null;
-    let lastSyncTimestamp = null;
-
-    // ==================== 基礎日期與工具函數 ====================
+    // ==================== 基礎工具函數 ====================
     function getTodayStr(offsetDays = 0) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
@@ -920,14 +962,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    function formatDateTime(ts) {
-      if (!ts) return '無記錄';
-      const d = new Date(ts);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
-    }
-
-    // Toast 通知系統 (取代 alert)
-    window.showToast = function(message, type = 'info') {
+    function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const colors = {
@@ -947,511 +982,531 @@
         toast.classList.add('opacity-0', '-translate-y-2');
         setTimeout(() => toast.remove(), 300);
       }, 3200);
-    };
+    }
 
-    // ==================== Google Identity Services & Google Drive API v3 ====================
-    function updateSyncStatusUI(state, customLabel = null) {
-      const dot = document.getElementById('sync-dot');
-      const label = document.getElementById('sync-label');
-      const badge = document.getElementById('drive-status-badge');
-      const quickConnectBtn = document.getElementById('quick-connect-btn');
-      const fileInfoBox = document.getElementById('drive-file-info-box');
-      const syncNowBtn = document.getElementById('modal-sync-now-btn');
-      const disconnectBtn = document.getElementById('modal-disconnect-btn');
-      const connectBtnText = document.querySelector('#modal-connect-drive-btn span');
+    // ==================== Web Crypto API: PBKDF2 + AES-256-GCM 端對端加密 ====================
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
 
-      const map = {
-        no_client: {
-          dot: 'bg-zinc-400',
-          text: '未設定 Client ID',
-          badgeClass: 'text-[11px] px-2 py-0.5 rounded bg-zinc-200 dark:bg-obsidian-800 text-zinc-500 font-mono font-bold',
-          showQuickConnect: false,
-          connected: false
+    function base64ToArrayBuffer(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      return arrayBufferToBase64(bytes.buffer);
+    }
+
+    function base64ToUtf8(b64) {
+      const buf = base64ToArrayBuffer(b64);
+      return new TextDecoder().decode(buf);
+    }
+
+    async function deriveAesKey(username, password, saltBytes) {
+      const enc = new TextEncoder();
+      // 將帳號與密碼組合為金鑰材料，確保不同帳號即使同密碼也衍生不同金鑰
+      const secretMaterial = enc.encode(`${username.trim()}::${password}`);
+      const baseKey = await window.crypto.subtle.importKey(
+        'raw',
+        secretMaterial,
+        { name: 'PBKDF2' },
+        false,
+        ['deriveKey']
+      );
+      return await window.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: saltBytes,
+          iterations: 100000,
+          hash: 'SHA-256'
         },
-        ready_disconnected: {
-          dot: 'bg-amber-500',
-          text: '已就緒 · 未連接',
-          badgeClass: 'text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 font-mono font-bold',
-          showQuickConnect: true,
-          connected: false
-        },
-        syncing: {
-          dot: 'bg-crimson-500 animate-ping',
-          text: '同步至 Drive 中...',
-          badgeClass: 'text-[11px] px-2 py-0.5 rounded bg-crimson-500/15 text-crimson-500 font-mono font-bold',
-          showQuickConnect: false,
-          connected: true
-        },
-        synced: {
-          dot: 'bg-emerald-500 shadow-[0_0_8px_#10b981]',
-          text: '已同步至 Google Drive',
-          badgeClass: 'text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono font-bold',
-          showQuickConnect: false,
-          connected: true
-        },
-        offline: {
-          dot: 'bg-amber-500',
-          text: '離線快取中',
-          badgeClass: 'text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 font-mono font-bold',
-          showQuickConnect: false,
-          connected: Boolean(accessToken)
-        },
-        expired: {
-          dot: 'bg-red-500 animate-pulse',
-          text: '授權已過期 · 需重連',
-          badgeClass: 'text-[11px] px-2 py-0.5 rounded bg-red-500/15 text-red-500 font-mono font-bold',
-          showQuickConnect: true,
-          connected: false
-        }
-      };
-
-      const cfg = map[state] || map.no_client;
-      dot.className = `w-2 h-2 rounded-full ${cfg.dot}`;
-      label.textContent = customLabel || cfg.text;
-      if (badge) {
-        badge.textContent = customLabel || cfg.text;
-        badge.className = cfg.badgeClass;
-      }
-
-      if (quickConnectBtn) {
-        if (cfg.showQuickConnect) {
-          quickConnectBtn.classList.remove('hidden');
-          quickConnectBtn.classList.add('flex');
-        } else {
-          quickConnectBtn.classList.add('hidden');
-          quickConnectBtn.classList.remove('flex');
-        }
-      }
-
-      if (cfg.connected) {
-        fileInfoBox?.classList.remove('hidden');
-        syncNowBtn?.classList.remove('hidden');
-        syncNowBtn?.classList.add('flex');
-        disconnectBtn?.classList.remove('hidden');
-        disconnectBtn?.classList.add('flex');
-        if (connectBtnText) connectBtnText.textContent = '重新驗證 Google 帳號';
-      } else {
-        fileInfoBox?.classList.add('hidden');
-        syncNowBtn?.classList.add('hidden');
-        syncNowBtn?.classList.remove('flex');
-        disconnectBtn?.classList.add('hidden');
-        disconnectBtn?.classList.remove('flex');
-        if (connectBtnText) connectBtnText.textContent = '連接並授權 Google Drive';
-      }
-
-      if (lastSyncTimestamp) {
-        const timeEl = document.getElementById('drive-last-sync-time');
-        if (timeEl) timeEl.textContent = formatDateTime(lastSyncTimestamp);
-      }
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
     }
 
-    function initGoogleTokenClient() {
-      if (!googleClientId) {
-        updateSyncStatusUI('no_client');
-        return;
-      }
-      if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
-        // GIS script 尚未載入完成時稍後重試
-        setTimeout(initGoogleTokenClient, 400);
-        return;
-      }
+    async function encryptPayload(stateObj, username, password) {
+      const salt = window.crypto.getRandomValues(new Uint8Array(16));
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(username, password, salt);
+      const plaintextBytes = new TextEncoder().encode(JSON.stringify(stateObj));
 
-      try {
-        tokenClient = google.accounts.oauth2.initTokenClient({
-          client_id: googleClientId,
-          scope: DRIVE_SCOPE,
-          callback: async (tokenResponse) => {
-            if (tokenResponse.error) {
-              console.warn('OAuth Error:', tokenResponse);
-              showToast('Google Drive 授權未完成：' + (tokenResponse.error_description || tokenResponse.error), 'error');
-              updateSyncStatusUI('ready_disconnected');
-              return;
-            }
-            accessToken = tokenResponse.access_token;
-            closeModal('sync-modal');
-            showToast('Google Drive 授權成功！正在檢查雲端資料檔...', 'success');
-            await initialSyncWithGoogleDrive();
-          }
-        });
-        if (!accessToken) {
-          updateSyncStatusUI('ready_disconnected');
-        }
-      } catch (err) {
-        console.error('initTokenClient failed:', err);
-        showToast('Client ID 格式似乎有誤，請檢查設定', 'error');
-      }
-    }
-
-    window.openSyncModal = function() {
-      document.getElementById('google-client-id-input').value = googleClientId;
-      const originDisplay = document.getElementById('current-origin-display');
-      if (originDisplay) {
-        originDisplay.textContent = window.location.origin;
-      }
-      openModal('sync-modal');
-    };
-
-    window.copyOriginUrl = function() {
-      const originText = window.location.origin;
-      const tempInput = document.createElement('input');
-      tempInput.value = originText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast(`已複製網域：${originText}`, 'success');
-    };
-
-    window.saveGoogleClientId = function() {
-      const val = document.getElementById('google-client-id-input').value.trim();
-      if (!val) {
-        googleClientId = '';
-        localStorage.removeItem(CLIENT_ID_STORAGE);
-        accessToken = null;
-        tokenClient = null;
-        updateSyncStatusUI('no_client');
-        showToast('已清除 Client ID', 'info');
-        return;
-      }
-      if (!val.includes('.apps.googleusercontent.com')) {
-        showToast('請輸入有效的 Google OAuth Client ID（通常以 .apps.googleusercontent.com 結尾）', 'error');
-        return;
-      }
-      googleClientId = val;
-      localStorage.setItem(CLIENT_ID_STORAGE, val);
-      initGoogleTokenClient();
-      showToast('Client ID 已儲存！請點擊「連接並授權 Google Drive」', 'success');
-    };
-
-    window.connectGoogleDrive = function() {
-      if (!googleClientId) {
-        openSyncModal();
-        showToast('請先在設定精靈貼上您的 Google OAuth Client ID', 'info');
-        return;
-      }
-      if (!tokenClient) {
-        initGoogleTokenClient();
-      }
-      if (!tokenClient) {
-        showToast('Google 驗證模組仍在載入中，請稍候 1 秒再試', 'info');
-        return;
-      }
-      // 觸發 OAuth 授權視窗取得 Access Token
-      tokenClient.requestAccessToken({ prompt: accessToken ? '' : 'consent' });
-    };
-
-    window.disconnectGoogleDrive = function() {
-      if (accessToken && typeof google !== 'undefined' && google.accounts?.oauth2) {
-        google.accounts.oauth2.revoke(accessToken, () => {});
-      }
-      accessToken = null;
-      updateSyncStatusUI(googleClientId ? 'ready_disconnected' : 'no_client');
-      showToast('已中斷 Google Drive 連線（本機資料仍安全保留）', 'info');
-    };
-
-    // Google Drive REST API v3 核心操作
-    async function driveFetch(url, options = {}) {
-      if (!accessToken) throw new Error('NO_TOKEN');
-      const headers = new Headers(options.headers || {});
-      headers.set('Authorization', `Bearer ${accessToken}`);
-      const res = await fetch(url, { ...options, headers });
-      if (res.status === 401) {
-        accessToken = null;
-        updateSyncStatusUI('expired');
-        showToast('Google Drive 授權已過期，請點擊頂部「連接」按鈕重新驗證（離線變更已暫存）', 'error');
-        throw new Error('TOKEN_EXPIRED');
-      }
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`DRIVE_API_ERROR_${res.status}: ${errText}`);
-      }
-      return res;
-    }
-
-    // 1. 搜尋 study_tracker_data.json
-    async function findDriveDataFile() {
-      const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
-      const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&spaces=drive`;
-      const res = await driveFetch(url);
-      const data = await res.json();
-      if (data.files && data.files.length > 0) {
-        return data.files[0];
-      }
-      return null;
-    }
-
-    // 2. 下載檔案內容
-    async function downloadDriveFileContent(fileId) {
-      const url = `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`;
-      const res = await driveFetch(url);
-      return await res.json();
-    }
-
-    // 3. 建立新檔案 (Multipart Upload)
-    async function createDriveDataFile(payloadObj) {
-      const metadata = {
-        name: DRIVE_FILE_NAME,
-        mimeType: 'application/json'
-      };
-      const boundary = '-------apex_study_multipart_boundary_2026';
-      const delimiter = `\r\n--${boundary}\r\n`;
-      const closeDelimiter = `\r\n--${boundary}--`;
-
-      const multipartRequestBody =
-        delimiter +
-        'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
-        JSON.stringify(metadata) +
-        delimiter +
-        'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
-        JSON.stringify(payloadObj, null, 2) +
-        closeDelimiter;
-
-      const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime', {
-        method: 'POST',
-        headers: {
-          'Content-Type': `multipart/related; boundary="${boundary}"`
-        },
-        body: multipartRequestBody
-      });
-      return await res.json();
-    }
-
-    // 4. 更新現有檔案 (Media Upload PATCH)
-    async function updateDriveDataFile(fileId, payloadObj) {
-      const url = `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media&fields=id,modifiedTime`;
-      const res = await driveFetch(url, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json; charset=UTF-8'
-        },
-        body: JSON.stringify(payloadObj, null, 2)
-      });
-      return await res.json();
-    }
-
-    // 初次連線同步流程
-    async function initialSyncWithGoogleDrive() {
-      if (!accessToken) return;
-      if (!navigator.onLine) {
-        updateSyncStatusUI('offline');
-        return;
-      }
-
-      try {
-        updateSyncStatusUI('syncing');
-        const fileMeta = await findDriveDataFile();
-
-        if (fileMeta) {
-          driveFileId = fileMeta.id;
-          localStorage.setItem(DRIVE_FILE_ID_STORAGE, driveFileId);
-          const remoteData = await downloadDriveFileContent(driveFileId);
-
-          // 檢查本機是否有尚未同步的本地修改
-          if (appState.hasLocalEdits && appState.updatedAt > 0 && remoteData && remoteData.updatedAt > 0) {
-            if (Math.abs(appState.updatedAt - remoteData.updatedAt) > 2000) {
-              pendingRemotePayload = remoteData;
-              document.getElementById('conflict-remote-time').textContent = formatDateTime(remoteData.updatedAt);
-              document.getElementById('conflict-local-time').textContent = formatDateTime(appState.updatedAt);
-              openModal('conflict-modal');
-              updateSyncStatusUI('synced');
-              return;
-            }
-          }
-
-          // 若本機無未同步編輯，直接載入雲端資料
-          if (remoteData && typeof remoteData === 'object') {
-            appState = {
-              ...createEmptyState(),
-              ...remoteData,
-              hasLocalEdits: false
-            };
-            saveToLocalOnly();
-            renderAll();
-          }
-          lastSyncTimestamp = Date.now();
-          updateSyncStatusUI('synced');
-          showToast('已從 Google Drive 載入最新學習資料！', 'success');
-        } else {
-          // 雲端尚無 study_tracker_data.json，自動建立並上傳目前資料
-          appState.updatedAt = appState.updatedAt || Date.now();
-          appState.hasLocalEdits = false;
-          const created = await createDriveDataFile(appState);
-          driveFileId = created.id;
-          localStorage.setItem(DRIVE_FILE_ID_STORAGE, driveFileId);
-          saveToLocalOnly();
-          lastSyncTimestamp = Date.now();
-          updateSyncStatusUI('synced');
-          showToast('已在您的 Google Drive 自動建立 study_tracker_data.json！', 'success');
-        }
-      } catch (err) {
-        console.error('initialSyncWithGoogleDrive error:', err);
-        if (err.message !== 'TOKEN_EXPIRED') {
-          updateSyncStatusUI('offline', '同步異常 · 已存本機');
-          showToast('連線 Google Drive 時發生錯誤，資料已安全保存在本機', 'error');
-        }
-      }
-    }
-
-    // 處理雲端與本機資料衝突
-    window.resolveSyncConflict = async function(strategy) {
-      closeModal('conflict-modal');
-      if (!pendingRemotePayload && strategy !== 'local') return;
-
-      if (strategy === 'remote') {
-        appState = {
-          ...createEmptyState(),
-          ...pendingRemotePayload,
-          hasLocalEdits: false
-        };
-      } else if (strategy === 'merge') {
-        appState = smartMergeStates(appState, pendingRemotePayload);
-        appState.hasLocalEdits = false;
-      } else if (strategy === 'local') {
-        appState.hasLocalEdits = false;
-      }
-
-      pendingRemotePayload = null;
-      appState.updatedAt = Date.now();
-      saveToLocalOnly();
-      renderAll();
-      await pushToGoogleDriveNow();
-      showToast('已完成資料同步！', 'success');
-    };
-
-    function smartMergeStates(localData, remoteData) {
-      const mergeById = (arr1 = [], arr2 = []) => {
-        const map = new Map();
-        arr2.forEach(item => map.set(item.id, item));
-        arr1.forEach(item => {
-          if (!map.has(item.id) || (localData.updatedAt >= remoteData.updatedAt)) {
-            map.set(item.id, item);
-          }
-        });
-        return Array.from(map.values());
-      };
-
-      const mergedDaily = { ...(remoteData.dailyPlans || {}) };
-      Object.entries(localData.dailyPlans || {}).forEach(([dateKey, tasks]) => {
-        mergedDaily[dateKey] = mergeById(tasks, mergedDaily[dateKey] || []);
-      });
-
-      const mergedJournals = { ...(remoteData.journals || {}) };
-      Object.entries(localData.journals || {}).forEach(([dateKey, jObj]) => {
-        if (!mergedJournals[dateKey] || localData.updatedAt >= remoteData.updatedAt) {
-          mergedJournals[dateKey] = jObj;
-        }
-      });
+      const cipherBuffer = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        plaintextBytes
+      );
 
       return {
-        updatedAt: Date.now(),
-        hasLocalEdits: false,
-        goals: mergeById(localData.goals, remoteData.goals),
-        keyDates: mergeById(localData.keyDates, remoteData.keyDates),
-        longTasks: mergeById(localData.longTasks, remoteData.longTasks),
-        dailyPlans: mergedDaily,
-        journals: mergedJournals
+        encrypted: true,
+        algorithm: 'AES-256-GCM',
+        kdf: 'PBKDF2-SHA256-100000',
+        salt: arrayBufferToBase64(salt.buffer),
+        iv: arrayBufferToBase64(iv.buffer),
+        ciphertext: arrayBufferToBase64(cipherBuffer),
+        updatedAt: stateObj.updatedAt || Date.now()
       };
     }
 
-    // 立即推送至 Google Drive
-    async function pushToGoogleDriveNow() {
-      if (!accessToken) return;
-      if (!navigator.onLine) {
-        updateSyncStatusUI('offline');
-        return;
+    async function decryptPayload(envelope, username, password) {
+      if (!envelope || !envelope.encrypted || !envelope.salt || !envelope.iv || !envelope.ciphertext) {
+        throw new Error('INVALID_ENVELOPE');
       }
+      const salt = new Uint8Array(base64ToArrayBuffer(envelope.salt));
+      const iv = new Uint8Array(base64ToArrayBuffer(envelope.iv));
+      const cipherBuffer = base64ToArrayBuffer(envelope.ciphertext);
+      const key = await deriveAesKey(username, password, salt);
 
       try {
-        updateSyncStatusUI('syncing');
-        const payloadToUpload = { ...appState, hasLocalEdits: false };
-
-        if (!driveFileId) {
-          const existing = await findDriveDataFile();
-          if (existing) {
-            driveFileId = existing.id;
-            localStorage.setItem(DRIVE_FILE_ID_STORAGE, driveFileId);
-          }
+        const plainBuffer = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv },
+          key,
+          cipherBuffer
+        );
+        const jsonStr = new TextDecoder().decode(plainBuffer);
+        const parsed = JSON.parse(jsonStr);
+        if (parsed.ownerUsername && parsed.ownerUsername !== username.trim()) {
+          throw new Error('USERNAME_MISMATCH');
         }
-
-        if (driveFileId) {
-          try {
-            await updateDriveDataFile(driveFileId, payloadToUpload);
-          } catch (patchErr) {
-            // 若雲端檔案曾被手動刪除 (404)，自動重新建立
-            if (patchErr.message.includes('404')) {
-              const created = await createDriveDataFile(payloadToUpload);
-              driveFileId = created.id;
-              localStorage.setItem(DRIVE_FILE_ID_STORAGE, driveFileId);
-            } else {
-              throw patchErr;
-            }
-          }
-        } else {
-          const created = await createDriveDataFile(payloadToUpload);
-          driveFileId = created.id;
-          localStorage.setItem(DRIVE_FILE_ID_STORAGE, driveFileId);
-        }
-
-        appState.hasLocalEdits = false;
-        saveToLocalOnly();
-        lastSyncTimestamp = Date.now();
-        updateSyncStatusUI('synced');
-      } catch (err) {
-        console.warn('pushToGoogleDriveNow error:', err);
-        if (err.message !== 'TOKEN_EXPIRED') {
-          updateSyncStatusUI('offline', '離線快取中');
-        }
+        return parsed;
+      } catch (e) {
+        throw new Error('DECRYPT_FAILED');
       }
     }
 
-    window.manualSyncNow = async function() {
-      if (!accessToken) {
-        connectGoogleDrive();
+    // ==================== GitHub REST API 讀寫引擎 ====================
+    async function githubRequest(url, options = {}) {
+      if (!repoConfig || !repoConfig.token) {
+        throw new Error('NO_REPO_CONFIG');
+      }
+      const headers = {
+        'Authorization': `Bearer ${repoConfig.token}`,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(options.headers || {})
+      };
+      return await fetch(url, { ...options, headers, cache: 'no-store' });
+    }
+
+    async function verifyGitHubRepoAccess(cfg) {
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`;
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json'
+        },
+        cache: 'no-store'
+      });
+      if (res.status === 401) throw new Error('GitHub Token 無效或已過期 (401)');
+      if (res.status === 404) throw new Error('找不到該 GitHub 倉庫或 Token 無權存取 (404)');
+      if (!res.ok) throw new Error(`GitHub 連線失敗 (${res.status})`);
+      const data = await res.json();
+      if (data.permissions && data.permissions.push === false) {
+        throw new Error('此 Token 僅有唯讀權限，請勾選 Contents 讀寫權限');
+      }
+      return data;
+    }
+
+    async function fetchEncryptedFileFromGitHub() {
+      const url = `https://api.github.com/repos/${encodeURIComponent(repoConfig.owner)}/${encodeURIComponent(repoConfig.repo)}/contents/data.json?ref=main&t=${Date.now()}`;
+      // 先不強制指定 ref，讓 GitHub 自動使用倉庫預設分支
+      const cleanUrl = `https://api.github.com/repos/${encodeURIComponent(repoConfig.owner)}/${encodeURIComponent(repoConfig.repo)}/contents/data.json?t=${Date.now()}`;
+      const res = await githubRequest(cleanUrl);
+      if (res.status === 404) {
+        return { exists: false, sha: null, envelope: null };
+      }
+      if (!res.ok) {
+        throw new Error(`讀取 data.json 失敗 (${res.status})`);
+      }
+      const meta = await res.json();
+      const rawContent = base64ToUtf8(meta.content.replace(/\n/g, ''));
+      const envelope = JSON.parse(rawContent);
+      return { exists: true, sha: meta.sha, envelope };
+    }
+
+    async function writeEncryptedFileToGitHub(retryOnConflict = true) {
+      if (!repoConfig || !activeCredentials) return;
+      if (!navigator.onLine) {
+        updateSyncBadge('offline', '離線快取 · 待連線');
         return;
       }
-      await pushToGoogleDriveNow();
-      showToast('已將最新進度同步至 Google Drive！', 'success');
-    };
 
-    // 本機儲存 + 防抖 1.5 秒自動背景同步至 Google Drive
-    function saveToLocalOnly() {
+      isSyncingNow = true;
+      updateSyncBadge('syncing', '加密同步中...');
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.error('LocalStorage save error:', e);
+        const envelope = await encryptPayload(appState, activeCredentials.username, activeCredentials.password);
+        const contentB64 = utf8ToBase64(JSON.stringify(envelope, null, 2));
+        const url = `https://api.github.com/repos/${encodeURIComponent(repoConfig.owner)}/${encodeURIComponent(repoConfig.repo)}/contents/data.json`;
+
+        const body = {
+          message: `chore(sync): update encrypted study data [${new Date().toISOString()}]`,
+          content: contentB64
+        };
+        if (currentFileSha) {
+          body.sha = currentFileSha;
+        }
+
+        const res = await githubRequest(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        if ((res.status === 409 || res.status === 422) && retryOnConflict) {
+          // 發生 SHA 衝突時，重新取得最新 SHA 並重試一次
+          const latest = await fetchEncryptedFileFromGitHub();
+          currentFileSha = latest.sha;
+          return await writeEncryptedFileToGitHub(false);
+        }
+
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.message || `HTTP ${res.status}`);
+        }
+
+        const result = await res.json();
+        currentFileSha = result.content.sha;
+        lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+        updateSyncBadge('synced', `已加密同步 · ${activeCredentials.username}`);
+        const lastSyncEl = document.getElementById('modal-last-sync-time');
+        if (lastSyncEl) lastSyncEl.textContent = lastSyncTimestamp;
+      } catch (err) {
+        console.error('GitHub sync error:', err);
+        updateSyncBadge('error', '同步受阻 · 已存本機');
+        showToast(`雲端寫入失敗：${err.message}`, 'error');
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
+    function updateSyncBadge(status, labelText) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      const badge = document.getElementById('journal-saved-badge');
+
+      if (label) label.textContent = labelText;
+
+      if (status === 'synced') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-shield-check"></i> 已加密同步';
+      } else if (status === 'syncing') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-crimson-500 animate-ping';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 加密上傳中...';
+      } else if (status === 'offline') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-hard-drive"></i> 本機快取';
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-red-500';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 待重試同步';
       }
     }
 
     function persistState() {
       appState.updatedAt = Date.now();
-      appState.hasLocalEdits = true;
-      saveToLocalOnly();
-
-      const badge = document.getElementById('journal-saved-badge');
-      if (badge) {
-        badge.innerHTML = '<i class="fa-solid fa-check"></i> 已儲存';
+      if (activeCredentials) {
+        appState.ownerUsername = activeCredentials.username;
       }
+      // 儲存加密快取至本機，確保離線可用
+      saveEncryptedLocalCache();
 
-      if (accessToken) {
-        updateSyncStatusUI('syncing');
-        clearTimeout(driveSyncDebounceTimer);
-        driveSyncDebounceTimer = setTimeout(() => {
-          pushToGoogleDriveNow();
-        }, 1500);
+      clearTimeout(syncDebounceTimer);
+      updateSyncBadge('syncing', '準備加密同步...');
+      syncDebounceTimer = setTimeout(() => {
+        writeEncryptedFileToGitHub(true);
+      }, 1500);
+    }
+
+    async function saveEncryptedLocalCache() {
+      if (!activeCredentials) return;
+      try {
+        const env = await encryptPayload(appState, activeCredentials.username, activeCredentials.password);
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(env));
+      } catch (e) {
+        console.warn('Local encrypted cache save failed:', e);
       }
     }
 
-    // ==================== 本地 JSON 匯出與匯入備份 ====================
+    // ==================== 登入遮罩與跨設備連接碼邏輯 ====================
+    window.switchAuthTab = function(tab) {
+      const loginForm = document.getElementById('auth-login-form');
+      const setupForm = document.getElementById('auth-setup-form');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabSetup = document.getElementById('auth-tab-setup');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        setupForm.classList.add('hidden');
+        tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition';
+        tabSetup.className = 'py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+      } else {
+        setupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        tabSetup.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition';
+        tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+        if (repoConfig) {
+          document.getElementById('setup-owner').value = repoConfig.owner || '';
+          document.getElementById('setup-repo').value = repoConfig.repo || '';
+          document.getElementById('setup-token').value = repoConfig.token || '';
+        }
+      }
+    };
+
+    function refreshLoginRepoBanner() {
+      const textEl = document.getElementById('login-bound-repo-text');
+      if (repoConfig && repoConfig.owner && repoConfig.repo) {
+        textEl.innerHTML = `已綁定倉庫：<b class="font-mono text-zinc-900 dark:text-white">${escapeHTML(repoConfig.owner)}/${escapeHTML(repoConfig.repo)}</b>`;
+      } else {
+        textEl.textContent = '尚未綁定 GitHub 倉庫（請先切換至右側首次設定）';
+      }
+    }
+
+    function generateConnectCode(cfg) {
+      if (!cfg) return '';
+      const payload = JSON.stringify({ o: cfg.owner, r: cfg.repo, t: cfg.token });
+      return utf8ToBase64(payload);
+    }
+
+    window.applyConnectCodeToSetup = function() {
+      const raw = document.getElementById('setup-connect-code').value.trim();
+      if (!raw) {
+        showToast('請先貼上跨設備連接碼', 'error');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(base64ToUtf8(raw));
+        if (!parsed.o || !parsed.r || !parsed.t) throw new Error('Invalid');
+        document.getElementById('setup-owner').value = parsed.o;
+        document.getElementById('setup-repo').value = parsed.r;
+        document.getElementById('setup-token').value = parsed.t;
+        showToast('已成功解析並填入 GitHub 倉庫連線資訊！', 'success');
+      } catch (e) {
+        showToast('連接碼格式無效，請確認是否完整複製', 'error');
+      }
+    };
+
+    window.copyConnectCode = function() {
+      const input = document.getElementById('modal-connect-code-display');
+      if (!input || !input.value) return;
+      input.select();
+      document.execCommand('copy');
+      showToast('已複製跨設備連接碼！可貼至手機或平板快速登入', 'success');
+    };
+
+    window.handleSetupSubmit = async function(event) {
+      event.preventDefault();
+      const username = document.getElementById('setup-username').value.trim();
+      const password = document.getElementById('setup-password').value;
+      const owner = document.getElementById('setup-owner').value.trim();
+      const repo = document.getElementById('setup-repo').value.trim();
+      const token = document.getElementById('setup-token').value.trim();
+      const remember = document.getElementById('setup-remember').checked;
+
+      if (username.length < 2) {
+        showToast('帳號名稱至少需 2 個字元', 'error');
+        return;
+      }
+      if (password.length < 4) {
+        showToast('加密密碼至少需 4 個字元', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('setup-submit-btn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在驗證 GitHub 倉庫權限...</span>';
+
+      try {
+        const candidateCfg = { owner, repo, token };
+        await verifyGitHubRepoAccess(candidateCfg);
+
+        repoConfig = candidateCfg;
+        localStorage.setItem(REPO_CFG_KEY, JSON.stringify(repoConfig));
+        activeCredentials = { username, password };
+
+        if (remember) {
+          localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+        } else {
+          localStorage.removeItem(SESSION_CREDS_KEY);
+        }
+
+        btn.innerHTML = '<i class="fa-solid fa-shield-halved fa-pulse"></i> <span>檢查遠端加密資料檔...</span>';
+        const remote = await fetchEncryptedFileFromGitHub();
+
+        if (remote.exists && remote.envelope) {
+          // 倉庫已有 data.json，嘗試用該帳號密碼解密還原
+          try {
+            const decryptedState = await decryptPayload(remote.envelope, username, password);
+            appState = decryptedState;
+            currentFileSha = remote.sha;
+            await saveEncryptedLocalCache();
+            unlockAppUI();
+            showToast('成功解密並還原 GitHub 雲端學習資料！', 'success');
+          } catch (decErr) {
+            throw new Error('倉庫中已存在加密資料，但您輸入的「帳號或密碼」無法解密該檔案');
+          }
+        } else {
+          // 倉庫尚無 data.json，建立預設示範資料並加密寫入 GitHub
+          buildInitialDefaultState(username);
+          await writeEncryptedFileToGitHub(true);
+          await saveEncryptedLocalCache();
+          unlockAppUI();
+          showToast('倉庫綁定成功！已建立端對端加密 data.json', 'success');
+        }
+      } catch (err) {
+        showToast(err.message || '設定失敗，請檢查欄位資訊', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    };
+
+    window.handleLoginSubmit = async function(event) {
+      event.preventDefault();
+      if (!repoConfig || !repoConfig.owner || !repoConfig.repo || !repoConfig.token) {
+        showToast('尚未綁定 GitHub 倉庫，請先切換至「首次設定 / 綁定倉庫」', 'error');
+        switchAuthTab('setup');
+        return;
+      }
+
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const remember = document.getElementById('login-remember').checked;
+
+      const btn = document.getElementById('login-submit-btn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在從 GitHub 拉取並解密...</span>';
+
+      try {
+        activeCredentials = { username, password };
+        if (navigator.onLine) {
+          const remote = await fetchEncryptedFileFromGitHub();
+          if (remote.exists && remote.envelope) {
+            const decryptedState = await decryptPayload(remote.envelope, username, password);
+            appState = decryptedState;
+            currentFileSha = remote.sha;
+            await saveEncryptedLocalCache();
+          } else {
+            // 若遠端尚未有檔案，初始化並推送
+            buildInitialDefaultState(username);
+            await writeEncryptedFileToGitHub(true);
+            await saveEncryptedLocalCache();
+          }
+        } else {
+          // 離線狀態下嘗試解密本機快取
+          const localRaw = localStorage.getItem(LOCAL_CACHE_KEY);
+          if (!localRaw) throw new Error('目前處於離線狀態且無本機加密快取');
+          appState = await decryptPayload(JSON.parse(localRaw), username, password);
+          updateSyncBadge('offline', '離線快取 · 待連線');
+        }
+
+        if (remember) {
+          localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+        } else {
+          localStorage.removeItem(SESSION_CREDS_KEY);
+        }
+
+        unlockAppUI();
+        showToast(`歡迎回來，${username}！資料已解密載入`, 'success');
+      } catch (err) {
+        activeCredentials = null;
+        if (err.message === 'DECRYPT_FAILED') {
+          showToast('帳號或密碼錯誤，無法解密資料！', 'error');
+        } else {
+          showToast(err.message || '登入失敗', 'error');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    };
+
+    function unlockAppUI() {
+      document.getElementById('auth-gate-overlay').classList.add('hidden');
+      lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+      updateSyncBadge(navigator.onLine ? 'synced' : 'offline', navigator.onLine ? `已加密同步 · ${activeCredentials.username}` : '離線快取 · 待連線');
+      renderAll();
+    }
+
+    window.lockSession = function() {
+      closeModal('sync-modal');
+      activeCredentials = null;
+      localStorage.removeItem(SESSION_CREDS_KEY);
+      document.getElementById('login-password').value = '';
+      if (repoConfig) {
+        document.getElementById('login-username').value = appState.ownerUsername || '';
+      }
+      refreshLoginRepoBanner();
+      switchAuthTab('login');
+      document.getElementById('auth-gate-overlay').classList.remove('hidden');
+      showToast('已登出並鎖定畫面', 'info');
+    };
+
+    window.openSyncModal = function() {
+      if (activeCredentials) {
+        document.getElementById('modal-account-username').textContent = activeCredentials.username;
+      }
+      if (repoConfig) {
+        document.getElementById('modal-repo-fullname').textContent = `${repoConfig.owner}/${repoConfig.repo}`;
+        document.getElementById('modal-connect-code-display').value = generateConnectCode(repoConfig);
+      }
+      document.getElementById('modal-last-sync-time').textContent = lastSyncTimestamp || '剛剛';
+      openModal('sync-modal');
+    };
+
+    window.forcePushGitHub = async function() {
+      clearTimeout(syncDebounceTimer);
+      await writeEncryptedFileToGitHub(true);
+      showToast('已完成端對端加密並寫入 GitHub！', 'success');
+    };
+
+    window.pullFromGitHubManual = async function() {
+      if (!repoConfig || !activeCredentials) return;
+      try {
+        updateSyncBadge('syncing', '從雲端拉取解密中...');
+        const remote = await fetchEncryptedFileFromGitHub();
+        if (remote.exists && remote.envelope) {
+          const decrypted = await decryptPayload(remote.envelope, activeCredentials.username, activeCredentials.password);
+          appState = decrypted;
+          currentFileSha = remote.sha;
+          await saveEncryptedLocalCache();
+          renderAll();
+          updateSyncBadge('synced', `已加密同步 · ${activeCredentials.username}`);
+          showToast('已從 GitHub 拉取並解密最新資料！', 'success');
+        } else {
+          showToast('倉庫中尚未找到 data.json', 'info');
+        }
+      } catch (err) {
+        updateSyncBadge('error', '拉取失敗');
+        showToast(`拉取失敗：${err.message}`, 'error');
+      }
+    };
+
+    // JSON 明文備份與匯入
     window.exportDataJSON = function() {
       const dataStr = JSON.stringify(appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `study_tracker_data_${getTodayStr()}.json`;
+      a.download = `APEX_STUDY_BACKUP_${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('已匯出 JSON 備份檔案！', 'success');
+      showToast('已匯出 JSON 明文備份檔案！', 'success');
     };
 
     window.importDataJSON = function(event) {
@@ -1463,13 +1518,13 @@
           const imported = JSON.parse(e.target.result);
           if (imported && typeof imported === 'object' && Array.isArray(imported.goals)) {
             appState = {
-              ...createEmptyState(),
-              ...imported
+              ...imported,
+              ownerUsername: activeCredentials ? activeCredentials.username : imported.ownerUsername
             };
             persistState();
             renderAll();
             closeModal('sync-modal');
-            showToast('JSON 資料匯入還原成功！', 'success');
+            showToast('資料還原成功，正在加密同步至 GitHub！', 'success');
           } else {
             showToast('JSON 檔案格式不正確', 'error');
           }
@@ -1478,44 +1533,145 @@
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
     };
 
-    let clearConfirmTimer = null;
-    window.clearAllDataConfirm = function() {
-      const btn = document.getElementById('clear-all-btn');
-      if (btn.dataset.armed !== 'true') {
-        btn.dataset.armed = 'true';
-        btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 再次點擊以確認清空！';
-        btn.classList.add('bg-red-600', 'text-white');
-        clearConfirmTimer = setTimeout(() => {
-          btn.dataset.armed = 'false';
-          btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> 清空本機資料 (雙擊確認)';
-          btn.classList.remove('bg-red-600', 'text-white');
-        }, 3500);
-        return;
-      }
-      clearTimeout(clearConfirmTimer);
-      btn.dataset.armed = 'false';
-      appState = createEmptyState();
-      persistState();
-      renderAll();
-      closeModal('settings-modal');
-      showToast('已清空本機所有資料', 'info');
-    };
+    // ==================== 預設初始資料建構 ====================
+    function buildInitialDefaultState(username) {
+      const today = getTodayStr();
+      const yesterday = getTodayStr(-1);
+      const twoDaysAgo = getTodayStr(-2);
+
+      appState = {
+        updatedAt: Date.now(),
+        ownerUsername: username,
+        goals: [
+          {
+            id: 'g1',
+            title: '清華大學自動化系保送錄取',
+            mantra: '精準規劃每一天，把焦慮轉化為可執行的清單',
+            targetDate: '2027-01-16',
+            progress: 45
+          },
+          {
+            id: 'g2',
+            title: '建立穩定高效率作息與知識體系',
+            mantra: '睡眠充足才能維持高強度深度學習',
+            targetDate: '2027-01-10',
+            progress: 70
+          }
+        ],
+        keyDates: [
+          {
+            id: 'kd1',
+            title: '清華大學保送生筆試',
+            date: '2027-01-16',
+            tag: '核心考試'
+          },
+          {
+            id: 'kd2',
+            title: '全真模擬考階段驗收',
+            date: getTodayStr(21),
+            tag: '階段模擬'
+          }
+        ],
+        longTasks: [
+          {
+            id: 'lt1',
+            title: '數學核心考點一輪系統複習',
+            category: '數學',
+            deadline: '2026-12-20',
+            subtasks: [
+              { id: 'st1', title: '微積分極限與連續專題練習', done: true },
+              { id: 'st2', title: '線性代數矩陣特徵值梳理', done: true },
+              { id: 'st3', title: '機率統計分佈模型題型演練', done: false },
+              { id: 'st4', title: '近五年歷屆試題限時模考', done: false }
+            ]
+          },
+          {
+            id: 'lt2',
+            title: '語文閱讀理解與寫作架構強化',
+            category: '語文',
+            deadline: '2026-12-28',
+            subtasks: [
+              { id: 'st5', title: '高頻核心詞彙與成語辨析 500 詞', done: true },
+              { id: 'st6', title: '長難句結構拆解訓練 (20篇)', done: false },
+              { id: 'st7', title: '申論與議論文高分模板整理', done: false }
+            ]
+          },
+          {
+            id: 'lt3',
+            title: '自動化專業基礎與控制理論預習',
+            category: '專業準備',
+            deadline: '2027-01-05',
+            subtasks: [
+              { id: 'st8', title: '自動控制原理核心概念思維導圖', done: false },
+              { id: 'st9', title: '線性系統穩定性分析習題演練', done: false }
+            ]
+          }
+        ],
+        dailyPlans: {
+          [today]: [
+            { id: 'dt1', title: '機率統計分佈模型題型演練（25題）', category: '數學', priority: 'high', timeSlot: '09:00 - 11:00', hours: 2.0, done: true },
+            { id: 'dt2', title: '長難句結構拆解訓練（第 1-3 篇）', category: '語文', priority: 'medium', timeSlot: '14:00 - 15:30', hours: 1.5, done: false },
+            { id: 'dt3', title: '整理自動控制原理第一章思維導圖', category: '專業準備', priority: 'high', timeSlot: '19:30 - 21:00', hours: 1.5, done: false }
+          ],
+          [yesterday]: [
+            { id: 'dt_y1', title: '線性代數矩陣特徵值梳理', category: '數學', priority: 'high', timeSlot: '09:30 - 11:30', hours: 2.0, done: true },
+            { id: 'dt_y2', title: '核心詞彙複習 Unit 5', category: '語文', priority: 'medium', timeSlot: '15:00 - 16:00', hours: 1.0, done: true },
+            { id: 'dt_y3', title: '錯題本週期回顧', category: '其他', priority: 'low', timeSlot: '20:00 - 21:00', hours: 1.0, done: false }
+          ],
+          [twoDaysAgo]: [
+            { id: 'dt_y4', title: '微積分專題測驗', category: '數學', priority: 'high', timeSlot: '10:00 - 12:00', hours: 2.0, done: true },
+            { id: 'dt_y5', title: '閱讀理解精讀 2 篇', category: '語文', priority: 'medium', timeSlot: '16:00 - 17:30', hours: 1.5, done: true }
+          ]
+        },
+        journals: {
+          [today]: {
+            bedtime: '23:30',
+            waketime: '07:00',
+            sleepHours: 7.5,
+            sleepQuality: '良好',
+            mood: '專注充實',
+            energy: 4,
+            reflection: '【今日核心收穫】上午精神狀態極佳，順利攻克機率分佈的幾個經典易錯題。\n【錯題與盲點】計算細節仍需放慢速度驗算，避免粗心失分。\n【明日改進策略】下午時段容易疲倦，先做 15 分鐘閉目養神再進入語文閱讀。'
+          },
+          [yesterday]: {
+            bedtime: '00:00',
+            waketime: '07:00',
+            sleepHours: 7.0,
+            sleepQuality: '普通',
+            mood: '平靜穩定',
+            energy: 3,
+            reflection: '按部就班完成線性代數筆記整理，晚上稍微有點累，錯題回顧留到明天補齊。'
+          },
+          [twoDaysAgo]: {
+            bedtime: '23:15',
+            waketime: '07:15',
+            sleepHours: 8.0,
+            sleepQuality: '極佳',
+            mood: '突破喜悅',
+            energy: 5,
+            reflection: '睡滿 8 小時效率驚人！微積分專題測驗全對，狀態拉滿。'
+          }
+        }
+      };
+    }
 
     // ==================== 主題切換 & 導覽視圖切換 ====================
     window.toggleTheme = function() {
       const html = document.documentElement;
       const icon = document.getElementById('theme-icon');
+      const authIcon = document.getElementById('auth-theme-icon');
       if (html.classList.contains('dark')) {
         html.classList.remove('dark');
         localStorage.setItem(THEME_STORAGE, 'light');
-        icon.className = 'fa-solid fa-moon';
+        if (icon) icon.className = 'fa-solid fa-moon';
+        if (authIcon) authIcon.className = 'fa-solid fa-moon';
       } else {
         html.classList.add('dark');
         localStorage.setItem(THEME_STORAGE, 'dark');
-        icon.className = 'fa-solid fa-sun';
+        if (icon) icon.className = 'fa-solid fa-sun';
+        if (authIcon) authIcon.className = 'fa-solid fa-sun';
       }
       if (!document.getElementById('view-analytics').classList.contains('hidden')) {
         renderAnalyticsCharts();
@@ -1526,12 +1682,15 @@
       const saved = localStorage.getItem(THEME_STORAGE);
       const html = document.documentElement;
       const icon = document.getElementById('theme-icon');
+      const authIcon = document.getElementById('auth-theme-icon');
       if (saved === 'light') {
         html.classList.remove('dark');
-        icon.className = 'fa-solid fa-moon';
+        if (icon) icon.className = 'fa-solid fa-moon';
+        if (authIcon) authIcon.className = 'fa-solid fa-moon';
       } else {
         html.classList.add('dark');
-        icon.className = 'fa-solid fa-sun';
+        if (icon) icon.className = 'fa-solid fa-sun';
+        if (authIcon) authIcon.className = 'fa-solid fa-sun';
       }
     }
 
@@ -1613,55 +1772,36 @@
     };
 
     // ==================== 1. 最終目標 (Ultimate Goals) ====================
-    function calcDaysLeft(targetDateStr) {
-      if (!targetDateStr) return null;
-      const today = new Date(getTodayStr() + 'T00:00:00');
-      const target = new Date(targetDateStr + 'T00:00:00');
-      const diffMs = target - today;
-      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-    }
-
     function renderGoals() {
       const container = document.getElementById('ultimate-goals-list');
       if (!appState.goals.length) {
-        container.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定最終目標，點擊右上角「設定目標」建立你的核心方向</div>`;
+        container.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定最終目標，點擊右上角「新增目標」建立你的核心方向</div>`;
         return;
       }
-      container.innerHTML = appState.goals.map(g => {
-        const dLeft = calcDaysLeft(g.targetDate);
-        const daysBadge = dLeft !== null
-          ? (dLeft >= 0 ? `距目標還有 ${dLeft} 天` : `已過目標日 ${Math.abs(dLeft)} 天`)
-          : '';
-        return `
-          <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between gap-2.5 group">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-bold text-sm text-zinc-900 dark:text-white leading-snug">${escapeHTML(g.title)}</h4>
-                <div class="flex items-center gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
-                  <button onclick="openGoalModal('${g.id}')" class="p-1 text-zinc-400 hover:text-crimson-500" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
-                  <button onclick="deleteGoal('${g.id}')" class="p-1 text-zinc-400 hover:text-red-500" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
-                </div>
+      container.innerHTML = appState.goals.map(g => `
+        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between gap-2.5 group">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-sm text-zinc-900 dark:text-white leading-snug">${escapeHTML(g.title)}</h4>
+              <div class="flex items-center gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
+                <button onclick="openGoalModal('${g.id}')" class="p-1 text-zinc-400 hover:text-crimson-500" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                <button onclick="deleteGoal('${g.id}')" class="p-1 text-zinc-400 hover:text-red-500" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1">「${escapeHTML(g.mantra || '專注當下，持續精進')}」</p>
-              ${g.targetDate ? `
-                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 mt-1.5">
-                  <span><i class="fa-regular fa-flag text-crimson-500 mr-1"></i>${escapeHTML(g.targetDate)}</span>
-                  <span class="font-bold text-crimson-500">${daysBadge}</span>
-                </div>
-              ` : ''}
             </div>
-            <div class="space-y-1">
-              <div class="flex justify-between items-center text-[11px] font-mono">
-                <span class="text-zinc-500">總體進度</span>
-                <span class="font-bold text-crimson-600 dark:text-crimson-400">${g.progress}%</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-crimson-700 to-crimson-500 rounded-full transition-all duration-300" style="width: ${g.progress}%"></div>
-              </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1">「${escapeHTML(g.mantra || '專注當下，持續精進')}」</p>
+            ${g.targetDate ? `<div class="text-[10px] font-mono text-zinc-400 mt-1"><i class="fa-regular fa-flag text-crimson-500 mr-1"></i>預計達成：${escapeHTML(g.targetDate)}</div>` : ''}
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between items-center text-[11px] font-mono">
+              <span class="text-zinc-500">達成進度</span>
+              <span class="font-bold text-crimson-600 dark:text-crimson-400">${g.progress}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-crimson-700 to-crimson-500 rounded-full transition-all duration-300" style="width: ${g.progress}%"></div>
             </div>
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
     }
 
     window.openGoalModal = function(id = null) {
@@ -1684,11 +1824,11 @@
         progInput.value = g.progress || 0;
         progVal.textContent = (g.progress || 0) + '%';
       } else {
-        titleEl.textContent = '設定最終目標';
+        titleEl.textContent = '新增最終目標';
         idInput.value = '';
         titleInput.value = '';
         mantraInput.value = '';
-        targetDateInput.value = '';
+        targetDateInput.value = '2027-01-16';
         progInput.value = 0;
         progVal.textContent = '0%';
       }
@@ -1726,11 +1866,18 @@
       showToast('已移除目標', 'info');
     };
 
-    // ==================== 2. 重要日子倒數 (Important Dates) ====================
+    // ==================== 2. 重要日子倒數 (Key Dates) ====================
+    function calcDaysLeft(targetDateStr) {
+      const today = new Date(getTodayStr() + 'T00:00:00');
+      const target = new Date(targetDateStr + 'T00:00:00');
+      const diffMs = target - today;
+      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    }
+
     function renderKeyDates() {
       const container = document.getElementById('key-dates-list');
       if (!appState.keyDates.length) {
-        container.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定重要日子倒數，點擊「新增日子」建立倒數計時</div>`;
+        container.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚未設定重要日子倒數</div>`;
         return;
       }
 
@@ -1740,7 +1887,6 @@
         let badgeStyle = 'bg-zinc-200 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300';
         let daysText = `${daysLeft} 天`;
         let urgentBorder = 'border-zinc-200/80 dark:border-zinc-800';
-        let urgentTag = '';
 
         if (daysLeft < 0) {
           daysText = `已過 ${Math.abs(daysLeft)} 天`;
@@ -1749,26 +1895,23 @@
           daysText = '就是今天！';
           badgeStyle = 'bg-crimson-600 text-white animate-pulse';
           urgentBorder = 'border-crimson-500';
-          urgentTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-crimson-600 text-white">緊急</span>`;
         } else if (daysLeft <= 30) {
-          badgeStyle = 'bg-crimson-600 text-white shadow-sm shadow-crimson-600/30';
-          urgentBorder = 'border-crimson-500/60';
-          urgentTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-crimson-600/20 text-crimson-500 border border-crimson-500/40">30天內</span>`;
+          badgeStyle = 'bg-crimson-600/20 text-crimson-600 dark:text-crimson-400 border border-crimson-500/40';
+          urgentBorder = 'border-crimson-500/40';
         }
 
         return `
           <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${urgentBorder} flex items-center justify-between gap-2 group">
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-2">
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400 shrink-0">${escapeHTML(kd.tag || '重要')}</span>
-                ${urgentTag}
                 <h4 class="font-bold text-sm truncate">${escapeHTML(kd.title)}</h4>
               </div>
               <div class="text-[11px] font-mono text-zinc-500 mt-1">${kd.date} (${getWeekdayStr(kd.date)})</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <div class="px-2.5 py-1 rounded-xl text-xs font-black font-mono ${badgeStyle}">
-                ${daysLeft > 0 ? '<span class="text-[10px] font-normal mr-0.5">剩</span>' : ''}${daysText}
+                ${daysLeft >= 0 && daysLeft !== 0 ? '<span class="text-[10px] font-normal mr-0.5">剩</span>' : ''}${daysText}
               </div>
               <div class="flex flex-col sm:flex-row gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
                 <button onclick="openDateModal('${kd.id}')" class="p-1 text-zinc-400 hover:text-crimson-500"><i class="fa-solid fa-pen text-xs"></i></button>
@@ -1799,7 +1942,7 @@
         titleEl.textContent = '新增重要日子倒數';
         idInput.value = '';
         titleInput.value = '';
-        dateInput.value = getTodayStr(30);
+        dateInput.value = '2027-01-16';
         tagInput.value = '核心考試';
       }
       openModal('date-modal');
@@ -1835,7 +1978,7 @@
       showToast('已刪除倒數日', 'info');
     };
 
-    // ==================== 3. 長期任務拆解 (Long-term Tasks) ====================
+    // ==================== 3. 長期任務與階段里程碑 ====================
     const CATEGORY_COLORS = {
       '數學': 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30',
       '語文': 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
@@ -1862,7 +2005,7 @@
         : appState.longTasks.filter(t => t.category === longTaskFilter);
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="py-8 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">尚無長期任務，點擊右上角「新增」建立階段目標</div>`;
+        container.innerHTML = `<div class="py-8 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl">此分類尚無長期任務</div>`;
         return;
       }
 
@@ -1888,7 +2031,6 @@
               </div>
             </div>
 
-            <!-- 進度條 -->
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] font-mono">
                 <span class="text-zinc-500">里程碑進度 (${doneCount}/${total})</span>
@@ -1899,7 +2041,6 @@
               </div>
             </div>
 
-            <!-- 子任務清單 -->
             <div class="space-y-1.5 pt-1">
               ${lt.subtasks.map(st => `
                 <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80 transition group">
@@ -1908,7 +2049,7 @@
                     <span class="truncate ${st.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(st.title)}</span>
                   </label>
                   ${!st.done ? `
-                    <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入目前檢視日期的學習任務">
+                    <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入選定日期的學習任務">
                       + 排入當日
                     </button>
                   ` : ''}
@@ -2026,7 +2167,7 @@
       showToast('已刪除長期任務', 'info');
     };
 
-    // ==================== 4. 每日學習任務規劃 (Daily Tasks) ====================
+    // ==================== 4. 每日學習任務規劃 ====================
     window.selectDate = function(dateStr) {
       if (!dateStr) return;
       selectedDate = dateStr;
@@ -2255,7 +2396,7 @@
       openModal('import-lt-modal');
     };
 
-    // ==================== 5. 每日睡眠、心情與心得日誌 ====================
+    // ==================== 5. 每日身心狀態與心得日誌 ====================
     function getOrCreateJournal(dateStr) {
       if (!appState.journals[dateStr]) {
         appState.journals[dateStr] = {
@@ -2296,9 +2437,18 @@
         }
       });
 
-      const energy = Math.min(5, Math.max(1, Number(j.energy ?? 4)));
-      document.getElementById('energy-slider').value = energy;
+      // 能量指數 (1 - 5 兼容舊版數值自動換算)
+      let energy = Number(j.energy ?? 4);
+      if (energy > 5) energy = Math.max(1, Math.min(5, Math.round(energy / 2)));
       document.getElementById('energy-value-display').textContent = `${energy} / 5`;
+      document.querySelectorAll('.energy-btn').forEach(btn => {
+        const val = Number(btn.dataset.energy);
+        if (val <= energy) {
+          btn.className = 'energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-crimson-600 text-white border border-crimson-500 transition';
+        } else {
+          btn.className = 'energy-btn py-1.5 rounded-lg text-xs font-mono font-bold bg-white dark:bg-obsidian-900 text-zinc-500 border border-zinc-200 dark:border-zinc-700 transition';
+        }
+      });
 
       document.getElementById('daily-reflection-input').value = j.reflection || '';
       document.getElementById('kpi-sleep-energy').innerHTML = `${Number(j.sleepHours ?? 0).toFixed(1)}h <span class="text-xs font-normal text-zinc-500">/ ⚡${energy}</span>`;
@@ -2315,7 +2465,7 @@
         const [bh, bm] = bed.split(':').map(Number);
         const [wh, wm] = wake.split(':').map(Number);
         let diffMins = (wh * 60 + wm) - (bh * 60 + bm);
-        if (diffMins <= 0) diffMins += 24 * 60; // 跨夜自動計算
+        if (diffMins <= 0) diffMins += 24 * 60;
         const hrs = Math.round((diffMins / 60) * 2) / 2;
         j.sleepHours = Math.min(14, Math.max(0, hrs));
       }
@@ -2356,7 +2506,7 @@
       const j = getOrCreateJournal(selectedDate);
       j.reflection = document.getElementById('daily-reflection-input').value;
       const badge = document.getElementById('journal-saved-badge');
-      if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 輸入中...';
+      if (badge) badge.innerHTML = '<i class="fa-solid fa-pen"></i> 輸入中...';
       clearTimeout(journalDebounce);
       journalDebounce = setTimeout(() => {
         persistState();
@@ -2370,7 +2520,7 @@
       handleJournalTextChange();
     };
 
-    // ==================== 6. 數據分析與歷史回顧 (Analytics) ====================
+    // ==================== 6. 數據統計與歷史回顧 ====================
     window.setAnalyticsRange = function(days) {
       analyticsRange = days;
       const b7 = document.getElementById('range-7-btn');
@@ -2391,7 +2541,6 @@
       const completionRates = [];
       const sleepHoursArr = [];
       const moodCounts = { '專注充實': 0, '突破喜悅': 0, '平靜穩定': 0, '疲憊': 0, '焦慮壓力': 0 };
-      const subjectHours = { '數學': 0, '語文': 0, '專業準備': 0, '其他': 0 };
 
       let totalTasksCount = 0;
       let totalDoneCount = 0;
@@ -2414,12 +2563,7 @@
 
         totalTasksCount += tCount;
         totalDoneCount += dCount;
-        tasks.forEach(t => {
-          const hrs = Number(t.hours) || 0;
-          totalStudyHours += hrs;
-          const cat = subjectHours[t.category] !== undefined ? t.category : '其他';
-          subjectHours[cat] += hrs;
-        });
+        totalStudyHours += tasks.reduce((sum, t) => sum + (Number(t.hours) || 0), 0);
 
         const j = appState.journals[dStr];
         if (j) {
@@ -2433,7 +2577,9 @@
             moodCounts[j.mood]++;
           }
           if (j.energy) {
-            energySum += Number(j.energy);
+            let eVal = Number(j.energy);
+            if (eVal > 5) eVal = Math.round(eVal / 2);
+            energySum += eVal;
             energyDays++;
           }
         } else {
@@ -2455,7 +2601,6 @@
       const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
       const textColor = isDark ? '#a1a1aa' : '#52525b';
 
-      // 1. 雙軸趨勢圖：任務完成率 vs 睡眠時數
       const ctxTrend = document.getElementById('trendChart').getContext('2d');
       if (trendChartInstance) trendChartInstance.destroy();
       trendChartInstance = new Chart(ctxTrend, {
@@ -2521,20 +2666,19 @@
         }
       });
 
-      // 2. 各科目投入時間分佈圓環圖
-      const ctxSubj = document.getElementById('subjectChart').getContext('2d');
-      if (subjectChartInstance) subjectChartInstance.destroy();
-      const subjLabels = Object.keys(subjectHours);
-      const subjValues = Object.values(subjectHours);
-      const subjPalette = ['#3b82f6', '#f59e0b', '#ef4444', '#71717a'];
+      const ctxMood = document.getElementById('moodChart').getContext('2d');
+      if (moodChartInstance) moodChartInstance.destroy();
+      const moodLabels = Object.keys(moodCounts);
+      const moodValues = Object.values(moodCounts);
+      const moodPalette = ['#ef4444', '#f59e0b', '#10b981', '#6366f1', '#71717a'];
 
-      subjectChartInstance = new Chart(ctxSubj, {
+      moodChartInstance = new Chart(ctxMood, {
         type: 'doughnut',
         data: {
-          labels: subjLabels,
+          labels: moodLabels,
           datasets: [{
-            data: subjValues.some(v => v > 0) ? subjValues : [1],
-            backgroundColor: subjValues.some(v => v > 0) ? subjPalette : ['rgba(113,113,122,0.2)'],
+            data: moodValues.some(v => v > 0) ? moodValues : [1],
+            backgroundColor: moodValues.some(v => v > 0) ? moodPalette : ['rgba(113,113,122,0.2)'],
             borderWidth: 0
           }]
         },
@@ -2546,17 +2690,16 @@
         }
       });
 
-      document.getElementById('subject-legend-custom').innerHTML = subjLabels.map((lbl, idx) => `
+      document.getElementById('mood-legend-custom').innerHTML = moodLabels.map((lbl, idx) => `
         <div class="flex items-center justify-between px-2 py-1 rounded bg-white dark:bg-obsidian-900">
           <span class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full" style="background:${subjPalette[idx]}"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${moodPalette[idx]}"></span>
             <span>${lbl}</span>
           </span>
-          <span class="font-mono font-bold">${subjValues[idx].toFixed(1)}h</span>
+          <span class="font-mono font-bold">${moodValues[idx]}天</span>
         </div>
       `).join('');
 
-      // 3. 近期心得日誌時間軸
       const journalEntries = Object.entries(appState.journals)
         .filter(([_, j]) => j && j.reflection && j.reflection.trim().length > 0)
         .sort((a, b) => b[0].localeCompare(a[0]))
@@ -2578,7 +2721,6 @@
       }
     }
 
-    // ==================== 全域渲染與啟動 ====================
     function renderAll() {
       renderGoals();
       renderKeyDates();
@@ -2591,37 +2733,68 @@
       }
     }
 
-    window.onload = function() {
+    // ==================== 啟動入口 ====================
+    window.onload = async function() {
       initTheme();
 
-      // 讀取本地快取（若無則保持乾淨空白範本，不含任何個人隱私）
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          appState = {
-            ...createEmptyState(),
-            ...JSON.parse(raw)
-          };
-        } catch (e) {
-          appState = createEmptyState();
-        }
+      // 讀取已保存的 GitHub 倉庫連線資訊
+      try {
+        const rawCfg = localStorage.getItem(REPO_CFG_KEY);
+        if (rawCfg) repoConfig = JSON.parse(rawCfg);
+      } catch (e) {
+        repoConfig = null;
       }
-      renderAll();
 
-      // 初始化 Google Identity Services Token Client
-      initGoogleTokenClient();
+      refreshLoginRepoBanner();
 
-      // 監聽離線 / 恢復連線狀態
+      // 檢查是否有「記住登入狀態」的帳密，若有則自動嘗試解鎖
+      try {
+        const rawCreds = localStorage.getItem(SESSION_CREDS_KEY);
+        if (rawCreds && repoConfig) {
+          const savedCreds = JSON.parse(rawCreds);
+          if (savedCreds.username && savedCreds.password) {
+            activeCredentials = savedCreds;
+            if (navigator.onLine) {
+              const remote = await fetchEncryptedFileFromGitHub();
+              if (remote.exists && remote.envelope) {
+                appState = await decryptPayload(remote.envelope, savedCreds.username, savedCreds.password);
+                currentFileSha = remote.sha;
+                await saveEncryptedLocalCache();
+                unlockAppUI();
+                return;
+              }
+            } else {
+              const localRaw = localStorage.getItem(LOCAL_CACHE_KEY);
+              if (localRaw) {
+                appState = await decryptPayload(JSON.parse(localRaw), savedCreds.username, savedCreds.password);
+                unlockAppUI();
+                return;
+              }
+            }
+          }
+        }
+      } catch (autoErr) {
+        console.warn('Auto unlock skipped:', autoErr);
+        activeCredentials = null;
+      }
+
+      // 若未自動解鎖，根據是否已綁定倉庫決定預設分頁
+      if (!repoConfig) {
+        switchAuthTab('setup');
+      } else {
+        switchAuthTab('login');
+      }
+
+      // 監聽恢復連線自動同步
       window.addEventListener('online', () => {
-        if (accessToken) {
-          showToast('網路已恢復，正在同步至 Google Drive...', 'success');
-          pushToGoogleDriveNow();
+        if (activeCredentials && repoConfig) {
+          showToast('網路已恢復，正在執行端對端加密同步...', 'info');
+          writeEncryptedFileToGitHub(true);
         }
       });
       window.addEventListener('offline', () => {
-        if (accessToken) {
-          updateSyncStatusUI('offline');
-          showToast('網路已中斷，變更將暫存於本機', 'info');
+        if (activeCredentials) {
+          updateSyncBadge('offline', '離線快取 · 待連線');
         }
       });
     };
