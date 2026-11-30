@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046763070,
+  "updatedAt": 1796046766668,
   "subjects": [
     {
       "id": "sub_1",
@@ -196,6 +196,17 @@
         "subtaskId": "st_1796045719103_0",
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796045724617_xse5"
+      },
+      {
+        "id": "dt_cp_1796046766668_0_0",
+        "title": "DDDD",
+        "category": "英文閱讀",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "originDate": "2026-11-23",
+        "originTaskId": "dt_1796046757131"
       }
     ],
     "2026-12-02": [],
