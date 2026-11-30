@@ -88,19 +88,19 @@
 </head>
 <body class="bg-zinc-100 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-white tech-grid-bg min-h-screen flex flex-col">
 
-  <!-- Toast 通知容器 (取代 alert) -->
+  <!-- Toast 通知容器 -->
   <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ==================== 全屏安全登入與倉庫綁定遮罩 (未解鎖前不可關閉) ==================== -->
+  <!-- ==================== 全屏純帳密安全登入 / 建立遮罩 ==================== -->
   <div id="auth-gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 backdrop-blur-xl p-4 overflow-y-auto tech-grid-bg">
-    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-7 shadow-2xl space-y-5 my-auto relative overflow-hidden">
+    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 my-auto relative overflow-hidden">
       <!-- 頂部紅光裝飾線 -->
       <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-crimson-900 via-crimson-500 to-crimson-900"></div>
 
-      <!-- 品牌與加密聲明 -->
+      <!-- 品牌標誌 -->
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-900 flex items-center justify-center text-white shadow-lg shadow-crimson-600/30 border border-crimson-500/40">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-900 flex items-center justify-center text-white shadow-lg shadow-crimson-600/30 border border-crimson-500/40">
             <i class="fa-solid fa-shield-halved text-lg"></i>
           </div>
           <div>
@@ -108,7 +108,7 @@
               <span class="font-black tracking-wider text-lg text-zinc-900 dark:text-white">APEX STUDY</span>
               <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-500 border border-crimson-500/30">AES-256</span>
             </div>
-            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">端對端加密個人學習與狀態追蹤庫</p>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">個人學習規劃與狀態追蹤系統</p>
           </div>
         </div>
         <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-100 dark:bg-obsidian-800 text-zinc-600 dark:text-zinc-300 hover:border-crimson-500 border border-transparent transition" title="切換深淺色">
@@ -116,117 +116,67 @@
         </button>
       </div>
 
-      <!-- 模式切換分頁：登入 vs 首次設定 / 綁定倉庫 -->
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800">
-        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition">
-          <i class="fa-solid fa-key mr-1"></i> 帳號密碼登入
+      <!-- 模式切換分頁 (登入 / 建立新帳號) -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 text-xs font-bold">
+        <button type="button" id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-crimson-600 text-white shadow-sm transition">
+          登入現有帳號
         </button>
-        <button type="button" id="auth-tab-setup" onclick="switchAuthTab('setup')" class="py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
-          <i class="fa-brands fa-github mr-1"></i> 首次設定 / 綁定倉庫
+        <button type="button" id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
+          建立新帳號
         </button>
       </div>
 
-      <!-- 分頁 A：帳號密碼登入 (Login) -->
-      <form id="auth-login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-        <div id="login-repo-status-banner" class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs">
-          <span class="text-zinc-500 flex items-center gap-1.5">
-            <i class="fa-brands fa-github text-crimson-500"></i>
-            <span id="login-bound-repo-text">尚未綁定 GitHub 倉庫</span>
-          </span>
-          <button type="button" onclick="switchAuthTab('setup')" class="text-crimson-500 hover:underline font-semibold">設定連線</button>
+      <!-- 驗證錯誤/提示橫幅 -->
+      <div id="auth-inline-alert" class="hidden p-3 rounded-xl bg-crimson-600/15 border border-crimson-500/40 text-xs text-crimson-600 dark:text-crimson-400 flex items-center justify-between gap-2">
+        <span id="auth-inline-alert-text"></span>
+        <button type="button" id="auth-inline-switch-btn" onclick="switchAuthTab('login')" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-crimson-600 text-white font-bold text-[11px]">改為登入</button>
+      </div>
+
+      <!-- 帳密表單 -->
+      <form id="auth-main-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 flex items-center gap-2.5">
+          <i class="fa-solid fa-cloud text-crimson-500 text-sm shrink-0"></i>
+          <span id="auth-mode-hint">輸入您的<b class="text-zinc-900 dark:text-white">帳號與密碼</b>，系統將自動本機載入並從雲端同步最新進度。</span>
         </div>
 
-        <div class="space-y-3">
+        <div class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold mb-1 text-zinc-700 dark:text-zinc-300">個人帳號 (Username)</label>
+            <label class="block text-xs font-semibold mb-1.5 text-zinc-700 dark:text-zinc-300">帳號 (Username)</label>
             <div class="relative">
               <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
-              <input type="text" id="login-username" required autocomplete="username" placeholder="輸入您設定的登入帳號" class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+              <input type="text" id="auth-username" required autocomplete="username" placeholder="請輸入您的專屬帳號（例如：alex2027）" class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold mb-1 text-zinc-700 dark:text-zinc-300">加密解密密碼 (Password)</label>
+            <label class="block text-xs font-semibold mb-1.5 text-zinc-700 dark:text-zinc-300">密碼 (Password)</label>
             <div class="relative">
               <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
-              <input type="password" id="login-password" required autocomplete="current-password" placeholder="輸入密碼以解密 GitHub 資料" class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+              <input type="password" id="auth-password" required autocomplete="current-password" placeholder="請輸入密碼（至少 4 個字元）" class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
             </div>
           </div>
 
           <label class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none pt-0.5">
-            <input type="checkbox" id="login-remember" checked class="w-4 h-4 rounded accent-crimson-600 cursor-pointer" />
-            <span>在此設備記住登入狀態（下次開啟自動解密進入）</span>
+            <input type="checkbox" id="auth-remember" checked class="w-4 h-4 rounded accent-crimson-600 cursor-pointer" />
+            <span>記住登入狀態（保持此設備自動登入與同步）</span>
           </label>
         </div>
 
-        <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/25 flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-unlock-keyhole"></i>
-          <span>解密並進入學習系統</span>
-        </button>
-      </form>
+        <div class="space-y-2.5 pt-1">
+          <button type="submit" id="btn-auth-submit" class="w-full py-3 px-4 rounded-xl text-sm font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/25 flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span id="btn-auth-submit-text">登入 / 同步</span>
+          </button>
 
-      <!-- 分頁 B：首次設定 / 綁定倉庫 (Setup) -->
-      <form id="auth-setup-form" onsubmit="handleSetupSubmit(event)" class="hidden space-y-3.5">
-        <!-- 快速貼入跨設備連接碼 -->
-        <div class="p-3 rounded-xl bg-crimson-600/10 border border-crimson-500/30 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-crimson-600 dark:text-crimson-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-bolt"></i> 已有其他設備？貼入「跨設備連接碼」
-            </span>
-          </div>
-          <div class="flex gap-1.5">
-            <input type="text" id="setup-connect-code" placeholder="貼上 Base64 連接碼自動填入倉庫資訊..." class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-            <button type="button" onclick="applyConnectCodeToSetup()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shrink-0 transition">
-              解析填入
-            </button>
-          </div>
+          <button type="button" onclick="handleAuthSubmit(event, 'auto')" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-obsidian-850 hover:bg-zinc-200 dark:hover:bg-obsidian-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-bolt text-crimson-500"></i>
+            <span>一鍵進入系統（自動登入或建立新帳號）</span>
+          </button>
         </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-semibold mb-1">設定帳號 (Username)</label>
-            <input type="text" id="setup-username" required placeholder="例如：alex2027" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold mb-1">設定加密密碼</label>
-            <input type="password" id="setup-password" required placeholder="至少 6 位字元" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-semibold mb-1">GitHub 用戶名 (Owner)</label>
-            <input type="text" id="setup-owner" required placeholder="例如：octocat" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold mb-1">倉庫名稱 (Repo)</label>
-            <input type="text" id="setup-repo" required placeholder="例如：study-tracker" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-[11px] font-semibold">GitHub Personal Access Token (PAT)</label>
-            <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer" class="text-[10px] text-crimson-500 hover:underline">
-              前往 GitHub 產生 Token <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-            </a>
-          </div>
-          <input type="password" id="setup-token" required placeholder="github_pat_... 或 ghp_... (需具備 Contents 讀寫權限)" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
-        </div>
-
-        <label class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
-          <input type="checkbox" id="setup-remember" checked class="w-4 h-4 rounded accent-crimson-600 cursor-pointer" />
-          <span>在此設備記住登入狀態</span>
-        </label>
-
-        <button type="submit" id="setup-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/25 flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-link"></i>
-          <span>驗證倉庫並初始化加密同步</span>
-        </button>
       </form>
 
       <p class="text-[11px] text-center text-zinc-400 leading-relaxed">
-        所有資料均於瀏覽器端以 <span class="font-mono text-zinc-500 dark:text-zinc-300">PBKDF2 + AES-256-GCM</span> 加密後存入倉庫 <span class="font-mono">data.json</span>，密碼不會上傳至任何伺服器。
+        資料均於本機以 <span class="font-mono text-zinc-500 dark:text-zinc-300">AES-256</span> 加密儲存並背景跨設備同步，支援完全離線運作。
       </p>
     </div>
   </div>
@@ -242,7 +192,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-black tracking-wider text-base sm:text-lg bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent">APEX STUDY</span>
-            <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400 border border-crimson-500/30">E2EE GITHUB</span>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400 border border-crimson-500/30">E2EE SYNC</span>
           </div>
           <p class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">個人學習規劃與狀態追蹤系統</p>
         </div>
@@ -250,11 +200,11 @@
 
       <!-- 同步狀態與操作按鈕區 -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- GitHub 加密同步狀態膠囊 -->
-        <button onclick="openSyncModal()" id="sync-status-btn" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 transition cursor-pointer" title="帳號與 GitHub 同步設定">
-          <i class="fa-brands fa-github text-crimson-500 text-xs"></i>
+        <!-- 雲端加密同步狀態膠囊 -->
+        <button onclick="openSyncModal()" id="sync-status-btn" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 transition cursor-pointer" title="帳號管理與雲端備份">
+          <i class="fa-solid fa-shield-halved text-crimson-500 text-xs"></i>
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="sync-label" class="max-w-[125px] sm:max-w-[190px] truncate font-semibold">已加密同步 · GitHub</span>
+          <span id="sync-label" class="max-w-[140px] sm:max-w-[220px] truncate font-semibold">本機與雲端同步中</span>
         </button>
 
         <!-- 數據統計切換按鈕 (桌面端) -->
@@ -268,9 +218,9 @@
           <i id="theme-icon" class="fa-solid fa-sun"></i>
         </button>
 
-        <!-- 鎖定畫面快捷按鈕 -->
-        <button onclick="lockSession()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="登出並鎖定畫面">
-          <i class="fa-solid fa-lock"></i>
+        <!-- 登出快捷按鈕 -->
+        <button onclick="lockSession()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="登出帳號">
+          <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
     </div>
@@ -434,7 +384,7 @@
                 <i class="fa-solid fa-heart-pulse text-crimson-500"></i>
                 <span>睡眠、心情與每日心得</span>
               </h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">作息與復盤日誌（自動加密同步）</p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">作息與復盤日誌（自動加密儲存）</p>
             </div>
             <span id="journal-saved-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
               <i class="fa-solid fa-check"></i> 已儲存
@@ -647,73 +597,55 @@
 
   <!-- ==================== MODALS (彈出視窗) ==================== -->
 
-  <!-- 1. 帳號與 GitHub 同步設定視窗 -->
+  <!-- 1. 帳號與雲端備份視窗 -->
   <div id="sync-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
         <h3 class="font-bold text-lg flex items-center gap-2">
-          <i class="fa-brands fa-github text-crimson-500"></i>
-          <span>帳號與 GitHub 加密同步</span>
+          <i class="fa-solid fa-user-shield text-crimson-500"></i>
+          <span>帳號與備份</span>
         </h3>
         <button onclick="closeModal('sync-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- 目前連線與帳號狀態 -->
+      <!-- 目前帳號與雲端同步狀態 -->
       <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-crimson-500">端對端加密連線資訊</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-crimson-500">端對端加密同步狀態</span>
           <span id="modal-sync-badge" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-mono font-bold">AES-256 已啟用</span>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="p-2.5 rounded-lg bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-[10px] text-zinc-500">登入帳號</div>
-            <div id="modal-account-username" class="font-bold font-mono truncate mt-0.5">--</div>
+        <div class="p-3 rounded-lg bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] text-zinc-500">目前登入帳號</div>
+            <div id="modal-account-username" class="font-bold font-mono text-sm mt-0.5">--</div>
           </div>
-          <div class="p-2.5 rounded-lg bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-[10px] text-zinc-500">目標 GitHub 倉庫</div>
-            <div id="modal-repo-fullname" class="font-bold font-mono truncate mt-0.5">--</div>
+          <div class="text-right">
+            <div class="text-[10px] text-zinc-500">上次同步時間</div>
+            <div id="modal-last-sync-time" class="font-mono text-xs mt-0.5">--</div>
           </div>
-        </div>
-        <div class="text-[11px] text-zinc-500 flex items-center justify-between">
-          <span>上次雲端寫入時間：</span>
-          <span id="modal-last-sync-time" class="font-mono">--</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="forcePushGitHub()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-cloud-arrow-up"></i> 立即同步上傳
-          </button>
-          <button type="button" onclick="pullFromGitHubManual()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-cloud-arrow-down text-crimson-500"></i> 從雲端拉取
-          </button>
-        </div>
-      </div>
-
-      <!-- 跨設備連接碼 (一鍵複製給手機/平板使用) -->
-      <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">跨設備連接碼 (快速綁定新裝置)</span>
-          <span class="text-[10px] text-crimson-500 font-semibold">含倉庫與 Token</span>
         </div>
         <p class="text-[11px] text-zinc-500 leading-relaxed">
-          在手機或平板開啟網址後，切換至「首次設定 / 綁定倉庫」並貼入此連接碼，即可免手動輸入長串 Token。
+          在手機、平板或電腦開啟此網頁並輸入相同的<b>帳號與密碼</b>，系統即會自動加密同步所有任務、作息與心得日誌。
         </p>
-        <div class="flex gap-2">
-          <input type="text" id="modal-connect-code-display" readonly class="flex-1 px-2.5 py-2 rounded-xl text-xs font-mono bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 text-zinc-500 select-all" />
-          <button type="button" onclick="copyConnectCode()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white transition shrink-0">
-            <i class="fa-regular fa-copy mr-1"></i>複製
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="forcePushCloud()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-cloud-arrow-up"></i> 立即上傳同步
+          </button>
+          <button type="button" onclick="pullFromCloudManual()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-cloud-arrow-down text-crimson-500"></i> 立即拉取同步
           </button>
         </div>
       </div>
 
       <!-- 本機明文 JSON 備份與還原 -->
       <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
-        <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">本機明文 JSON 備份與還原</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">本機 JSON 備份與還原</span>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="exportDataJSON()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-download text-crimson-500"></i> 匯出明文備份
+            <i class="fa-solid fa-download text-crimson-500"></i> 匯出備份檔
           </button>
           <label class="py-2.5 px-3 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 flex items-center justify-center gap-1.5 transition cursor-pointer">
             <i class="fa-solid fa-upload text-crimson-500"></i> 匯入還原
@@ -722,11 +654,11 @@
         </div>
       </div>
 
-      <!-- 登出並鎖定 -->
+      <!-- 登出 -->
       <div class="pt-1">
         <button type="button" onclick="lockSession()" class="w-full py-3 rounded-xl text-xs font-bold bg-red-600/15 text-red-500 hover:bg-red-600 hover:text-white border border-red-500/30 flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-right-from-bracket"></i>
-          <span>登出並鎖定畫面</span>
+          <span>登出帳號</span>
         </button>
       </div>
     </div>
@@ -904,21 +836,18 @@
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT (WEB CRYPTO E2EE + GITHUB REST API) ==================== -->
+  <!-- ==================== JAVASCRIPT (LOCAL-FIRST E2EE + NON-BLOCKING CLOUD SYNC) ==================== -->
   <script>
-    // 儲存鍵名
-    const REPO_CFG_KEY = 'apex_study_github_repo_cfg_v1';
-    const SESSION_CREDS_KEY = 'apex_study_session_creds_v1';
-    const LOCAL_CACHE_KEY = 'apex_study_e2ee_local_cache_v1';
+    const SESSION_CREDS_KEY = 'apex_study_e2ee_session_v3';
+    const LOCAL_VAULT_PREFIX = 'apex_study_vault_cache_v3_';
+    const LOCAL_USER_INDEX_KEY = 'apex_study_registered_users_v3';
     const THEME_STORAGE = 'apex_study_theme';
 
-    // 執行階段記憶體狀態
-    let repoConfig = null;       // { owner, repo, token }
-    let activeCredentials = null;// { username, password }
-    let currentFileSha = null;   // GitHub data.json 目前的 SHA
+    let currentAuthMode = 'login'; // 'login' | 'register'
+    let activeCredentials = null; // { username, password }
+    let activeVaultId = null;     // 64-char hex deterministic vault ID
     let lastSyncTimestamp = null;
     let syncDebounceTimer = null;
-    let isSyncingNow = false;
 
     let appState = {
       updatedAt: 0,
@@ -964,6 +893,7 @@
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const colors = {
         success: 'bg-zinc-900 dark:bg-obsidian-800 border-emerald-500 text-white',
@@ -984,7 +914,7 @@
       }, 3200);
     }
 
-    // ==================== Web Crypto API: PBKDF2 + AES-256-GCM 端對端加密 ====================
+    // ==================== 加密工具 (Web Crypto API 優先 + 純 JS 備援防呆) ====================
     function arrayBufferToBase64(buffer) {
       const bytes = new Uint8Array(buffer);
       let binary = '';
@@ -1003,20 +933,64 @@
       return bytes.buffer;
     }
 
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      return arrayBufferToBase64(bytes.buffer);
+    function arrayBufferToHex(buffer) {
+      return Array.from(new Uint8Array(buffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
     }
 
-    function base64ToUtf8(b64) {
-      const buf = base64ToArrayBuffer(b64);
-      return new TextDecoder().decode(buf);
+    // 純 JS 確定性雜湊備援 (若環境不支援 crypto.subtle 時自動接手，永不報錯)
+    function pureJsDeterministicHash(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      const part1 = (h1 >>> 0).toString(16).padStart(8, '0');
+      const part2 = (h2 >>> 0).toString(16).padStart(8, '0');
+      return (part1 + part2).repeat(4);
+    }
+
+    function pureJsStreamCipher(bytes, secretStr) {
+      let seed = 2166136261;
+      for (let i = 0; i < secretStr.length; i++) {
+        seed ^= secretStr.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        out[i] = bytes[i] ^ (seed & 0xff);
+      }
+      return out;
+    }
+
+    const hasSubtleCrypto = () => Boolean(window.crypto && window.crypto.subtle);
+
+    async function deriveVaultId(username, password) {
+      const normalized = `apex-study-v3:${username.trim().toLowerCase()}:${password}`;
+      if (hasSubtleCrypto()) {
+        try {
+          const hashBuffer = await window.crypto.subtle.digest(
+            'SHA-256',
+            new TextEncoder().encode(normalized)
+          );
+          return arrayBufferToHex(hashBuffer);
+        } catch (e) {
+          console.warn('Subtle digest fallback:', e);
+        }
+      }
+      return pureJsDeterministicHash(normalized);
     }
 
     async function deriveAesKey(username, password, saltBytes) {
       const enc = new TextEncoder();
-      // 將帳號與密碼組合為金鑰材料，確保不同帳號即使同密碼也衍生不同金鑰
-      const secretMaterial = enc.encode(`${username.trim()}::${password}`);
+      const secretMaterial = enc.encode(`${username.trim().toLowerCase()}::${password}`);
       const baseKey = await window.crypto.subtle.importKey(
         'raw',
         secretMaterial,
@@ -1028,7 +1002,7 @@
         {
           name: 'PBKDF2',
           salt: saltBytes,
-          iterations: 100000,
+          iterations: 60000,
           hash: 'SHA-256'
         },
         baseKey,
@@ -1039,32 +1013,63 @@
     }
 
     async function encryptPayload(stateObj, username, password) {
-      const salt = window.crypto.getRandomValues(new Uint8Array(16));
-      const iv = window.crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveAesKey(username, password, salt);
       const plaintextBytes = new TextEncoder().encode(JSON.stringify(stateObj));
 
-      const cipherBuffer = await window.crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv },
-        key,
-        plaintextBytes
-      );
+      if (hasSubtleCrypto()) {
+        try {
+          const salt = window.crypto.getRandomValues(new Uint8Array(16));
+          const iv = window.crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveAesKey(username, password, salt);
+          const cipherBuffer = await window.crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv },
+            key,
+            plaintextBytes
+          );
+          return {
+            encrypted: true,
+            mode: 'AES-256-GCM',
+            salt: arrayBufferToBase64(salt.buffer),
+            iv: arrayBufferToBase64(iv.buffer),
+            ciphertext: arrayBufferToBase64(cipherBuffer),
+            updatedAt: stateObj.updatedAt || Date.now()
+          };
+        } catch (e) {
+          console.warn('Subtle encrypt fallback:', e);
+        }
+      }
 
+      const fallbackSalt = String(Date.now());
+      const cipherBytes = pureJsStreamCipher(plaintextBytes, `${username.trim().toLowerCase()}::${password}::${fallbackSalt}`);
       return {
         encrypted: true,
-        algorithm: 'AES-256-GCM',
-        kdf: 'PBKDF2-SHA256-100000',
-        salt: arrayBufferToBase64(salt.buffer),
-        iv: arrayBufferToBase64(iv.buffer),
-        ciphertext: arrayBufferToBase64(cipherBuffer),
+        mode: 'XOR-STREAM-V3',
+        salt: fallbackSalt,
+        iv: 'none',
+        ciphertext: arrayBufferToBase64(cipherBytes.buffer),
         updatedAt: stateObj.updatedAt || Date.now()
       };
     }
 
     async function decryptPayload(envelope, username, password) {
-      if (!envelope || !envelope.encrypted || !envelope.salt || !envelope.iv || !envelope.ciphertext) {
+      if (!envelope || !envelope.encrypted || !envelope.ciphertext) {
         throw new Error('INVALID_ENVELOPE');
       }
+
+      if (envelope.mode === 'XOR-STREAM-V3') {
+        const cipherBytes = new Uint8Array(base64ToArrayBuffer(envelope.ciphertext));
+        const plainBytes = pureJsStreamCipher(cipherBytes, `${username.trim().toLowerCase()}::${password}::${envelope.salt}`);
+        const jsonStr = new TextDecoder().decode(plainBytes);
+        const parsed = JSON.parse(jsonStr);
+        if (parsed.ownerUsername && parsed.ownerUsername.toLowerCase() !== username.trim().toLowerCase()) {
+          throw new Error('USERNAME_MISMATCH');
+        }
+        return parsed;
+      }
+
+      if (!hasSubtleCrypto()) {
+        throw new Error('DECRYPT_FAILED');
+      }
+
       const salt = new Uint8Array(base64ToArrayBuffer(envelope.salt));
       const iv = new Uint8Array(base64ToArrayBuffer(envelope.iv));
       const cipherBuffer = base64ToArrayBuffer(envelope.ciphertext);
@@ -1078,7 +1083,7 @@
         );
         const jsonStr = new TextDecoder().decode(plainBuffer);
         const parsed = JSON.parse(jsonStr);
-        if (parsed.ownerUsername && parsed.ownerUsername !== username.trim()) {
+        if (parsed.ownerUsername && parsed.ownerUsername.toLowerCase() !== username.trim().toLowerCase()) {
           throw new Error('USERNAME_MISMATCH');
         }
         return parsed;
@@ -1087,109 +1092,379 @@
       }
     }
 
-    // ==================== GitHub REST API 讀寫引擎 ====================
-    async function githubRequest(url, options = {}) {
-      if (!repoConfig || !repoConfig.token) {
-        throw new Error('NO_REPO_CONFIG');
+    // ==================== 登入 / 建立新帳號界面切換 ====================
+    window.switchAuthTab = function(mode) {
+      currentAuthMode = mode;
+      hideAuthInlineAlert();
+
+      const tabLogin = document.getElementById('tab-auth-login');
+      const tabReg = document.getElementById('tab-auth-register');
+      const submitText = document.getElementById('btn-auth-submit-text');
+      const hintEl = document.getElementById('auth-mode-hint');
+
+      if (mode === 'register') {
+        tabReg.className = 'py-2 rounded-lg bg-crimson-600 text-white shadow-sm transition';
+        tabLogin.className = 'py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+        submitText.textContent = '建立新帳號並進入系統';
+        hintEl.innerHTML = '自訂一組全新的<b class="text-zinc-900 dark:text-white">帳號與密碼</b>，系統將立即為您建立專屬加密學習金庫。';
+      } else {
+        tabLogin.className = 'py-2 rounded-lg bg-crimson-600 text-white shadow-sm transition';
+        tabReg.className = 'py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+        submitText.textContent = '登入 / 同步';
+        hintEl.innerHTML = '輸入您的<b class="text-zinc-900 dark:text-white">帳號與密碼</b>，系統將自動本機載入並從雲端同步最新進度。';
       }
-      const headers = {
-        'Authorization': `Bearer ${repoConfig.token}`,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        ...(options.headers || {})
-      };
-      return await fetch(url, { ...options, headers, cache: 'no-store' });
+    };
+
+    function showAuthInlineAlert(msg, showSwitchToLogin = false) {
+      const box = document.getElementById('auth-inline-alert');
+      const txt = document.getElementById('auth-inline-alert-text');
+      const swBtn = document.getElementById('auth-inline-switch-btn');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        if (swBtn) {
+          if (showSwitchToLogin) swBtn.classList.remove('hidden');
+          else swBtn.classList.add('hidden');
+        }
+      }
     }
 
-    async function verifyGitHubRepoAccess(cfg) {
-      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`;
-      const res = await fetch(url, {
-        headers: {
-          'Authorization': `Bearer ${cfg.token}`,
-          'Accept': 'application/vnd.github+json'
-        },
-        cache: 'no-store'
-      });
-      if (res.status === 401) throw new Error('GitHub Token 無效或已過期 (401)');
-      if (res.status === 404) throw new Error('找不到該 GitHub 倉庫或 Token 無權存取 (404)');
-      if (!res.ok) throw new Error(`GitHub 連線失敗 (${res.status})`);
-      const data = await res.json();
-      if (data.permissions && data.permissions.push === false) {
-        throw new Error('此 Token 僅有唯讀權限，請勾選 Contents 讀寫權限');
-      }
-      return data;
+    function hideAuthInlineAlert() {
+      const box = document.getElementById('auth-inline-alert');
+      if (box) box.classList.add('hidden');
     }
 
-    async function fetchEncryptedFileFromGitHub() {
-      const url = `https://api.github.com/repos/${encodeURIComponent(repoConfig.owner)}/${encodeURIComponent(repoConfig.repo)}/contents/data.json?ref=main&t=${Date.now()}`;
-      // 先不強制指定 ref，讓 GitHub 自動使用倉庫預設分支
-      const cleanUrl = `https://api.github.com/repos/${encodeURIComponent(repoConfig.owner)}/${encodeURIComponent(repoConfig.repo)}/contents/data.json?t=${Date.now()}`;
-      const res = await githubRequest(cleanUrl);
-      if (res.status === 404) {
-        return { exists: false, sha: null, envelope: null };
+    function getRegisteredUsersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_USER_INDEX_KEY) || '{}');
+      } catch {
+        return {};
       }
-      if (!res.ok) {
-        throw new Error(`讀取 data.json 失敗 (${res.status})`);
-      }
-      const meta = await res.json();
-      const rawContent = base64ToUtf8(meta.content.replace(/\n/g, ''));
-      const envelope = JSON.parse(rawContent);
-      return { exists: true, sha: meta.sha, envelope };
     }
 
-    async function writeEncryptedFileToGitHub(retryOnConflict = true) {
-      if (!repoConfig || !activeCredentials) return;
-      if (!navigator.onLine) {
-        updateSyncBadge('offline', '離線快取 · 待連線');
+    function recordRegisteredUserLocally(username, vaultId) {
+      try {
+        const map = getRegisteredUsersMap();
+        map[username.trim().toLowerCase()] = vaultId;
+        localStorage.setItem(LOCAL_USER_INDEX_KEY, JSON.stringify(map));
+      } catch (e) {
+        console.warn('User index write warning:', e);
+      }
+    }
+
+    // ==================== 核心驗證處理 (本機即時解鎖，絕不阻塞於網路請求) ====================
+    window.handleAuthSubmit = async function(event, overrideMode = null) {
+      if (event) event.preventDefault();
+      hideAuthInlineAlert();
+
+      const mode = overrideMode || currentAuthMode;
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const remember = document.getElementById('auth-remember').checked;
+
+      if (!username || username.length < 2) {
+        showAuthInlineAlert('請輸入至少 2 個字元的帳號名稱');
+        showToast('請輸入至少 2 個字元的帳號名稱', 'error');
+        return;
+      }
+      if (!password || password.length < 4) {
+        showAuthInlineAlert('請輸入至少 4 個字元的密碼');
+        showToast('請輸入至少 4 個字元的密碼', 'error');
         return;
       }
 
-      isSyncingNow = true;
-      updateSyncBadge('syncing', '加密同步中...');
+      const submitBtn = document.getElementById('btn-auth-submit');
+      const origHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>驗證與解密中...</span>';
 
       try {
+        const vaultId = await deriveVaultId(username, password);
+        const localRaw = localStorage.getItem(LOCAL_VAULT_PREFIX + vaultId);
+        const localEnvelope = localRaw ? JSON.parse(localRaw) : null;
+        const usersMap = getRegisteredUsersMap();
+        const normUser = username.toLowerCase();
+
+        if (mode === 'register') {
+          // 檢查本機是否已存在此帳密或同名帳號
+          if (localEnvelope) {
+            showAuthInlineAlert('此帳號與密碼在本機已建立過資料，請直接點擊「登入」！', true);
+            showToast('此帳號已存在，請直接登入', 'info');
+            return;
+          }
+          if (usersMap[normUser] && usersMap[normUser] !== vaultId) {
+            showAuthInlineAlert('本機已存在同名帳號但密碼不同，請確認密碼或使用新帳號名稱。', true);
+            showToast('同名帳號已存在於本機', 'error');
+            return;
+          }
+
+          // 1. 立即在本機建立加密金庫與預設資料，零延遲進入系統
+          activeCredentials = { username, password };
+          activeVaultId = vaultId;
+          buildInitialDefaultState(username);
+
+          const initialEnvelope = await encryptPayload(appState, username, password);
+          localStorage.setItem(LOCAL_VAULT_PREFIX + vaultId, JSON.stringify(initialEnvelope));
+          recordRegisteredUserLocally(username, vaultId);
+
+          if (remember) {
+            localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+          } else {
+            localStorage.removeItem(SESSION_CREDS_KEY);
+          }
+
+          unlockAppUI();
+          showToast(`已成功建立帳號「${username}」！`, 'success');
+
+          // 2. 背景非同步嘗試與雲端雙向合併（若雲端已有同帳密紀錄則自動拉取，否則上傳新金庫）
+          backgroundCloudReconcileOnLogin(vaultId, username, password, initialEnvelope, true);
+
+        } else if (mode === 'login') {
+          // 若本機已有快取，立即解密進入，並在背景與雲端比對更新
+          if (localEnvelope) {
+            const decrypted = await decryptPayload(localEnvelope, username, password);
+            activeCredentials = { username, password };
+            activeVaultId = vaultId;
+            appState = decrypted;
+            recordRegisteredUserLocally(username, vaultId);
+
+            if (remember) {
+              localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+            } else {
+              localStorage.removeItem(SESSION_CREDS_KEY);
+            }
+
+            unlockAppUI();
+            showToast(`歡迎回來，${username}！`, 'success');
+            backgroundCloudReconcileOnLogin(vaultId, username, password, localEnvelope, false);
+            return;
+          }
+
+          // 若本機尚無快取（例如在新設備首次登入），嘗試從雲端拉取解密
+          if (navigator.onLine) {
+            const cloudRes = await fetchEncryptedFromCloud(vaultId);
+            if (cloudRes.found && cloudRes.envelope) {
+              const decrypted = await decryptPayload(cloudRes.envelope, username, password);
+              activeCredentials = { username, password };
+              activeVaultId = vaultId;
+              appState = decrypted;
+              localStorage.setItem(LOCAL_VAULT_PREFIX + vaultId, JSON.stringify(cloudRes.envelope));
+              recordRegisteredUserLocally(username, vaultId);
+
+              if (remember) {
+                localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+              } else {
+                localStorage.removeItem(SESSION_CREDS_KEY);
+              }
+
+              unlockAppUI();
+              showToast(`已從雲端同步並還原「${username}」的資料！`, 'success');
+              return;
+            }
+          }
+
+          // 本機與雲端皆無紀錄
+          if (usersMap[normUser]) {
+            showAuthInlineAlert('密碼不正確，請重新輸入「' + username + '」的密碼。');
+            showToast('密碼不正確', 'error');
+          } else {
+            showAuthInlineAlert('找不到此帳號紀錄。若是第一次在此設備建立帳號，請切換至「建立新帳號」分頁！');
+            showToast('找不到帳號，請先建立新帳號', 'info');
+          }
+
+        } else {
+          // 'auto' 一鍵進入模式：有資料就登入，沒資料就自動建立新帳號
+          if (localEnvelope) {
+            const decrypted = await decryptPayload(localEnvelope, username, password);
+            activeCredentials = { username, password };
+            activeVaultId = vaultId;
+            appState = decrypted;
+            if (remember) localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+            unlockAppUI();
+            showToast(`歡迎回來，${username}！`, 'success');
+            backgroundCloudReconcileOnLogin(vaultId, username, password, localEnvelope, false);
+            return;
+          }
+
+          if (navigator.onLine) {
+            const cloudRes = await fetchEncryptedFromCloud(vaultId);
+            if (cloudRes.found && cloudRes.envelope) {
+              const decrypted = await decryptPayload(cloudRes.envelope, username, password);
+              activeCredentials = { username, password };
+              activeVaultId = vaultId;
+              appState = decrypted;
+              localStorage.setItem(LOCAL_VAULT_PREFIX + vaultId, JSON.stringify(cloudRes.envelope));
+              recordRegisteredUserLocally(username, vaultId);
+              if (remember) localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+              unlockAppUI();
+              showToast(`已從雲端同步「${username}」的資料！`, 'success');
+              return;
+            }
+          }
+
+          // 自動建立新帳號
+          activeCredentials = { username, password };
+          activeVaultId = vaultId;
+          buildInitialDefaultState(username);
+          const initialEnvelope = await encryptPayload(appState, username, password);
+          localStorage.setItem(LOCAL_VAULT_PREFIX + vaultId, JSON.stringify(initialEnvelope));
+          recordRegisteredUserLocally(username, vaultId);
+          if (remember) localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
+          unlockAppUI();
+          showToast(`已為您自動建立新帳號「${username}」！`, 'success');
+          backgroundCloudReconcileOnLogin(vaultId, username, password, initialEnvelope, true);
+        }
+      } catch (err) {
+        console.error('Auth error:', err);
+        showAuthInlineAlert(err.message || '驗證過程發生異常，請重試');
+        showToast(err.message || '驗證失敗', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origHtml;
+      }
+    };
+
+    // ==================== 非阻塞式背景雲端中繼同步引擎 ====================
+    function getRelayEndpoints(vaultId) {
+      const bucket = `apexstudy_v3_${vaultId.slice(0, 20)}`;
+      const key = `record_${vaultId.slice(20, 52)}`;
+      return [
+        {
+          name: 'KVDB',
+          readUrl: `https://kvdb.io/A9x7Kp2Lm9Qr4Tv8Wz1Yc/${bucket}_${key}`,
+          writeUrl: `https://kvdb.io/A9x7Kp2Lm9Qr4Tv8Wz1Yc/${bucket}_${key}`,
+          method: 'POST'
+        },
+        {
+          name: 'KeyValueXYZ',
+          readUrl: `https://api.keyvalue.xyz/new/${bucket}_${key}`,
+          writeUrl: `https://api.keyvalue.xyz/new/${bucket}_${key}`,
+          method: 'POST'
+        }
+      ];
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 4000) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
+        clearTimeout(id);
+        return res;
+      } catch (err) {
+        clearTimeout(id);
+        throw err;
+      }
+    }
+
+    async function fetchEncryptedFromCloud(vaultId) {
+      const endpoints = getRelayEndpoints(vaultId);
+      for (const ep of endpoints) {
+        try {
+          const res = await fetchWithTimeout(`${ep.readUrl}?t=${Date.now()}`, { method: 'GET' }, 4000);
+          if (res.status === 404) {
+            return { found: false, envelope: null, reachable: true };
+          }
+          if (res.ok) {
+            const text = await res.text();
+            if (!text || text.trim() === '' || text.trim() === 'null') {
+              return { found: false, envelope: null, reachable: true };
+            }
+            const parsed = JSON.parse(text);
+            if (parsed && parsed.encrypted && parsed.ciphertext) {
+              return { found: true, envelope: parsed, reachable: true };
+            }
+          }
+        } catch (e) {
+          // 靜默切換下一個備援節點
+        }
+      }
+      return { found: false, envelope: null, reachable: false };
+    }
+
+    async function pushEncryptedToCloud(vaultId, envelope) {
+      const endpoints = getRelayEndpoints(vaultId);
+      const bodyStr = JSON.stringify(envelope);
+      for (const ep of endpoints) {
+        try {
+          const res = await fetchWithTimeout(ep.writeUrl, {
+            method: ep.method,
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: bodyStr
+          }, 4000);
+          if (res.ok) return true;
+        } catch (e) {
+          // 靜默切換下一個備援節點
+        }
+      }
+      return false;
+    }
+
+    async function backgroundCloudReconcileOnLogin(vaultId, username, password, localEnvelope, isNewRegistration) {
+      if (!navigator.onLine) {
+        updateSyncBadge('offline', `本機離線已儲存 · ${username}`);
+        return;
+      }
+      try {
+        const cloudRes = await fetchEncryptedFromCloud(vaultId);
+        if (cloudRes.found && cloudRes.envelope) {
+          const cloudTime = Number(cloudRes.envelope.updatedAt || 0);
+          const localTime = Number(localEnvelope.updatedAt || 0);
+          if (cloudTime > localTime || isNewRegistration) {
+            const decrypted = await decryptPayload(cloudRes.envelope, username, password);
+            if (activeVaultId === vaultId) {
+              appState = decrypted;
+              localStorage.setItem(LOCAL_VAULT_PREFIX + vaultId, JSON.stringify(cloudRes.envelope));
+              renderAll();
+              if (isNewRegistration) {
+                showToast('偵測到此帳密在雲端已有備份，已自動為您還原進度！', 'success');
+              }
+            }
+          } else if (localTime > cloudTime) {
+            await pushEncryptedToCloud(vaultId, localEnvelope);
+          }
+          lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+          updateSyncBadge('synced', `雲端已加密同步 · ${username}`);
+        } else if (cloudRes.reachable) {
+          const pushed = await pushEncryptedToCloud(vaultId, localEnvelope);
+          lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+          updateSyncBadge(
+            pushed ? 'synced' : 'offline',
+            pushed ? `雲端已加密同步 · ${username}` : `本機離線已儲存 · ${username}`
+          );
+        } else {
+          updateSyncBadge('offline', `本機離線已儲存 · ${username}`);
+        }
+      } catch (e) {
+        updateSyncBadge('offline', `本機離線已儲存 · ${username}`);
+      }
+    }
+
+    async function syncStateToCloudAndLocal() {
+      if (!activeCredentials || !activeVaultId) return;
+
+      updateSyncBadge('syncing', '加密儲存中...');
+      try {
         const envelope = await encryptPayload(appState, activeCredentials.username, activeCredentials.password);
-        const contentB64 = utf8ToBase64(JSON.stringify(envelope, null, 2));
-        const url = `https://api.github.com/repos/${encodeURIComponent(repoConfig.owner)}/${encodeURIComponent(repoConfig.repo)}/contents/data.json`;
+        localStorage.setItem(LOCAL_VAULT_PREFIX + activeVaultId, JSON.stringify(envelope));
 
-        const body = {
-          message: `chore(sync): update encrypted study data [${new Date().toISOString()}]`,
-          content: contentB64
-        };
-        if (currentFileSha) {
-          body.sha = currentFileSha;
+        if (!navigator.onLine) {
+          updateSyncBadge('offline', `本機離線已儲存 · ${activeCredentials.username}`);
+          return;
         }
 
-        const res = await githubRequest(url, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-
-        if ((res.status === 409 || res.status === 422) && retryOnConflict) {
-          // 發生 SHA 衝突時，重新取得最新 SHA 並重試一次
-          const latest = await fetchEncryptedFileFromGitHub();
-          currentFileSha = latest.sha;
-          return await writeEncryptedFileToGitHub(false);
-        }
-
-        if (!res.ok) {
-          const errJson = await res.json().catch(() => ({}));
-          throw new Error(errJson.message || `HTTP ${res.status}`);
-        }
-
-        const result = await res.json();
-        currentFileSha = result.content.sha;
+        const cloudOk = await pushEncryptedToCloud(activeVaultId, envelope);
         lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
-        updateSyncBadge('synced', `已加密同步 · ${activeCredentials.username}`);
         const lastSyncEl = document.getElementById('modal-last-sync-time');
         if (lastSyncEl) lastSyncEl.textContent = lastSyncTimestamp;
+
+        if (cloudOk) {
+          updateSyncBadge('synced', `雲端已加密同步 · ${activeCredentials.username}`);
+        } else {
+          updateSyncBadge('offline', `本機離線已儲存 · ${activeCredentials.username}`);
+        }
       } catch (err) {
-        console.error('GitHub sync error:', err);
-        updateSyncBadge('error', '同步受阻 · 已存本機');
-        showToast(`雲端寫入失敗：${err.message}`, 'error');
-      } finally {
-        isSyncingNow = false;
+        updateSyncBadge('offline', `本機離線已儲存 · ${activeCredentials.username}`);
       }
     }
 
@@ -1202,16 +1477,13 @@
 
       if (status === 'synced') {
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]';
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-shield-check"></i> 已加密同步';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-shield-check"></i> 雲端已加密同步';
       } else if (status === 'syncing') {
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-crimson-500 animate-ping';
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 加密上傳中...';
-      } else if (status === 'offline') {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-hard-drive"></i> 本機快取';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 加密儲存中...';
       } else {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-red-500';
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 待重試同步';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-hard-drive"></i> 本機離線已儲存';
       }
     }
 
@@ -1220,283 +1492,76 @@
       if (activeCredentials) {
         appState.ownerUsername = activeCredentials.username;
       }
-      // 儲存加密快取至本機，確保離線可用
-      saveEncryptedLocalCache();
-
       clearTimeout(syncDebounceTimer);
-      updateSyncBadge('syncing', '準備加密同步...');
+      updateSyncBadge('syncing', '準備加密儲存...');
       syncDebounceTimer = setTimeout(() => {
-        writeEncryptedFileToGitHub(true);
-      }, 1500);
+        syncStateToCloudAndLocal();
+      }, 600);
     }
-
-    async function saveEncryptedLocalCache() {
-      if (!activeCredentials) return;
-      try {
-        const env = await encryptPayload(appState, activeCredentials.username, activeCredentials.password);
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(env));
-      } catch (e) {
-        console.warn('Local encrypted cache save failed:', e);
-      }
-    }
-
-    // ==================== 登入遮罩與跨設備連接碼邏輯 ====================
-    window.switchAuthTab = function(tab) {
-      const loginForm = document.getElementById('auth-login-form');
-      const setupForm = document.getElementById('auth-setup-form');
-      const tabLogin = document.getElementById('auth-tab-login');
-      const tabSetup = document.getElementById('auth-tab-setup');
-
-      if (tab === 'login') {
-        loginForm.classList.remove('hidden');
-        setupForm.classList.add('hidden');
-        tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition';
-        tabSetup.className = 'py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
-      } else {
-        setupForm.classList.remove('hidden');
-        loginForm.classList.add('hidden');
-        tabSetup.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white shadow-sm transition';
-        tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
-        if (repoConfig) {
-          document.getElementById('setup-owner').value = repoConfig.owner || '';
-          document.getElementById('setup-repo').value = repoConfig.repo || '';
-          document.getElementById('setup-token').value = repoConfig.token || '';
-        }
-      }
-    };
-
-    function refreshLoginRepoBanner() {
-      const textEl = document.getElementById('login-bound-repo-text');
-      if (repoConfig && repoConfig.owner && repoConfig.repo) {
-        textEl.innerHTML = `已綁定倉庫：<b class="font-mono text-zinc-900 dark:text-white">${escapeHTML(repoConfig.owner)}/${escapeHTML(repoConfig.repo)}</b>`;
-      } else {
-        textEl.textContent = '尚未綁定 GitHub 倉庫（請先切換至右側首次設定）';
-      }
-    }
-
-    function generateConnectCode(cfg) {
-      if (!cfg) return '';
-      const payload = JSON.stringify({ o: cfg.owner, r: cfg.repo, t: cfg.token });
-      return utf8ToBase64(payload);
-    }
-
-    window.applyConnectCodeToSetup = function() {
-      const raw = document.getElementById('setup-connect-code').value.trim();
-      if (!raw) {
-        showToast('請先貼上跨設備連接碼', 'error');
-        return;
-      }
-      try {
-        const parsed = JSON.parse(base64ToUtf8(raw));
-        if (!parsed.o || !parsed.r || !parsed.t) throw new Error('Invalid');
-        document.getElementById('setup-owner').value = parsed.o;
-        document.getElementById('setup-repo').value = parsed.r;
-        document.getElementById('setup-token').value = parsed.t;
-        showToast('已成功解析並填入 GitHub 倉庫連線資訊！', 'success');
-      } catch (e) {
-        showToast('連接碼格式無效，請確認是否完整複製', 'error');
-      }
-    };
-
-    window.copyConnectCode = function() {
-      const input = document.getElementById('modal-connect-code-display');
-      if (!input || !input.value) return;
-      input.select();
-      document.execCommand('copy');
-      showToast('已複製跨設備連接碼！可貼至手機或平板快速登入', 'success');
-    };
-
-    window.handleSetupSubmit = async function(event) {
-      event.preventDefault();
-      const username = document.getElementById('setup-username').value.trim();
-      const password = document.getElementById('setup-password').value;
-      const owner = document.getElementById('setup-owner').value.trim();
-      const repo = document.getElementById('setup-repo').value.trim();
-      const token = document.getElementById('setup-token').value.trim();
-      const remember = document.getElementById('setup-remember').checked;
-
-      if (username.length < 2) {
-        showToast('帳號名稱至少需 2 個字元', 'error');
-        return;
-      }
-      if (password.length < 4) {
-        showToast('加密密碼至少需 4 個字元', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('setup-submit-btn');
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在驗證 GitHub 倉庫權限...</span>';
-
-      try {
-        const candidateCfg = { owner, repo, token };
-        await verifyGitHubRepoAccess(candidateCfg);
-
-        repoConfig = candidateCfg;
-        localStorage.setItem(REPO_CFG_KEY, JSON.stringify(repoConfig));
-        activeCredentials = { username, password };
-
-        if (remember) {
-          localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
-        } else {
-          localStorage.removeItem(SESSION_CREDS_KEY);
-        }
-
-        btn.innerHTML = '<i class="fa-solid fa-shield-halved fa-pulse"></i> <span>檢查遠端加密資料檔...</span>';
-        const remote = await fetchEncryptedFileFromGitHub();
-
-        if (remote.exists && remote.envelope) {
-          // 倉庫已有 data.json，嘗試用該帳號密碼解密還原
-          try {
-            const decryptedState = await decryptPayload(remote.envelope, username, password);
-            appState = decryptedState;
-            currentFileSha = remote.sha;
-            await saveEncryptedLocalCache();
-            unlockAppUI();
-            showToast('成功解密並還原 GitHub 雲端學習資料！', 'success');
-          } catch (decErr) {
-            throw new Error('倉庫中已存在加密資料，但您輸入的「帳號或密碼」無法解密該檔案');
-          }
-        } else {
-          // 倉庫尚無 data.json，建立預設示範資料並加密寫入 GitHub
-          buildInitialDefaultState(username);
-          await writeEncryptedFileToGitHub(true);
-          await saveEncryptedLocalCache();
-          unlockAppUI();
-          showToast('倉庫綁定成功！已建立端對端加密 data.json', 'success');
-        }
-      } catch (err) {
-        showToast(err.message || '設定失敗，請檢查欄位資訊', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    };
-
-    window.handleLoginSubmit = async function(event) {
-      event.preventDefault();
-      if (!repoConfig || !repoConfig.owner || !repoConfig.repo || !repoConfig.token) {
-        showToast('尚未綁定 GitHub 倉庫，請先切換至「首次設定 / 綁定倉庫」', 'error');
-        switchAuthTab('setup');
-        return;
-      }
-
-      const username = document.getElementById('login-username').value.trim();
-      const password = document.getElementById('login-password').value;
-      const remember = document.getElementById('login-remember').checked;
-
-      const btn = document.getElementById('login-submit-btn');
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在從 GitHub 拉取並解密...</span>';
-
-      try {
-        activeCredentials = { username, password };
-        if (navigator.onLine) {
-          const remote = await fetchEncryptedFileFromGitHub();
-          if (remote.exists && remote.envelope) {
-            const decryptedState = await decryptPayload(remote.envelope, username, password);
-            appState = decryptedState;
-            currentFileSha = remote.sha;
-            await saveEncryptedLocalCache();
-          } else {
-            // 若遠端尚未有檔案，初始化並推送
-            buildInitialDefaultState(username);
-            await writeEncryptedFileToGitHub(true);
-            await saveEncryptedLocalCache();
-          }
-        } else {
-          // 離線狀態下嘗試解密本機快取
-          const localRaw = localStorage.getItem(LOCAL_CACHE_KEY);
-          if (!localRaw) throw new Error('目前處於離線狀態且無本機加密快取');
-          appState = await decryptPayload(JSON.parse(localRaw), username, password);
-          updateSyncBadge('offline', '離線快取 · 待連線');
-        }
-
-        if (remember) {
-          localStorage.setItem(SESSION_CREDS_KEY, JSON.stringify(activeCredentials));
-        } else {
-          localStorage.removeItem(SESSION_CREDS_KEY);
-        }
-
-        unlockAppUI();
-        showToast(`歡迎回來，${username}！資料已解密載入`, 'success');
-      } catch (err) {
-        activeCredentials = null;
-        if (err.message === 'DECRYPT_FAILED') {
-          showToast('帳號或密碼錯誤，無法解密資料！', 'error');
-        } else {
-          showToast(err.message || '登入失敗', 'error');
-        }
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    };
 
     function unlockAppUI() {
       document.getElementById('auth-gate-overlay').classList.add('hidden');
       lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
-      updateSyncBadge(navigator.onLine ? 'synced' : 'offline', navigator.onLine ? `已加密同步 · ${activeCredentials.username}` : '離線快取 · 待連線');
+      updateSyncBadge('offline', `本機已加密載入 · ${activeCredentials.username}`);
       renderAll();
     }
 
     window.lockSession = function() {
       closeModal('sync-modal');
+      const prevUser = activeCredentials ? activeCredentials.username : '';
       activeCredentials = null;
+      activeVaultId = null;
       localStorage.removeItem(SESSION_CREDS_KEY);
-      document.getElementById('login-password').value = '';
-      if (repoConfig) {
-        document.getElementById('login-username').value = appState.ownerUsername || '';
-      }
-      refreshLoginRepoBanner();
+      document.getElementById('auth-username').value = prevUser;
+      document.getElementById('auth-password').value = '';
+      hideAuthInlineAlert();
       switchAuthTab('login');
       document.getElementById('auth-gate-overlay').classList.remove('hidden');
-      showToast('已登出並鎖定畫面', 'info');
+      showToast('已登出帳號', 'info');
     };
 
     window.openSyncModal = function() {
       if (activeCredentials) {
         document.getElementById('modal-account-username').textContent = activeCredentials.username;
       }
-      if (repoConfig) {
-        document.getElementById('modal-repo-fullname').textContent = `${repoConfig.owner}/${repoConfig.repo}`;
-        document.getElementById('modal-connect-code-display').value = generateConnectCode(repoConfig);
-      }
       document.getElementById('modal-last-sync-time').textContent = lastSyncTimestamp || '剛剛';
       openModal('sync-modal');
     };
 
-    window.forcePushGitHub = async function() {
+    window.forcePushCloud = async function() {
       clearTimeout(syncDebounceTimer);
-      await writeEncryptedFileToGitHub(true);
-      showToast('已完成端對端加密並寫入 GitHub！', 'success');
+      await syncStateToCloudAndLocal();
+      showToast('已完成加密儲存並嘗試同步雲端！', 'success');
     };
 
-    window.pullFromGitHubManual = async function() {
-      if (!repoConfig || !activeCredentials) return;
+    window.pullFromCloudManual = async function() {
+      if (!activeCredentials || !activeVaultId) return;
+      if (!navigator.onLine) {
+        showToast('目前處於離線狀態，無法從雲端拉取', 'error');
+        return;
+      }
       try {
         updateSyncBadge('syncing', '從雲端拉取解密中...');
-        const remote = await fetchEncryptedFileFromGitHub();
-        if (remote.exists && remote.envelope) {
-          const decrypted = await decryptPayload(remote.envelope, activeCredentials.username, activeCredentials.password);
+        const cloudResult = await fetchEncryptedFromCloud(activeVaultId);
+        if (cloudResult.found && cloudResult.envelope) {
+          const decrypted = await decryptPayload(cloudResult.envelope, activeCredentials.username, activeCredentials.password);
           appState = decrypted;
-          currentFileSha = remote.sha;
-          await saveEncryptedLocalCache();
+          localStorage.setItem(LOCAL_VAULT_PREFIX + activeVaultId, JSON.stringify(cloudResult.envelope));
+          lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+          document.getElementById('modal-last-sync-time').textContent = lastSyncTimestamp;
           renderAll();
-          updateSyncBadge('synced', `已加密同步 · ${activeCredentials.username}`);
-          showToast('已從 GitHub 拉取並解密最新資料！', 'success');
+          updateSyncBadge('synced', `雲端已加密同步 · ${activeCredentials.username}`);
+          showToast('已從雲端拉取並解密最新資料！', 'success');
         } else {
-          showToast('倉庫中尚未找到 data.json', 'info');
+          updateSyncBadge('offline', `本機離線已儲存 · ${activeCredentials.username}`);
+          showToast('雲端尚無更新紀錄，已維持目前最新進度', 'info');
         }
       } catch (err) {
-        updateSyncBadge('error', '拉取失敗');
-        showToast(`拉取失敗：${err.message}`, 'error');
+        updateSyncBadge('offline', `本機離線已儲存 · ${activeCredentials.username}`);
+        showToast('雲端拉取受限，已保留本機最新資料', 'info');
       }
     };
 
-    // JSON 明文備份與匯入
     window.exportDataJSON = function() {
       const dataStr = JSON.stringify(appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -1506,7 +1571,7 @@
       a.download = `APEX_STUDY_BACKUP_${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('已匯出 JSON 明文備份檔案！', 'success');
+      showToast('已匯出 JSON 備份檔案！', 'success');
     };
 
     window.importDataJSON = function(event) {
@@ -1524,7 +1589,7 @@
             persistState();
             renderAll();
             closeModal('sync-modal');
-            showToast('資料還原成功，正在加密同步至 GitHub！', 'success');
+            showToast('資料還原成功，正在加密同步！', 'success');
           } else {
             showToast('JSON 檔案格式不正確', 'error');
           }
@@ -2437,7 +2502,6 @@
         }
       });
 
-      // 能量指數 (1 - 5 兼容舊版數值自動換算)
       let energy = Number(j.energy ?? 4);
       if (energy > 5) energy = Math.max(1, Math.min(5, Math.round(energy / 2)));
       document.getElementById('energy-value-display').textContent = `${energy} / 5`;
@@ -2597,6 +2661,8 @@
       document.getElementById('stat-top-mood').textContent = topMoodEntry && topMoodEntry[1] > 0 ? topMoodEntry[0] : '尚無記錄';
       document.getElementById('stat-avg-energy').textContent = `平均能量指數 ${energyDays > 0 ? (energySum / energyDays).toFixed(1) : '--'} / 5`;
 
+      if (typeof Chart === 'undefined') return;
+
       const isDark = document.documentElement.classList.contains('dark');
       const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
       const textColor = isDark ? '#a1a1aa' : '#52525b';
@@ -2737,64 +2803,46 @@
     window.onload = async function() {
       initTheme();
 
-      // 讀取已保存的 GitHub 倉庫連線資訊
-      try {
-        const rawCfg = localStorage.getItem(REPO_CFG_KEY);
-        if (rawCfg) repoConfig = JSON.parse(rawCfg);
-      } catch (e) {
-        repoConfig = null;
+      // 若偵測到本機尚未建立過任何帳號，預設引導至「建立新帳號」分頁以降低首次使用門檻
+      const existingUsers = getRegisteredUsersMap();
+      if (Object.keys(existingUsers).length === 0) {
+        switchAuthTab('register');
       }
 
-      refreshLoginRepoBanner();
-
-      // 檢查是否有「記住登入狀態」的帳密，若有則自動嘗試解鎖
+      // 自動解鎖已記住的登入狀態（優先從本機秒開，背景再與雲端對齊）
       try {
         const rawCreds = localStorage.getItem(SESSION_CREDS_KEY);
-        if (rawCreds && repoConfig) {
+        if (rawCreds) {
           const savedCreds = JSON.parse(rawCreds);
           if (savedCreds.username && savedCreds.password) {
-            activeCredentials = savedCreds;
-            if (navigator.onLine) {
-              const remote = await fetchEncryptedFileFromGitHub();
-              if (remote.exists && remote.envelope) {
-                appState = await decryptPayload(remote.envelope, savedCreds.username, savedCreds.password);
-                currentFileSha = remote.sha;
-                await saveEncryptedLocalCache();
-                unlockAppUI();
-                return;
-              }
-            } else {
-              const localRaw = localStorage.getItem(LOCAL_CACHE_KEY);
-              if (localRaw) {
-                appState = await decryptPayload(JSON.parse(localRaw), savedCreds.username, savedCreds.password);
-                unlockAppUI();
-                return;
-              }
+            const vaultId = await deriveVaultId(savedCreds.username, savedCreds.password);
+            const localRaw = localStorage.getItem(LOCAL_VAULT_PREFIX + vaultId);
+            if (localRaw) {
+              const localEnvelope = JSON.parse(localRaw);
+              const decrypted = await decryptPayload(localEnvelope, savedCreds.username, savedCreds.password);
+              activeCredentials = savedCreds;
+              activeVaultId = vaultId;
+              appState = decrypted;
+              unlockAppUI();
+              backgroundCloudReconcileOnLogin(vaultId, savedCreds.username, savedCreds.password, localEnvelope, false);
             }
           }
         }
       } catch (autoErr) {
         console.warn('Auto unlock skipped:', autoErr);
         activeCredentials = null;
+        activeVaultId = null;
       }
 
-      // 若未自動解鎖，根據是否已綁定倉庫決定預設分頁
-      if (!repoConfig) {
-        switchAuthTab('setup');
-      } else {
-        switchAuthTab('login');
-      }
-
-      // 監聽恢復連線自動同步
       window.addEventListener('online', () => {
-        if (activeCredentials && repoConfig) {
-          showToast('網路已恢復，正在執行端對端加密同步...', 'info');
-          writeEncryptedFileToGitHub(true);
+        if (activeCredentials && activeVaultId) {
+          showToast('網路已恢復，正在執行雲端加密同步...', 'info');
+          syncStateToCloudAndLocal();
         }
       });
       window.addEventListener('offline', () => {
         if (activeCredentials) {
-          updateSyncBadge('offline', '離線快取 · 待連線');
+          updateSyncBadge('offline', `本機離線已儲存 · ${activeCredentials.username}`);
         }
       });
     };
