@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796049390554,
+  "updatedAt": 1796049398850,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -41,11 +41,6 @@
       "deadline": "2027-01-16",
       "completed": false,
       "subtasks": [
-        {
-          "id": "st_1796049054658_otak",
-          "title": "C",
-          "done": false
-        },
         {
           "id": "st_1796049390554_2llb",
           "title": "先秦、秦漢、魏晉南北朝文學史",
