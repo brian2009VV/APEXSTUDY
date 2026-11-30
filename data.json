@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045940457,
+  "updatedAt": 1796046325119,
   "subjects": [
     {
       "id": "sub_1",
@@ -58,6 +58,11 @@
       "title": "VVVV",
       "date": "2027-01-16",
       "tag": "核心考試"
+    },
+    {
+      "id": "kd_1796046325119",
+      "title": "VVVV",
+      "date": "2026-12-07"
     }
   ],
   "longTasks": [
