@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796049398850,
+  "updatedAt": 1796049406966,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -89,7 +89,7 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 1.5,
         "done": false,
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796049054658",
