@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045754173,
+  "updatedAt": 1796045755673,
   "subjects": [
     {
       "id": "sub_1",
@@ -70,7 +70,7 @@
         {
           "id": "st_1796045719103_0",
           "title": "5",
-          "done": true
+          "done": false
         },
         {
           "id": "st_1796045719103_1",
@@ -112,7 +112,7 @@
         "priority": "high",
         "timeSlot": "待安排",
         "hours": 1,
-        "done": true,
+        "done": false,
         "longTermId": "lt_1796045719103",
         "subtaskId": "st_1796045719103_0"
       }
