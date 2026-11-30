@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048523506,
+  "updatedAt": 1796048524942,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -63,19 +63,6 @@
         "subtaskId": "st_1796048456763_0",
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796048489897_bfkf"
-      },
-      {
-        "id": "dt_1796048523506_wszk",
-        "title": "[清華中文筆試特訓] 5",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "待安排",
-        "hours": 1,
-        "done": false,
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796048456763_0",
-        "originDate": "2026-11-30",
-        "originTaskId": "dt_1796048523506_wszk"
       }
     ],
     "2026-11-29": [],
