@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796047442948,
+  "updatedAt": 1796047536382,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -10,6 +10,11 @@
       "id": "sub_1796047360501",
       "name": "語言",
       "color": "blue"
+    },
+    {
+      "id": "sub_1796047536382",
+      "name": "運動",
+      "color": "emerald"
     }
   ],
   "goals": [
