@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796045042375,
+  "updatedAt": 1796045077503,
   "goals": [
     {
       "id": "g_1796045005502",
@@ -88,7 +88,7 @@
       "sleepHours": 7.5,
       "sleepQuality": "良好",
       "mood": "專注充實",
-      "energy": 4,
+      "energy": 5,
       "reflection": ""
     },
     "2026-11-29": {
