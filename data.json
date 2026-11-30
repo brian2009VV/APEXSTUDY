@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1796044982255,
-  "goals": [],
+  "updatedAt": 1796045005502,
+  "goals": [
+    {
+      "id": "g_1796045005502",
+      "title": "VV",
+      "mantra": "CC",
+      "targetDate": "2027-01-16",
+      "progress": 11
+    }
+  ],
   "keyDates": [
     {
       "id": "kd_1796044982255",
