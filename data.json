@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048437223,
+  "updatedAt": 1796048439385,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -70,21 +70,7 @@
     }
   ],
   "dailyPlans": {
-    "2026-11-30": [
-      {
-        "id": "dt_1796048302059",
-        "title": "C",
-        "category": "學術",
-        "priority": "medium",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "originDate": "2026-11-30",
-        "originTaskId": "dt_1796048302059",
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796048302059_epqw"
-      }
-    ],
+    "2026-11-30": [],
     "2026-11-29": [],
     "2026-12-01": [],
     "2026-12-02": [],
