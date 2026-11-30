@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796046937116,
+  "updatedAt": 1796046953344,
   "subjects": [
     {
       "id": "sub_1",
@@ -174,9 +174,9 @@
       "reflection": ""
     },
     "2026-11-27": {
-      "bedtime": "01:30",
+      "bedtime": "23:30",
       "waketime": "07:00",
-      "sleepHours": 5.5,
+      "sleepHours": 7.5,
       "sleepQuality": "良好",
       "mood": "專注充實",
       "energy": 4,
@@ -201,6 +201,15 @@
       "reflection": ""
     },
     "2026-11-23": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-04": {
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
