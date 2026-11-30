@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044933457,
+  "updatedAt": 1796044948638,
   "goals": [],
   "keyDates": [],
   "longTasks": [
@@ -42,6 +42,17 @@
     "2026-11-29": [
       {
         "id": "dt_1796044931953_m2cd",
+        "title": "[溫中文] CC",
+        "category": "語文",
+        "priority": "high",
+        "timeSlot": "待安排",
+        "hours": 1.5,
+        "done": true
+      }
+    ],
+    "2026-12-01": [
+      {
+        "id": "dt_1796044947942_4b9z",
         "title": "[溫中文] CC",
         "category": "語文",
         "priority": "high",
