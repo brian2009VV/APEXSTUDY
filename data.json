@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796044931953,
+  "updatedAt": 1796044933457,
   "goals": [],
   "keyDates": [],
   "longTasks": [
@@ -47,7 +47,7 @@
         "priority": "high",
         "timeSlot": "待安排",
         "hours": 1.5,
-        "done": false
+        "done": true
       }
     ]
   },
