@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796118307901,
+  "updatedAt": 1796118477132,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -115,7 +115,8 @@
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796049054658",
         "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796049390554_2llb"
+        "subtaskId": "st_1796049390554_2llb",
+        "hoursCounted": true
       },
       {
         "id": "dt_1796048489897_bfkf",
@@ -124,11 +125,13 @@
         "priority": "high",
         "timeSlot": "待安排",
         "hours": 1,
-        "done": false,
+        "done": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796048456763_0",
         "originDate": "2026-11-30",
-        "originTaskId": "dt_1796048489897_bfkf"
+        "originTaskId": "dt_1796048489897_bfkf",
+        "hoursCounted": false,
+        "completedOnDate": "2026-12-01"
       }
     ],
     "2026-11-29": [],
@@ -144,7 +147,8 @@
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796049514893",
         "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796049514893_ubpj"
+        "subtaskId": "st_1796049514893_ubpj",
+        "hoursCounted": true
       },
       {
         "id": "dt_cp_1796118291685_0_0",
@@ -157,7 +161,8 @@
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796049054658",
         "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796049390554_2llb"
+        "subtaskId": "st_1796049390554_2llb",
+        "hoursCounted": true
       },
       {
         "id": "dt_cp_1796118291685_1_1",
@@ -166,11 +171,13 @@
         "priority": "high",
         "timeSlot": "待安排",
         "hours": 1,
-        "done": false,
+        "done": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796048456763_0",
         "originDate": "2026-11-30",
-        "originTaskId": "dt_1796048489897_bfkf"
+        "originTaskId": "dt_1796048489897_bfkf",
+        "hoursCounted": true,
+        "completedOnDate": "2026-12-01"
       }
     ],
     "2026-12-02": [],
