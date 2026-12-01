@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796127033534,
+  "updatedAt": 1796127036140,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -120,36 +120,7 @@
       }
     ],
     "2026-11-29": [],
-    "2026-12-01": [
-      {
-        "id": "dt_1796049514893",
-        "title": "唐宋、元明清文學",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1.5,
-        "done": false,
-        "originDate": "2026-12-01",
-        "originTaskId": "dt_1796049514893",
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796049514893_ubpj",
-        "hoursCounted": true
-      },
-      {
-        "id": "dt_cp_1796118535442_0_0",
-        "title": "先秦、秦漢、魏晉南北朝文學",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1.5,
-        "done": false,
-        "originDate": "2026-11-30",
-        "originTaskId": "dt_1796049054658",
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796049390554_2llb",
-        "hoursCounted": true
-      }
-    ],
+    "2026-12-01": [],
     "2026-12-02": [],
     "2026-11-28": [],
     "2026-11-27": [],
