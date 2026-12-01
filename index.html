@@ -915,8 +915,6 @@
             </select>
             <p id="dt-lt-existing-hint" class="text-[11px] text-zinc-500">儲存後將自動加入為該長期任務的子任務，並雙向連動完成狀態。</p>
           </div>
-            <p id="dt-lt-existing-hint" class="text-[11px] text-zinc-500">儲存後將自動同步加入至所選長期任務，並雙向連動完成狀態。</p>
-          </div>
 
           <!-- 模式 3：同時建立為新的長期任務 -->
           <div id="dt-lt-new-box" class="hidden space-y-2">
@@ -937,9 +935,11 @@
           </div>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('daily-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
-        <button onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white">儲存任務</button>
+
+      <!-- 視窗底部按鈕列：已正確包覆在卡片容器內部下方 -->
+      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80">
+        <button type="button" onclick="closeModal('daily-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">取消</button>
+        <button type="button" onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/20 transition">儲存任務</button>
       </div>
     </div>
   </div>
@@ -980,15 +980,6 @@
         </div>
         <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將直接加入為該長期任務的子任務並雙向綁定，任何一處勾選完成或刪除皆會自動同步。</p>
       </div>
-        <div id="promote-existing-attach-type-box" class="hidden space-y-1">
-          <label class="block text-xs font-semibold">綁定方式</label>
-          <select id="promote-existing-attach-type" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
-            <option value="whole">直接綁定此獨立長期任務</option>
-            <option value="subtask">新增為該長期任務的子任務</option>
-          </select>
-        </div>
-        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將與所選長期任務雙向綁定，任何一處勾選完成或刪除皆會自動同步。</p>
-      </div>
 
       <!-- 模式 2：建立為新長期任務 -->
       <div id="promote-panel-new" class="hidden space-y-3">
@@ -1015,9 +1006,10 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('promote-lt-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
-        <button onclick="confirmPromoteToLongTerm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm">確認加入並綁定</button>
+      <!-- 視窗底部按鈕列：已正確包覆在卡片容器內部下方 -->
+      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80">
+        <button type="button" onclick="closeModal('promote-lt-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">取消</button>
+        <button type="button" onclick="confirmPromoteToLongTerm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/20 transition">確認加入並綁定</button>
       </div>
     </div>
   </div>
