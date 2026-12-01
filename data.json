@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796119322522,
+  "updatedAt": 1796119354427,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -148,6 +148,20 @@
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796049390554_2llb",
         "hoursCounted": true
+      },
+      {
+        "id": "dt_1796119354426",
+        "title": "Reading",
+        "category": "語言",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796119354426",
+        "longTermId": "lt_1796049023139",
+        "subtaskId": null
       }
     ],
     "2026-12-02": [],
