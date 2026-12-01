@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796127242044,
+  "updatedAt": 1796127247713,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -140,7 +140,7 @@
         "title": "唐宋、元明清文學",
         "category": "學術",
         "priority": "high",
-        "timeSlot": "待安排",
+        "timeSlot": "",
         "hours": 1,
         "done": false,
         "hoursCounted": true,
