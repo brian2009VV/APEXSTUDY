@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796127511495,
+  "updatedAt": 1796127595663,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -56,11 +56,6 @@
           "id": "st_1796127011425_3",
           "title": "中國當代文學",
           "done": false
-        },
-        {
-          "id": "st_1796127307359_7uyy",
-          "title": "CCCKK",
-          "done": false
         }
       ]
     },
@@ -100,6 +95,20 @@
   "dailyPlans": {
     "2026-11-30": [
       {
+        "id": "dt_1796049054658",
+        "title": "先秦、秦漢、魏晉南北朝文學史",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1.5,
+        "done": false,
+        "originDate": "2026-11-30",
+        "originTaskId": "dt_1796049054658",
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796049390554_2llb",
+        "hoursCounted": true
+      },
+      {
         "id": "dt_1796127492414_csqs",
         "title": "唐宋、元明清文學",
         "category": "學術",
@@ -114,6 +123,46 @@
     ],
     "2026-11-29": [],
     "2026-12-01": [
+      {
+        "id": "dt_1796127037577_j5k2",
+        "title": "先秦、秦漢、魏晉南北朝文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796127037577_j5k2"
+      },
+      {
+        "id": "dt_1796127038999_w8ps",
+        "title": "唐宋、元明清文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796127011425_1",
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796127038999_w8ps"
+      },
+      {
+        "id": "dt_1796127307358",
+        "title": "CCCKKK",
+        "category": "學術",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796127307358",
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796127307359_7uyy"
+      },
       {
         "id": "dt_1796127504468_zidi",
         "title": "唐宋、元明清文學",
