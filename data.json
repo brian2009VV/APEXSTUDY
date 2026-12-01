@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796119354427,
+  "updatedAt": 1796119370323,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -99,7 +99,13 @@
       "category": "語言",
       "deadline": "",
       "completed": false,
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "st_1796119370323_xvmg",
+          "title": "Reading",
+          "done": false
+        }
+      ]
     }
   ],
   "dailyPlans": {
@@ -161,7 +167,7 @@
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796119354426",
         "longTermId": "lt_1796049023139",
-        "subtaskId": null
+        "subtaskId": "st_1796119370323_xvmg"
       }
     ],
     "2026-12-02": [],
