@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796127721281,
+  "updatedAt": 1796127744196,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -111,8 +111,8 @@
         "title": "先秦、秦漢、魏晉南北朝文學",
         "category": "學術",
         "priority": "high",
-        "timeSlot": "待安排",
-        "hours": 1,
+        "timeSlot": "",
+        "hours": 2,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796047810477",
