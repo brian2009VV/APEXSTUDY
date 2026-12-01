@@ -317,7 +317,7 @@
             <div id="kpi-completion" class="text-sm sm:text-base font-black text-crimson-600 dark:text-crimson-400">0%</div>
           </div>
           <div class="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200/70 dark:border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase font-semibold">預計學習時數</div>
+            <div class="text-[10px] text-zinc-500 uppercase font-semibold">已完成學習時數</div>
             <div id="kpi-study-hours" class="text-sm sm:text-base font-black">0.0 <span class="text-xs font-normal text-zinc-500">hr</span></div>
           </div>
           <div class="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200/70 dark:border-zinc-800">
@@ -613,14 +613,14 @@
             <div class="text-[11px] text-zinc-400 mt-1">建議維持 7.0 - 8.5 hr</div>
           </div>
           <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
-            <div class="text-xs text-zinc-500 font-semibold">累計規劃學習時數</div>
+            <div class="text-xs text-zinc-500 font-semibold">累計已完成學習時數</div>
             <div id="stat-total-hours" class="text-2xl font-black mt-1">0.0 <span class="text-sm font-normal text-zinc-500">hr</span></div>
-            <div class="text-[11px] text-zinc-400 mt-1">區間內總投入時間</div>
+            <div class="text-[11px] text-zinc-400 mt-1">區間內實際完成時數</div>
           </div>
           <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
             <div class="text-xs text-zinc-500 font-semibold">最常出現心情</div>
             <div id="stat-top-mood" class="text-2xl font-black mt-1">--</div>
-            <div id="stat-avg-energy" class="text-[11px] text-zinc-400 mt-1">平均能量指數 --</div>
+            <div id="stat-avg-energy" class="text-11px text-zinc-400 mt-1">平均能量指數 --</div>
           </div>
         </div>
 
@@ -629,7 +629,7 @@
           <!-- 雙軸折線長條圖：完成率 vs 睡眠時數 -->
           <div class="lg:col-span-8 p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
             <h4 class="text-sm font-bold mb-3 flex items-center justify-between">
-              <span>每日學習完成率 (%) 與睡眠時數 (hr) 趨勢</span>
+              <span>每日已完成學習時數 (hr) 與睡眠時數 (hr) 趨勢</span>
               <span class="text-[11px] font-normal text-zinc-500">點擊長條可跳轉至該日復盤</span>
             </h4>
             <div class="relative h-64 sm:h-72 w-full">
@@ -652,7 +652,7 @@
           <div class="flex items-center justify-between">
             <h4 class="text-sm font-bold flex items-center gap-2">
               <i class="fa-solid fa-tags text-crimson-500"></i>
-              <span>區間各科目規劃時數分佈</span>
+              <span>區間各科目已完成時數分佈</span>
             </h4>
             <button onclick="openSubjectsModal()" class="text-xs text-crimson-500 hover:underline font-semibold">管理科目</button>
           </div>
@@ -775,11 +775,8 @@
           <input type="date" id="goal-targetdate-input" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div>
-          <div class="flex justify-between text-xs font-semibold mb-1">
-            <span>目前總體進度</span>
-            <span id="goal-progress-val" class="text-crimson-500 font-mono">0%</span>
-          </div>
-          <input type="range" id="goal-progress-input" min="0" max="100" value="0" oninput="document.getElementById('goal-progress-val').textContent = this.value + '%'" class="w-full accent-crimson-600" />
+          <label class="block text-xs font-semibold mb-1">階段子任務（選填，每行一項；留空則建立獨立長期任務）</label>
+          <textarea id="lt-subtasks-input" rows="4" placeholder="若需拆解階段請每行輸入一項（留空則不建立子任務）：&#10;第 1-3 章 精讀與生詞整理&#10;第 4-6 章 閱讀與佳句摘錄" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -888,11 +885,11 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold mb-1">預計時段</label>
+            <label class="block text-xs font-semibold mb-1">學習時段</label>
             <input type="text" id="dt-timeslot-input" placeholder="例如：09:00 - 10:30" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">預計時長 (小時)</label>
+            <label class="block text-xs font-semibold mb-1">學習時長 (小時)</label>
             <input type="number" id="dt-hours-input" step="0.5" min="0.5" max="12" value="1.0" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
           </div>
         </div>
@@ -908,7 +905,7 @@
           </div>
           <select id="dt-lt-link-mode" onchange="handleDailyModalLtModeChange()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
             <option value="none">不連結（僅限當日任務）</option>
-            <option value="existing">加入至現有長期任務（作為新子任務）</option>
+            <option value="existing">連結至現有長期任務</option>
             <option value="new">建立為全新長期任務</option>
           </select>
 
@@ -916,7 +913,7 @@
           <div id="dt-lt-existing-box" class="hidden space-y-1.5">
             <select id="dt-lt-existing-select" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
             </select>
-            <p class="text-[11px] text-zinc-500">儲存時將自動在此長期任務下建立對應子任務並雙向同步進度。</p>
+            <p class="text-[11px] text-zinc-500">若該長期任務無子任務將直接雙向綁定整項任務；若有子任務則新增為對應子任務。</p>
           </div>
 
           <!-- 建立全新長期任務 -->
@@ -979,7 +976,7 @@
           <select id="promote-existing-select" class="w-full px-3 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
           </select>
         </div>
-        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將把此任務作為新子任務加入所選長期任務，並立即同步當前完成狀態。</p>
+        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將與所選長期任務雙向綁定（若目標無子任務則直接連動整項任務，否則新增為子任務）。</p>
       </div>
 
       <!-- 模式 2：建立為新長期任務 -->
@@ -1372,38 +1369,48 @@
     }
 
     function normalizeStateStructure(raw) {
-      let subjects = Array.isArray(raw?.subjects) && raw.subjects.length
+      let subjects = Array.isArray(raw?.subjects) && raw.subjects.length > 0
         ? raw.subjects.map((s, idx) => ({
             id: s.id || `sub_${idx}_${Date.now()}`,
-            name: String(s.name || '未命名科目'),
+            name: String(s.name || '').trim() || `科目 ${idx + 1}`,
             color: SUBJECT_COLOR_STYLES[s.color] ? s.color : 'zinc'
           }))
         : [...DEFAULT_SUBJECTS];
 
       const existingNames = new Set(subjects.map(s => s.name));
       const allUsedNames = new Set();
-      (Array.isArray(raw?.longTasks) ? raw.longTasks : []).forEach(lt => lt.category && allUsedNames.add(lt.category));
+      (Array.isArray(raw?.longTasks) ? raw.longTasks : []).forEach(lt => {
+        if (lt && lt.category) allUsedNames.add(String(lt.category).trim());
+      });
       if (raw?.dailyPlans && typeof raw.dailyPlans === 'object') {
         Object.values(raw.dailyPlans).forEach(list => {
-          (Array.isArray(list) ? list : []).forEach(dt => dt.category && allUsedNames.add(dt.category));
+          (Array.isArray(list) ? list : []).forEach(dt => {
+            if (dt && dt.category) allUsedNames.add(String(dt.category).trim());
+          });
         });
       }
       allUsedNames.forEach(catName => {
-        if (!existingNames.has(catName)) {
+        if (catName && !existingNames.has(catName)) {
           subjects.push({ id: 'sub_auto_' + Math.random().toString(36).slice(2, 7), name: catName, color: 'zinc' });
           existingNames.add(catName);
         }
       });
 
-      // 確保所有每日任務皆具備完整的溯源錨點 (originDate & originTaskId)
+      // 確保所有每日任務皆具備完整的溯源錨點 (originDate & originTaskId) 與時數歸屬旗標
       const normalizedDaily = {};
       if (raw?.dailyPlans && typeof raw.dailyPlans === 'object') {
         Object.entries(raw.dailyPlans).forEach(([dateKey, list]) => {
-          normalizedDaily[dateKey] = (Array.isArray(list) ? list : []).map(t => ({
-            ...t,
-            originDate: t.originDate || dateKey,
-            originTaskId: t.originTaskId || t.id
-          }));
+          normalizedDaily[dateKey] = (Array.isArray(list) ? list : []).map(t => {
+            const inferredHoursCounted = t.hoursCounted !== undefined
+              ? Boolean(t.hoursCounted)
+              : !(t.done && t.completedOnDate && t.completedOnDate !== dateKey);
+            return {
+              ...t,
+              originDate: t.originDate || dateKey,
+              originTaskId: t.originTaskId || t.id,
+              hoursCounted: inferredHoursCounted
+            };
+          });
         });
       }
 
@@ -2389,37 +2396,39 @@
         const targetLt = (appState.longTasks || []).find(item => item.id === options.existingLtId);
         if (!targetLt) return;
         const cleanSubTitle = dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
-        const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
         if (!Array.isArray(targetLt.subtasks)) targetLt.subtasks = [];
-        targetLt.subtasks.push({
-          id: newSubId,
-          title: cleanSubTitle,
-          done: Boolean(dailyTask.done)
-        });
-        recalculateLongTaskCompletion(targetLt, false);
-        bindTaskLineageToLongTerm(dailyTask, targetLt.id, newSubId);
+
+        if (targetLt.subtasks.length === 0) {
+          // 目標長期任務無子任務：直接將整項長期任務與此當日任務雙向綁定
+          targetLt.completed = Boolean(dailyTask.done);
+          bindTaskLineageToLongTerm(dailyTask, targetLt.id, null);
+        } else {
+          // 目標長期任務已有子任務：新增為一項子任務並雙向綁定
+          const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          targetLt.subtasks.push({
+            id: newSubId,
+            title: cleanSubTitle,
+            done: Boolean(dailyTask.done)
+          });
+          recalculateLongTaskCompletion(targetLt, false);
+          bindTaskLineageToLongTerm(dailyTask, targetLt.id, newSubId);
+        }
       } else if (mode === 'new') {
         const cleanTitle = (options.newTitle || '').trim() || dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
         const category = options.newCategory || dailyTask.category || (appState.subjects[0] ? appState.subjects[0].name : '英語閱讀');
         const deadline = options.newDeadline || getTodayStr(21);
         const newLtId = 'lt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-        const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
 
+        // 建立不預設子任務的獨立長期任務並直接雙向綁定
         appState.longTasks.push({
           id: newLtId,
           title: cleanTitle,
           category,
           deadline,
           completed: Boolean(dailyTask.done),
-          subtasks: [
-            {
-              id: newSubId,
-              title: cleanTitle,
-              done: Boolean(dailyTask.done)
-            }
-          ]
+          subtasks: []
         });
-        bindTaskLineageToLongTerm(dailyTask, newLtId, newSubId);
+        bindTaskLineageToLongTerm(dailyTask, newLtId, null);
       }
     }
 
@@ -2806,6 +2815,9 @@
       const dayKeyDates = (appState.keyDates || []).filter(kd => kd.date === selectedDate);
       const dayTasks = appState.dailyPlans[selectedDate] || [];
       const doneTasks = dayTasks.filter(t => t.done).length;
+      const completedHours = dayTasks
+        .filter(t => t.done && t.hoursCounted !== false)
+        .reduce((sum, t) => sum + (Number(t.hours) || 0), 0);
       const dayJournal = appState.journals[selectedDate];
 
       detailBox.innerHTML = `
@@ -2815,7 +2827,7 @@
               <span class="text-base sm:text-lg font-black font-mono text-crimson-500">${selectedDate}</span>
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-zinc-200 dark:bg-obsidian-800">${getWeekdayStr(selectedDate)}</span>
             </div>
-            <p class="text-xs text-zinc-500 mt-0.5">已完成任務 ${doneTasks}/${dayTasks.length} 項 · ${dayJournal ? `睡眠 ${(dayJournal.sleepHours || 7.5).toFixed(1)}h / 心情「${escapeHTML(dayJournal.mood || '平靜穩定')}」` : '尚無睡眠與心得紀錄'}</p>
+            <p class="text-xs text-zinc-500 mt-0.5">已完成任務 ${doneTasks}/${dayTasks.length} 項（已學 ${completedHours.toFixed(1)}h） · ${dayJournal ? `睡眠 ${(dayJournal.sleepHours || 7.5).toFixed(1)}h / 心情「${escapeHTML(dayJournal.mood || '平靜穩定')}」` : '尚無睡眠與心得紀錄'}</p>
           </div>
           <button onclick="switchMainTab('planner')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fa-solid fa-pen-to-square"></i>
@@ -2896,11 +2908,22 @@
     };
 
     function syncLinkedDailyTasksFromLongTerm(ltId, stId, isDone) {
-      Object.values(appState.dailyPlans || {}).forEach(dayList => {
+      Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
         if (!Array.isArray(dayList)) return;
         dayList.forEach(dt => {
-          if (dt.longTermId === ltId && (!stId || dt.subtaskId === stId)) {
+          const matchesTarget = stId
+            ? (dt.longTermId === ltId && dt.subtaskId === stId)
+            : (dt.longTermId === ltId && !dt.subtaskId);
+          if (matchesTarget) {
             dt.done = isDone;
+            if (isDone) {
+              if (dt.hoursCounted === undefined) {
+                dt.hoursCounted = (dateKey === selectedDate);
+              }
+            } else {
+              dt.hoursCounted = true;
+              delete dt.completedOnDate;
+            }
           }
         });
       });
@@ -2933,8 +2956,9 @@
       const sortedFiltered = [...filtered].sort((a, b) => Number(Boolean(a.completed)) - Number(Boolean(b.completed)));
 
       container.innerHTML = sortedFiltered.map(lt => {
-        const total = lt.subtasks.length;
-        const doneCount = lt.subtasks.filter(s => s.done).length;
+        const subtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
+        const total = subtasks.length;
+        const doneCount = subtasks.filter(s => s.done).length;
         const isLtCompleted = total > 0 ? doneCount === total : Boolean(lt.completed);
         lt.completed = isLtCompleted;
         const pct = total > 0 ? Math.round((doneCount / total) * 100) : (isLtCompleted ? 100 : 0);
@@ -2955,36 +2979,48 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
+                ${total === 0 && !isLtCompleted ? `
+                  <button onclick="pushLongTaskToToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition shrink-0" title="將此長期任務排入選定日期的學習清單">
+                    + 排入當日
+                  </button>
+                ` : ''}
                 <button onclick="openLongTaskModal('${lt.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-crimson-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
                 <button onclick="deleteLongTask('${lt.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
             </div>
 
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono">
-                <span class="text-zinc-500">里程碑進度 (${doneCount}/${total} 子任務)</span>
-                <span class="font-bold ${isLtCompleted ? 'text-emerald-500' : 'text-crimson-500'}">${pct}%</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
-                <div class="h-full ${isLtCompleted ? 'bg-emerald-500' : 'bg-crimson-600'} transition-all duration-300" style="width: ${pct}%"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5 pt-1">
-              ${lt.subtasks.map(st => `
-                <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80 transition group">
-                  <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-                    <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleLongSubtask('${lt.id}', '${st.id}')" class="w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" />
-                    <span class="truncate ${st.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(st.title)}</span>
-                  </label>
-                  ${!st.done ? `
-                    <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入選定日期的學習任務">
-                      + 排入當日
-                    </button>
-                  ` : ''}
+            ${total > 0 ? `
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span class="text-zinc-500">里程碑進度 (${doneCount}/${total} 子任務)</span>
+                  <span class="font-bold ${isLtCompleted ? 'text-emerald-500' : 'text-crimson-500'}">${pct}%</span>
                 </div>
-              `).join('')}
-            </div>
+                <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden">
+                  <div class="h-full ${isLtCompleted ? 'bg-emerald-500' : 'bg-crimson-600'} transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                ${subtasks.map(st => `
+                  <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80 transition group">
+                    <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleLongSubtask('${lt.id}', '${st.id}')" class="w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" />
+                      <span class="truncate ${st.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(st.title)}</span>
+                    </label>
+                    ${!st.done ? `
+                      <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入選定日期的學習任務">
+                        + 排入當日
+                      </button>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-0.5">
+                <span>獨立長期任務（無拆分子任務）</span>
+                <span class="font-mono font-bold ${isLtCompleted ? 'text-emerald-500' : 'text-zinc-500'}">${isLtCompleted ? '100% 完成' : '進行中'}</span>
+              </div>
+            `}
           </div>
         `;
       }).join('');
@@ -3014,17 +3050,43 @@
 
     window.toggleLongSubtask = function(ltId, stId) {
       const lt = appState.longTasks.find(t => t.id === ltId);
-      if (!lt) return;
+      if (!lt || !Array.isArray(lt.subtasks)) return;
       const st = lt.subtasks.find(s => s.id === stId);
       if (!st) return;
-      st.done = !st.done;
 
+      st.done = !Boolean(st.done);
       recalculateLongTaskCompletion(lt, true);
       syncLinkedDailyTasksFromLongTerm(lt.id, st.id, st.done);
 
       persistState();
       renderLongTasks();
       renderDailySection();
+    };
+
+    window.pushLongTaskToToday = function(ltId) {
+      const lt = appState.longTasks.find(t => t.id === ltId);
+      if (!lt) return;
+
+      if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
+      const newId = 'dt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      appState.dailyPlans[selectedDate].push({
+        id: newId,
+        title: lt.title,
+        category: lt.category,
+        priority: 'high',
+        timeSlot: '待安排',
+        hours: 1.0,
+        done: false,
+        hoursCounted: true,
+        longTermId: lt.id,
+        subtaskId: null,
+        originDate: selectedDate,
+        originTaskId: newId
+      });
+
+      persistState();
+      renderDailySection();
+      showToast(`已將長期任務「${lt.title}」排入 ${selectedDate}`, 'success');
     };
 
     window.pushSubtaskToToday = function(ltId, stId) {
@@ -3043,6 +3105,7 @@
         timeSlot: '待安排',
         hours: 1.0,
         done: false,
+        hoursCounted: true,
         longTermId: lt.id,
         subtaskId: st.id,
         originDate: selectedDate,
@@ -3114,7 +3177,7 @@
           };
         }
       } else {
-        const subtasks = (lines.length ? lines : ['第一階段核心任務']).map((line, i) => ({
+        const subtasks = lines.map((line, i) => ({
           id: 'st_' + Date.now() + '_' + i,
           title: line,
           done: false
@@ -3172,10 +3235,13 @@
       const total = tasks.length;
       const doneCount = tasks.filter(t => t.done).length;
       const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-      const totalHours = tasks.reduce((acc, t) => acc + (Number(t.hours) || 0), 0);
+      // 僅計算「已完成」且「時數歸屬此日 (hoursCounted !== false)」的學習時數
+      const completedHours = tasks
+        .filter(t => t.done && t.hoursCounted !== false)
+        .reduce((acc, t) => acc + (Number(t.hours) || 0), 0);
 
       document.getElementById('kpi-completion').textContent = `${pct}%`;
-      document.getElementById('kpi-study-hours').innerHTML = `${totalHours.toFixed(1)} <span class="text-xs font-normal text-zinc-500">hr</span>`;
+      document.getElementById('kpi-study-hours').innerHTML = `${completedHours.toFixed(1)} <span class="text-xs font-normal text-zinc-500">hr</span>`;
       document.getElementById('daily-progress-text').textContent = `${doneCount} / ${total} (${pct}%)`;
       document.getElementById('daily-progress-bar').style.width = `${pct}%`;
 
@@ -3203,9 +3269,17 @@
         const prio = priorityMap[t.priority] || priorityMap.medium;
         const rootDate = t.originDate || selectedDate;
         const isCarriedOver = rootDate !== selectedDate;
+        const isResolvedElsewhere = Boolean(t.done && t.hoursCounted === false);
+        const completedOnShort = t.completedOnDate ? t.completedOnDate.slice(5) : '';
+
         const originBadgeHtml = isCarriedOver
           ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30" title="源自 ${escapeHTML(rootDate)} 補做任務（全鏈同步）"><i class="fa-solid fa-clock-rotate-left mr-0.5 text-[9px]"></i>補做 · ${escapeHTML(rootDate.slice(5))}</span>`
           : `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">今日新增</span>`;
+
+        const makeupResolvedBadgeHtml = isResolvedElsewhere
+          ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30" title="已於其他日期補完成，學習時數僅計入該補完成日"><i class="fa-solid fa-check-double mr-0.5 text-[9px]"></i>已於 ${escapeHTML(completedOnShort || '補做日')} 補完成</span>`
+          : '';
+
         const linkedLt = t.longTermId ? (appState.longTasks || []).find(item => item.id === t.longTermId) : null;
         const ltBadgeHtml = linkedLt
           ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 max-w-[160px] truncate" title="已連結長期任務：${escapeHTML(linkedLt.title)}"><i class="fa-solid fa-link mr-0.5 text-[9px]"></i>長期任務：${escapeHTML(linkedLt.title)}</span>`
@@ -3214,6 +3288,10 @@
           ? `<button onclick="openPromoteToLongTermModal('${t.id}')" class="px-1.5 py-0.5 rounded bg-crimson-600/10 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition flex items-center gap-0.5" title="將此任務加入長期任務"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i><span class="hidden sm:inline">加入長期</span></button>`
           : '';
 
+        const hoursDisplayHtml = isResolvedElsewhere
+          ? `<span class="text-[11px] font-mono text-zinc-400 line-through ml-auto" title="時數已歸入補完成日">${Number(t.hours || 0).toFixed(1)}h</span>`
+          : `<span class="text-[11px] font-mono font-semibold text-crimson-500 ml-auto">${Number(t.hours || 0).toFixed(1)}h</span>`;
+
         return `
           <div class="p-3 rounded-xl border transition flex items-start gap-3 group ${t.done ? 'bg-zinc-100/60 dark:bg-obsidian-950/60 border-zinc-200/50 dark:border-zinc-800/50 opacity-70' : 'bg-zinc-50 dark:bg-obsidian-850 border-zinc-200/80 dark:border-zinc-800'}">
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" class="mt-1 w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" />
@@ -3221,10 +3299,11 @@
               <div class="flex items-center gap-1.5 flex-wrap mb-1">
                 <span class="w-2 h-2 rounded-full ${prio.dot}" title="${prio.label}"></span>
                 ${originBadgeHtml}
+                ${makeupResolvedBadgeHtml}
                 <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border ${catStyle.badge}">${escapeHTML(t.category)}</span>
                 ${ltBadgeHtml}
                 ${t.timeSlot ? `<span class="text-[11px] font-mono text-zinc-500">${escapeHTML(t.timeSlot)}</span>` : ''}
-                <span class="text-[11px] font-mono font-semibold text-crimson-500 ml-auto">${Number(t.hours || 0).toFixed(1)}h</span>
+                ${hoursDisplayHtml}
               </div>
               <p class="text-sm font-semibold leading-snug break-words ${t.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(t.title)}</p>
             </div>
@@ -3250,7 +3329,8 @@
       };
     }
 
-    // 全鏈溯源同步：當在任一天勾選/取消勾選任務時，同步更新原始日與所有衍生補做日（如 24日、25日、26日）的狀態
+    // 全鏈溯源同步：當在任一天勾選/取消勾選任務時，同步更新原始日與所有衍生補做日的狀態；
+    // 學習時數僅計入「實際勾選完成的那一天 (selectedDate)」，其他日期標記為 hoursCounted: false
     window.toggleDailyTask = function(id) {
       const tasks = appState.dailyPlans[selectedDate] || [];
       const targetTask = tasks.find(item => item.id === id);
@@ -3268,15 +3348,17 @@
         dayList.forEach(item => {
           const itemRoot = resolveRootOrigin(item, dateKey);
           if (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId) {
-            // 順便標準化其根源欄位
             item.originDate = rootDate;
             item.originTaskId = rootId;
             item.done = newDoneState;
 
             if (newDoneState) {
               item.completedOnDate = selectedDate;
+              // 只有實際勾選完成的那一天（或同源且為當日唯一紀錄）計入學習時數，其餘關聯日不計入時數
+              item.hoursCounted = (dateKey === selectedDate && item.id === targetTask.id);
             } else {
               delete item.completedOnDate;
+              item.hoursCounted = true;
             }
 
             if (dateKey !== selectedDate) {
@@ -3293,7 +3375,7 @@
 
       if (syncedSiblingsCount > 0 && newDoneState) {
         const uniqueDates = Array.from(new Set(syncedDates)).sort().join('、');
-        showToast(`已同步標記 ${uniqueDates} 的關聯任務為完成`, 'success');
+        showToast(`已同步標記 ${uniqueDates} 的關聯任務為完成（學習時數僅計入 ${selectedDate.slice(5)}）`, 'success');
       }
 
       persistState();
@@ -3439,27 +3521,50 @@
       const container = document.getElementById('import-lt-list');
       const items = [];
       appState.longTasks.forEach(lt => {
-        lt.subtasks.forEach(st => {
-          if (!st.done) {
-            items.push({ lt, st });
+        const subtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
+        if (subtasks.length === 0) {
+          if (!lt.completed) {
+            items.push({ lt, st: null });
           }
-        });
+        } else {
+          subtasks.forEach(st => {
+            if (!st.done) {
+              items.push({ lt, st });
+            }
+          });
+        }
       });
 
       if (!items.length) {
-        container.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500">所有長期任務的子里程碑皆已完成，或尚未建立長期任務！</div>`;
+        container.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500">所有長期任務皆已完成，或尚未建立長期任務！</div>`;
       } else {
-        container.innerHTML = items.map(({ lt, st }) => `
-          <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · ${escapeHTML(lt.title)}</div>
-              <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(st.title)}</div>
-            </div>
-            <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">
-              匯入
-            </button>
-          </div>
-        `).join('');
+        container.innerHTML = items.map(({ lt, st }) => {
+          if (st) {
+            return `
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · ${escapeHTML(lt.title)}</div>
+                  <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(st.title)}</div>
+                </div>
+                <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">
+                  匯入
+                </button>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · 獨立長期任務</div>
+                  <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(lt.title)}</div>
+                </div>
+                <button onclick="pushLongTaskToToday('${lt.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">
+                  匯入
+                </button>
+              </div>
+            `;
+          }
+        }).join('');
       }
       openModal('import-lt-modal');
     };
@@ -3594,7 +3699,7 @@
     function renderAnalyticsCharts() {
       const dates = [];
       const labels = [];
-      const completionRates = [];
+      const completedHoursArr = [];
       const sleepHoursArr = [];
       const moodCounts = { '專注充實': 0, '突破喜悅': 0, '平靜穩定': 0, '疲憊': 0, '焦慮壓力': 0 };
       const subjectHoursMap = {};
@@ -3602,7 +3707,7 @@
 
       let totalTasksCount = 0;
       let totalDoneCount = 0;
-      let totalStudyHours = 0;
+      let totalCompletedStudyHours = 0;
       let sleepSum = 0;
       let sleepDays = 0;
       let energySum = 0;
@@ -3615,18 +3720,22 @@
 
         const tasks = appState.dailyPlans[dStr] || [];
         const tCount = tasks.length;
-        const dCount = tasks.filter(t => t.done).length;
-        const rate = tCount > 0 ? Math.round((dCount / tCount) * 100) : 0;
-        completionRates.push(rate);
+        const doneList = tasks.filter(t => t.done);
+        const dCount = doneList.length;
 
         totalTasksCount += tCount;
         totalDoneCount += dCount;
+        let dayCompletedHrs = 0;
         tasks.forEach(t => {
-          const hrs = Number(t.hours) || 0;
-          totalStudyHours += hrs;
-          const cat = t.category || '未分類';
-          subjectHoursMap[cat] = (subjectHoursMap[cat] || 0) + hrs;
+          if (t.done && t.hoursCounted !== false) {
+            const hrs = Number(t.hours) || 0;
+            dayCompletedHrs += hrs;
+            totalCompletedStudyHours += hrs;
+            const cat = t.category || '未分類';
+            subjectHoursMap[cat] = (subjectHoursMap[cat] || 0) + hrs;
+          }
         });
+        completedHoursArr.push(Math.round(dayCompletedHrs * 10) / 10);
 
         const j = appState.journals[dStr];
         if (j) {
@@ -3656,7 +3765,7 @@
       document.getElementById('stat-avg-completion').textContent = `${avgComp}%`;
       document.getElementById('stat-total-tasks').textContent = `已完成 ${totalDoneCount} / ${totalTasksCount} 項任務`;
       document.getElementById('stat-avg-sleep').innerHTML = `${sleepDays > 0 ? (sleepSum / sleepDays).toFixed(1) : '0.0'} <span class="text-sm font-normal text-zinc-500">hr</span>`;
-      document.getElementById('stat-total-hours').innerHTML = `${totalStudyHours.toFixed(1)} <span class="text-sm font-normal text-zinc-500">hr</span>`;
+      document.getElementById('stat-total-hours').innerHTML = `${totalCompletedStudyHours.toFixed(1)} <span class="text-sm font-normal text-zinc-500">hr</span>`;
 
       const topMoodEntry = Object.entries(moodCounts).sort((a, b) => b[1] - a[1])[0];
       document.getElementById('stat-top-mood').textContent = topMoodEntry && topMoodEntry[1] > 0 ? topMoodEntry[0] : '尚無記錄';
@@ -3666,7 +3775,7 @@
       if (subBreakdownBox) {
         subBreakdownBox.innerHTML = Object.entries(subjectHoursMap).map(([subName, hrs]) => {
           const style = getSubjectStyle(subName);
-          const pct = totalStudyHours > 0 ? Math.round((hrs / totalStudyHours) * 100) : 0;
+          const pct = totalCompletedStudyHours > 0 ? Math.round((hrs / totalCompletedStudyHours) * 100) : 0;
           return `
             <div class="p-3 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1.5">
               <div class="flex items-center justify-between text-xs">
@@ -3695,8 +3804,8 @@
           labels,
           datasets: [
             {
-              label: '任務完成率 (%)',
-              data: completionRates,
+              label: '已完成學習時數 (hr)',
+              data: completedHoursArr,
               backgroundColor: 'rgba(220, 38, 38, 0.75)',
               borderColor: '#ef4444',
               borderWidth: 1,
@@ -3736,9 +3845,9 @@
               type: 'linear',
               position: 'left',
               min: 0,
-              max: 100,
+              suggestedMax: 10,
               grid: { color: gridColor },
-              ticks: { color: textColor, font: { size: 10 }, callback: v => v + '%' }
+              ticks: { color: textColor, font: { size: 10 }, callback: v => v + 'h' }
             },
             y1: {
               type: 'linear',
