@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796119722901,
+  "updatedAt": 1796119729768,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -99,13 +99,7 @@
       "category": "語言",
       "deadline": "",
       "completed": false,
-      "subtasks": [
-        {
-          "id": "st_1796119370323_xvmg",
-          "title": "Reading",
-          "done": false
-        }
-      ]
+      "subtasks": []
     }
   ],
   "dailyPlans": {
