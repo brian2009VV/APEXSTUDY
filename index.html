@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APEX STUDY // 個人學習規劃與狀態追蹤系統 (GitHub 直連版)</title>
+  <title>APEX STUDY // 個人學習規劃與狀態追蹤系統</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -35,9 +35,9 @@
               900: '#7f1d1d',
             },
             obsidian: {
-              950: '#0a0a0c',
-              900: '#141418',
-              850: '#19191f',
+              950: '#09090b',
+              900: '#121215',
+              850: '#18181c',
               800: '#1e1e24',
               700: '#2e2e36',
             }
@@ -64,7 +64,7 @@
     }
 
     .tech-grid-bg {
-      background-image: radial-gradient(rgba(239, 68, 68, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(220, 38, 38, 0.08) 1px, transparent 1px);
       background-size: 20px 20px;
     }
 
@@ -72,7 +72,7 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .card-glow:hover {
-      border-color: rgba(239, 68, 68, 0.5);
+      border-color: rgba(220, 38, 38, 0.5);
     }
 
     input[type="number"]::-webkit-inner-spin-button,
@@ -94,7 +94,6 @@
   <!-- ==================== 全屏極簡 GitHub 倉庫直連遮罩 (僅 3 個欄位) ==================== -->
   <div id="auth-gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 backdrop-blur-xl p-4 overflow-y-auto tech-grid-bg">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 my-auto relative overflow-hidden">
-      <!-- 頂部紅光裝飾線 -->
       <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-crimson-900 via-crimson-500 to-crimson-900"></div>
 
       <!-- 品牌標誌 -->
@@ -123,7 +122,6 @@
 
       <!-- GitHub 3 欄位極簡綁定表單 -->
       <form id="auth-main-form" onsubmit="handleGitHubConnect(event)" class="space-y-4">
-        <!-- 貼上 GitHub 網址快速解析（輔助工具） -->
         <div>
           <label class="block text-[11px] font-semibold mb-1 text-zinc-500 dark:text-zinc-400">貼上 GitHub 倉庫網址自動解析（選填）</label>
           <div class="relative">
@@ -206,38 +204,33 @@
           </button>
           <button onclick="switchMainTab('analytics')" id="nav-analytics-desktop" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300/70 dark:hover:bg-obsidian-800 transition">
             <i class="fa-solid fa-chart-line"></i>
-            <span>數據分析</span>
+            <span>數據統計</span>
           </button>
         </nav>
       </div>
 
       <!-- 同步狀態與操作按鈕區 -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- GitHub 同步狀態膠囊 -->
         <button onclick="openSyncModal()" id="sync-status-btn" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 transition cursor-pointer" title="檢視 GitHub 雲端同步狀態">
           <i class="fa-brands fa-github text-crimson-500 text-xs"></i>
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="sync-label" class="max-w-[110px] sm:max-w-[180px] truncate font-semibold">已同步至 GitHub</span>
         </button>
 
-        <!-- 手動立即同步按鈕 -->
         <button onclick="forceManualSync()" id="btn-quick-sync" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="立即與 GitHub data.json 雙向同步">
           <i id="quick-sync-icon" class="fa-solid fa-arrows-rotate"></i>
         </button>
 
-        <!-- 管理科目快捷按鈕 -->
         <button onclick="openSubjectsModal()" class="w-9 h-9 sm:w-auto sm:px-3 sm:h-9 rounded-xl flex items-center justify-center gap-1.5 bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition" title="自訂學習科目">
           <i class="fa-solid fa-tags text-crimson-500"></i>
-          <span class="hidden lg:inline">管理科目</span>
+          <span class="hidden lg:inline">科目管理</span>
         </button>
 
-        <!-- 主題切換 -->
         <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="切換深色/淺色模式">
           <i id="theme-icon" class="fa-solid fa-sun"></i>
         </button>
 
-        <!-- 登出/切換倉庫按鈕 -->
-        <button onclick="disconnectRepo()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="變更倉庫設定 / 登出此設備">
+        <button onclick="disconnectRepo()" class="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-200/80 dark:bg-obsidian-800 hover:bg-crimson-600 hover:text-white dark:hover:bg-crimson-600 border border-zinc-300 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 transition" title="切換倉庫 / 登出">
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
@@ -292,7 +285,6 @@
     <div id="view-planner" class="space-y-6">
       <!-- 日期選擇與當日狀態總覽控制條 -->
       <div class="bg-white dark:bg-obsidian-900 rounded-2xl p-3 sm:p-4 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <!-- 日期切換器 -->
         <div class="flex items-center justify-between sm:justify-start gap-2">
           <button onclick="changeSelectedDate(-1)" class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 flex items-center justify-center transition" title="前一天">
             <i class="fa-solid fa-chevron-left"></i>
@@ -351,12 +343,10 @@
             </div>
           </div>
 
-          <!-- 動態科目分類篩選標籤 -->
           <div id="longterm-filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
             <!-- 動態渲染自訂科目篩選按鈕 -->
           </div>
 
-          <!-- 長期任務列表 -->
           <div id="longterm-tasks-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1"></div>
         </div>
 
@@ -417,7 +407,7 @@
             </span>
           </div>
 
-          <!-- 1. 睡眠時間記錄（純自動計算，無手動滑桿/微調） -->
+          <!-- 1. 睡眠時間記錄（純自動計算，無手動微調控制） -->
           <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
@@ -516,7 +506,6 @@
     <!-- ==================== 專屬互動「月曆總覽」視圖 ==================== -->
     <section id="view-calendar" class="hidden space-y-5">
       <div class="bg-white dark:bg-obsidian-900 rounded-2xl p-4 sm:p-6 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-5">
-        <!-- 月曆頂部控制列 -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2">
@@ -530,7 +519,7 @@
               <i class="fa-solid fa-chevron-left"></i>
             </button>
             <div id="calendar-month-label" class="px-4 py-1.5 rounded-xl bg-zinc-100 dark:bg-obsidian-800 font-black font-mono text-sm min-w-[125px] text-center">
-              2026年 11月
+              2026年 12月
             </div>
             <button onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 flex items-center justify-center transition" title="下一個月">
               <i class="fa-solid fa-chevron-right"></i>
@@ -569,14 +558,10 @@
         </div>
 
         <!-- 月曆日期網格 -->
-        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
-          <!-- 動態渲染月曆格子 -->
-        </div>
+        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
 
         <!-- 選定日期詳情預覽卡片 -->
-        <div id="calendar-selected-detail" class="p-4 sm:p-5 rounded-2xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
-          <!-- 動態渲染該日目標、重要日子、已完成任務與睡眠心得摘要 -->
-        </div>
+        <div id="calendar-selected-detail" class="p-4 sm:p-5 rounded-2xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3"></div>
       </div>
     </section>
 
@@ -620,13 +605,12 @@
           <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
             <div class="text-xs text-zinc-500 font-semibold">最常出現心情</div>
             <div id="stat-top-mood" class="text-2xl font-black mt-1">--</div>
-            <div id="stat-avg-energy" class="text-11px text-zinc-400 mt-1">平均能量指數 --</div>
+            <div id="stat-avg-energy" class="text-[11px] text-zinc-400 mt-1">平均能量指數 --</div>
           </div>
         </div>
 
         <!-- 圖表區 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- 雙軸折線長條圖：完成率 vs 睡眠時數 -->
           <div class="lg:col-span-8 p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
             <h4 class="text-sm font-bold mb-3 flex items-center justify-between">
               <span>每日已完成學習時數 (hr) 與睡眠時數 (hr) 趨勢</span>
@@ -637,7 +621,6 @@
             </div>
           </div>
 
-          <!-- 圓餅圖：心情分佈統計 -->
           <div class="lg:col-span-4 p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between">
             <h4 class="text-sm font-bold mb-3">區間心情分佈比例</h4>
             <div class="relative h-56 w-full flex items-center justify-center">
@@ -654,11 +637,9 @@
               <i class="fa-solid fa-tags text-crimson-500"></i>
               <span>區間各科目已完成時數分佈</span>
             </h4>
-            <button onclick="openSubjectsModal()" class="text-xs text-crimson-500 hover:underline font-semibold">管理科目</button>
+            <button onclick="openSubjectsModal()" class="text-xs text-crimson-500 hover:underline font-semibold">科目管理</button>
           </div>
-          <div id="analytics-subject-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <!-- 動態渲染各科目時數統計 -->
-          </div>
+          <div id="analytics-subject-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
 
         <!-- 歷史心得回顧列表 -->
@@ -715,7 +696,6 @@
         </button>
       </div>
 
-      <!-- 目前連接倉庫狀態 -->
       <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-crimson-500">目前連線狀態</span>
@@ -735,15 +715,14 @@
 
         <button type="button" onclick="forcePushToGitHub()" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/20 flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-arrows-rotate"></i>
-          <span>立即強制同步</span>
+          <span>立即同步</span>
         </button>
       </div>
 
-      <!-- 變更倉庫設定 / 登出此設備 -->
       <div class="pt-1">
         <button type="button" onclick="disconnectRepo()" class="w-full py-3 rounded-xl text-xs font-bold bg-red-600/15 text-red-500 hover:bg-red-600 hover:text-white border border-red-500/30 flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-right-from-bracket"></i>
-          <span>變更倉庫設定 / 登出此設備</span>
+          <span>切換倉庫 / 登出</span>
         </button>
       </div>
     </div>
@@ -775,8 +754,11 @@
           <input type="date" id="goal-targetdate-input" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1">階段子任務（選填，每行一項；留空則建立獨立長期任務）</label>
-          <textarea id="lt-subtasks-input" rows="4" placeholder="若需拆解階段請每行輸入一項（留空則不建立子任務）：&#10;第 1-3 章 精讀與生詞整理&#10;第 4-6 章 閱讀與佳句摘錄" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>總體完成進度</span>
+            <span id="goal-progress-val" class="font-mono font-bold text-crimson-500">0%</span>
+          </div>
+          <input type="range" id="goal-progress-input" min="0" max="100" step="5" value="0" oninput="document.getElementById('goal-progress-val').textContent = this.value + '%'" class="w-full accent-crimson-600 cursor-pointer" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -811,7 +793,7 @@
     </div>
   </div>
 
-  <!-- 4. 新增/編輯長期任務視窗 -->
+  <!-- 4. 新增/編輯長期任務視窗（支援無截止日期與無子任務） -->
   <div id="longtask-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -828,20 +810,26 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-semibold">科目分類</label>
-              <button type="button" onclick="openSubjectsModal()" class="text-[11px] text-crimson-500 hover:underline font-medium">+ 管理科目</button>
+              <button type="button" onclick="openSubjectsModal()" class="text-[11px] text-crimson-500 hover:underline font-medium">+ 科目管理</button>
             </div>
             <select id="lt-category-input" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
               <!-- 由自訂科目動態填充 -->
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">預計截止日</label>
-            <input type="date" id="lt-deadline-input" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            <div class="flex items-center justify-between mb-1">
+              <label for="ltModalDeadline" class="text-xs font-semibold">預計截止日</label>
+              <label class="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 cursor-pointer select-none">
+                <input type="checkbox" id="ltModalNoDeadline" onchange="toggleLtNoDeadline()" class="w-3.5 h-3.5 rounded accent-crimson-600 cursor-pointer" />
+                <span>無截止日期</span>
+              </label>
+            </div>
+            <input type="date" id="ltModalDeadline" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1">階段子任務（每行一項，自動計算進度）</label>
-          <textarea id="lt-subtasks-input" rows="4" placeholder="第 1-3 章 精讀與生詞整理&#10;第 4-6 章 閱讀與佳句摘錄&#10;寫一篇 300 字讀後感筆記" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
+          <label class="block text-xs font-semibold mb-1">階段子任務（選填，每行一項；留空則建立獨立長期任務）</label>
+          <textarea id="lt-subtasks-input" rows="4" placeholder="若需拆解階段請每行輸入一項（留空則不建立子任務）：&#10;第 1-3 章 精讀與生詞整理&#10;第 4-6 章 閱讀與佳句摘錄" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -851,12 +839,12 @@
     </div>
   </div>
 
-  <!-- 5. 新增/編輯每日學習任務視窗 -->
-  <div id="dailytask-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+  <!-- 5. 新增/編輯每日學習任務視窗 (daily-modal) -->
+  <div id="daily-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="dailytask-modal-title" class="font-bold text-lg">規劃學習任務</h3>
-        <button onclick="closeModal('dailytask-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <button onclick="closeModal('daily-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <input type="hidden" id="dt-edit-id" />
       <div class="space-y-3">
@@ -868,7 +856,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-semibold">科目分類</label>
-              <button type="button" onclick="openSubjectsModal()" class="text-[11px] text-crimson-500 hover:underline font-medium">+ 管理科目</button>
+              <button type="button" onclick="openSubjectsModal()" class="text-[11px] text-crimson-500 hover:underline font-medium">+ 科目管理</button>
             </div>
             <select id="dt-category-input" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
               <!-- 由自訂科目動態填充 -->
@@ -897,52 +885,66 @@
         <!-- 加入／連結至長期任務設定區 -->
         <div id="dt-longterm-link-section" class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+            <label for="daily-lt-mode" class="text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
               <i class="fa-solid fa-layer-group text-crimson-500"></i>
               <span>加入／連結至長期任務</span>
             </label>
             <span id="dt-lt-already-linked-tag" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-crimson-500/15 text-crimson-500 border border-crimson-500/30">已雙向綁定</span>
           </div>
-          <select id="dt-lt-link-mode" onchange="handleDailyModalLtModeChange()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
-            <option value="none">不連結（僅限當日任務）</option>
-            <option value="existing">連結至現有長期任務</option>
-            <option value="new">建立為全新長期任務</option>
-          </select>
 
-          <!-- 選擇現有長期任務 -->
-          <div id="dt-lt-existing-box" class="hidden space-y-1.5">
-            <select id="dt-lt-existing-select" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
-            </select>
-            <p class="text-[11px] text-zinc-500">若該長期任務無子任務將直接雙向綁定整項任務；若有子任務則新增為對應子任務。</p>
+          <!-- 已連結提示（編輯已連結任務時顯示，可保留、切換或解除） -->
+          <div id="dt-lt-linked-info" class="hidden text-xs text-zinc-600 dark:text-zinc-300 bg-white dark:bg-obsidian-900 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="dt-lt-linked-name" class="truncate font-semibold"></span>
+              <button type="button" onclick="unlinkDailyTaskInModal()" class="text-[11px] text-red-500 hover:underline shrink-0 font-semibold">解除連結</button>
+            </div>
+            <button type="button" onclick="switchLinkedLongTermInModal()" class="text-[11px] text-crimson-500 hover:underline font-medium">
+              <i class="fa-solid fa-repeat mr-1"></i>改為連結其他長期任務
+            </button>
           </div>
 
-          <!-- 建立全新長期任務 -->
+          <select id="daily-lt-mode" onchange="handleDailyModalLtModeChange()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+            <option value="none">不連結長期任務（僅當日任務）</option>
+            <option value="existing">加入至現有長期任務</option>
+            <option value="new">同時建立為新的長期任務</option>
+          </select>
+
+          <!-- 模式 2：選擇現有長期任務 -->
+          <div id="dt-lt-existing-box" class="hidden space-y-2">
+            <select id="daily-lt-existing-select" onchange="handleExistingLtSelectChange()" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+            </select>
+            <p id="dt-lt-existing-hint" class="text-[11px] text-zinc-500">儲存後將自動加入為該長期任務的子任務，並雙向連動完成狀態。</p>
+          </div>
+            <p id="dt-lt-existing-hint" class="text-[11px] text-zinc-500">儲存後將自動同步加入至所選長期任務，並雙向連動完成狀態。</p>
+          </div>
+
+          <!-- 模式 3：同時建立為新的長期任務 -->
           <div id="dt-lt-new-box" class="hidden space-y-2">
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">新長期任務名稱（留空則預設同當日任務名稱）</label>
               <input type="text" id="dt-lt-new-title" placeholder="例如：完成本階段閱讀與練習計畫" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-500 mb-1">預計截止日</label>
-              <input type="date" id="dt-lt-new-deadline" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] text-zinc-500">預計截止日</label>
+                <label class="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 cursor-pointer select-none">
+                  <input type="checkbox" id="dt-lt-new-nodeadline" checked onchange="toggleDailyNewLtNoDeadline()" class="w-3.5 h-3.5 rounded accent-crimson-600 cursor-pointer" />
+                  <span>無截止日期</span>
+                </label>
+              </div>
+              <input type="date" id="dt-lt-new-deadline" disabled class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
             </div>
-          </div>
-
-          <!-- 已連結提示 -->
-          <div id="dt-lt-linked-info" class="hidden text-xs text-zinc-600 dark:text-zinc-300 bg-white dark:bg-obsidian-900 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
-            <span id="dt-lt-linked-name" class="truncate font-semibold"></span>
-            <button type="button" onclick="unlinkDailyTaskInModal()" class="text-[11px] text-red-500 hover:underline shrink-0 font-semibold">解除連結</button>
           </div>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('dailytask-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
+        <button onclick="closeModal('daily-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
         <button onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white">儲存任務</button>
       </div>
     </div>
   </div>
 
-  <!-- 5B. 當日任務一鍵加入至長期任務視窗 -->
+  <!-- 5B. 當日任務一鍵加入長期任務視窗 -->
   <div id="promote-lt-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
@@ -976,7 +978,16 @@
           <select id="promote-existing-select" class="w-full px-3 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
           </select>
         </div>
-        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將與所選長期任務雙向綁定（若目標無子任務則直接連動整項任務，否則新增為子任務）。</p>
+        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將直接加入為該長期任務的子任務並雙向綁定，任何一處勾選完成或刪除皆會自動同步。</p>
+      </div>
+        <div id="promote-existing-attach-type-box" class="hidden space-y-1">
+          <label class="block text-xs font-semibold">綁定方式</label>
+          <select id="promote-existing-attach-type" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none">
+            <option value="whole">直接綁定此獨立長期任務</option>
+            <option value="subtask">新增為該長期任務的子任務</option>
+          </select>
+        </div>
+        <p class="text-[11px] text-zinc-500 leading-relaxed">確認後將與所選長期任務雙向綁定，任何一處勾選完成或刪除皆會自動同步。</p>
       </div>
 
       <!-- 模式 2：建立為新長期任務 -->
@@ -992,8 +1003,14 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">預計截止日</label>
-            <input type="date" id="promote-new-deadline" class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold">預計截止日</label>
+              <label class="inline-flex items-center gap-1 text-[10px] font-medium text-zinc-500 cursor-pointer select-none">
+                <input type="checkbox" id="promote-new-nodeadline" checked onchange="togglePromoteNewNoDeadline()" class="w-3 h-3 rounded accent-crimson-600 cursor-pointer" />
+                <span>無截止</span>
+              </label>
+            </div>
+            <input type="date" id="promote-new-deadline" disabled class="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
           </div>
         </div>
       </div>
@@ -1012,12 +1029,12 @@
         <h3 class="font-bold text-lg">從長期任務拆解匯入今日</h3>
         <button onclick="closeModal('import-lt-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-xs text-zinc-500">點選以下尚未完成的階段子任務，直接排入選定日期的學習清單：</p>
+      <p class="text-xs text-zinc-500">點選以下尚未完成的長期任務或階段子任務，直接排入選定日期的學習清單：</p>
       <div id="import-lt-list" class="space-y-2.5"></div>
     </div>
   </div>
 
-  <!-- 7. 自訂科目管理視窗 (Manage Subjects Modal) -->
+  <!-- 7. 自訂科目管理視窗 -->
   <div id="subjects-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
@@ -1030,7 +1047,6 @@
         </button>
       </div>
 
-      <!-- 新增科目表單 -->
       <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
         <div class="text-xs font-bold text-zinc-600 dark:text-zinc-300">新增自訂科目</div>
         <div class="flex gap-2">
@@ -1053,12 +1069,9 @@
         </div>
       </div>
 
-      <!-- 現有科目清單（支援重新命名、切換顏色與刪除） -->
       <div class="space-y-2">
         <div class="text-xs font-bold text-zinc-500">現有科目列表（可直接修改名稱或刪除）</div>
-        <div id="subjects-manage-list" class="space-y-2 max-h-[280px] overflow-y-auto pr-1">
-          <!-- 動態渲染 -->
-        </div>
+        <div id="subjects-manage-list" class="space-y-2 max-h-[280px] overflow-y-auto pr-1"></div>
       </div>
     </div>
   </div>
@@ -1127,7 +1140,7 @@
 
     let selectedDate = getTodayStr();
     let calendarViewYear = new Date().getFullYear();
-    let calendarViewMonth = new Date().getMonth(); // 0-indexed
+    let calendarViewMonth = new Date().getMonth();
     let longTaskFilter = 'ALL';
     let analyticsRange = 7;
     let selectedNewSubColor = 'crimson';
@@ -1396,7 +1409,6 @@
         }
       });
 
-      // 確保所有每日任務皆具備完整的溯源錨點 (originDate & originTaskId) 與時數歸屬旗標
       const normalizedDaily = {};
       if (raw?.dailyPlans && typeof raw.dailyPlans === 'object') {
         Object.entries(raw.dailyPlans).forEach(([dateKey, list]) => {
@@ -1419,7 +1431,13 @@
         subjects,
         goals: Array.isArray(raw?.goals) ? raw.goals : [],
         keyDates: Array.isArray(raw?.keyDates) ? raw.keyDates : [],
-        longTasks: Array.isArray(raw?.longTasks) ? raw.longTasks : [],
+        longTasks: Array.isArray(raw?.longTasks)
+          ? raw.longTasks.map(lt => ({
+              ...lt,
+              deadline: lt && lt.deadline ? String(lt.deadline).trim() : '',
+              subtasks: Array.isArray(lt?.subtasks) ? lt.subtasks : []
+            }))
+          : [],
         dailyPlans: normalizedDaily,
         journals: raw?.journals && typeof raw.journals === 'object' ? raw.journals : {}
       };
@@ -1822,7 +1840,7 @@
             id: 'lt3',
             title: '每週三五傍晚慢跑與伸展習慣',
             category: '運動習慣',
-            deadline: getTodayStr(30),
+            deadline: '',
             completed: false,
             subtasks: [
               { id: 'st8', title: '傍晚慢跑 30 分鐘 + 拉伸 10 分鐘', done: false },
@@ -1832,18 +1850,18 @@
         ],
         dailyPlans: {
           [today]: [
-            { id: 'dt1', title: '每天閱讀 20 頁英文小說（第 7 章）', category: '英語閱讀', priority: 'high', timeSlot: '09:00 - 10:00', hours: 1.0, done: true, longTermId: 'lt1', subtaskId: 'st3', originDate: today, originTaskId: 'dt1' },
-            { id: 'dt2', title: '整理本週課堂筆記與重點摘要', category: '通識筆記', priority: 'medium', timeSlot: '14:30 - 16:00', hours: 1.5, done: false, originDate: today, originTaskId: 'dt2' },
-            { id: 'dt3', title: '傍晚慢跑 30 分鐘', category: '運動習慣', priority: 'medium', timeSlot: '18:00 - 18:45', hours: 0.5, done: false, longTermId: 'lt3', subtaskId: 'st8', originDate: today, originTaskId: 'dt3' }
+            { id: 'dt1', title: '每天閱讀 20 頁英文小說（第 7 章）', category: '英語閱讀', priority: 'high', timeSlot: '09:00 - 10:00', hours: 1.0, done: true, hoursCounted: true, longTermId: 'lt1', subtaskId: 'st3', originDate: today, originTaskId: 'dt1' },
+            { id: 'dt2', title: '整理本週課堂筆記與重點摘要', category: '通識筆記', priority: 'medium', timeSlot: '14:30 - 16:00', hours: 1.5, done: false, hoursCounted: true, originDate: today, originTaskId: 'dt2' },
+            { id: 'dt3', title: '傍晚慢跑 30 分鐘', category: '運動習慣', priority: 'medium', timeSlot: '18:00 - 18:45', hours: 0.5, done: false, hoursCounted: true, longTermId: 'lt3', subtaskId: 'st8', originDate: today, originTaskId: 'dt3' }
           ],
           [yesterday]: [
-            { id: 'dt_y1', title: '完成一個簡單的待辦清單小練習', category: '程式練習', priority: 'high', timeSlot: '10:00 - 11:30', hours: 1.5, done: true, longTermId: 'lt2', subtaskId: 'st6', originDate: yesterday, originTaskId: 'dt_y1' },
-            { id: 'dt_y2', title: '閱讀英文小說第 6 章', category: '英語閱讀', priority: 'medium', timeSlot: '21:00 - 21:45', hours: 1.0, done: true, originDate: yesterday, originTaskId: 'dt_y2' },
-            { id: 'dt_y3', title: '整理書桌與下週閱讀書單', category: '通識筆記', priority: 'low', timeSlot: '22:00 - 22:30', hours: 0.5, done: false, originDate: yesterday, originTaskId: 'dt_y3' }
+            { id: 'dt_y1', title: '完成一個簡單的待辦清單小練習', category: '程式練習', priority: 'high', timeSlot: '10:00 - 11:30', hours: 1.5, done: true, hoursCounted: true, longTermId: 'lt2', subtaskId: 'st6', originDate: yesterday, originTaskId: 'dt_y1' },
+            { id: 'dt_y2', title: '閱讀英文小說第 6 章', category: '英語閱讀', priority: 'medium', timeSlot: '21:00 - 21:45', hours: 1.0, done: true, hoursCounted: true, originDate: yesterday, originTaskId: 'dt_y2' },
+            { id: 'dt_y3', title: '整理書桌與下週閱讀書單', category: '通識筆記', priority: 'low', timeSlot: '22:00 - 22:30', hours: 0.5, done: false, hoursCounted: true, originDate: yesterday, originTaskId: 'dt_y3' }
           ],
           [twoDaysAgo]: [
-            { id: 'dt_y4', title: '複習陣列常用方法並做 5 題練習', category: '程式練習', priority: 'high', timeSlot: '09:30 - 11:00', hours: 1.5, done: true, originDate: twoDaysAgo, originTaskId: 'dt_y4' },
-            { id: 'dt_y5', title: '傍晚慢跑 30 分鐘', category: '運動習慣', priority: 'medium', timeSlot: '17:30 - 18:15', hours: 0.5, done: true, originDate: twoDaysAgo, originTaskId: 'dt_y5' }
+            { id: 'dt_y4', title: '複習陣列常用方法並做 5 題練習', category: '程式練習', priority: 'high', timeSlot: '09:30 - 11:00', hours: 1.5, done: true, hoursCounted: true, originDate: twoDaysAgo, originTaskId: 'dt_y4' },
+            { id: 'dt_y5', title: '傍晚慢跑 30 分鐘', category: '運動習慣', priority: 'medium', timeSlot: '17:30 - 18:15', hours: 0.5, done: true, hoursCounted: true, originDate: twoDaysAgo, originTaskId: 'dt_y5' }
           ]
         },
         journals: {
@@ -2365,291 +2383,6 @@
       openModal('date-modal');
     };
 
-    window.unlinkDailyTaskInModal = function() {
-      modalUnlinkRequested = true;
-      document.getElementById('dt-lt-linked-info').classList.add('hidden');
-      document.getElementById('dt-lt-already-linked-tag').classList.add('hidden');
-      const modeSel = document.getElementById('dt-lt-link-mode');
-      modeSel.classList.remove('hidden');
-      modeSel.value = 'none';
-      handleDailyModalLtModeChange();
-    };
-
-    function bindTaskLineageToLongTerm(dailyTask, ltId, stId) {
-      const { rootDate, rootId } = resolveRootOrigin(dailyTask, selectedDate);
-      Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
-        if (!Array.isArray(dayList)) return;
-        dayList.forEach(item => {
-          const itemRoot = resolveRootOrigin(item, dateKey);
-          if (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId) {
-            item.longTermId = ltId;
-            item.subtaskId = stId;
-          }
-        });
-      });
-    }
-
-    function attachDailyTaskToLongTerm(dailyTask, mode, options = {}) {
-      if (!dailyTask || mode === 'none') return;
-
-      if (mode === 'existing') {
-        const targetLt = (appState.longTasks || []).find(item => item.id === options.existingLtId);
-        if (!targetLt) return;
-        const cleanSubTitle = dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
-        if (!Array.isArray(targetLt.subtasks)) targetLt.subtasks = [];
-
-        if (targetLt.subtasks.length === 0) {
-          // 目標長期任務無子任務：直接將整項長期任務與此當日任務雙向綁定
-          targetLt.completed = Boolean(dailyTask.done);
-          bindTaskLineageToLongTerm(dailyTask, targetLt.id, null);
-        } else {
-          // 目標長期任務已有子任務：新增為一項子任務並雙向綁定
-          const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-          targetLt.subtasks.push({
-            id: newSubId,
-            title: cleanSubTitle,
-            done: Boolean(dailyTask.done)
-          });
-          recalculateLongTaskCompletion(targetLt, false);
-          bindTaskLineageToLongTerm(dailyTask, targetLt.id, newSubId);
-        }
-      } else if (mode === 'new') {
-        const cleanTitle = (options.newTitle || '').trim() || dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
-        const category = options.newCategory || dailyTask.category || (appState.subjects[0] ? appState.subjects[0].name : '英語閱讀');
-        const deadline = options.newDeadline || getTodayStr(21);
-        const newLtId = 'lt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-
-        // 建立不預設子任務的獨立長期任務並直接雙向綁定
-        appState.longTasks.push({
-          id: newLtId,
-          title: cleanTitle,
-          category,
-          deadline,
-          completed: Boolean(dailyTask.done),
-          subtasks: []
-        });
-        bindTaskLineageToLongTerm(dailyTask, newLtId, null);
-      }
-    }
-
-    window.openDailyTaskModal = function(id = null) {
-      const modalTitle = document.getElementById('dailytask-modal-title');
-      const idInput = document.getElementById('dt-edit-id');
-      const titleInput = document.getElementById('dt-title-input');
-      const prioInput = document.getElementById('dt-priority-input');
-      const slotInput = document.getElementById('dt-timeslot-input');
-      const hoursInput = document.getElementById('dt-hours-input');
-      const modeSel = document.getElementById('dt-lt-link-mode');
-      const linkedInfo = document.getElementById('dt-lt-linked-info');
-      const linkedName = document.getElementById('dt-lt-linked-name');
-      const linkedTag = document.getElementById('dt-lt-already-linked-tag');
-
-      modalUnlinkRequested = false;
-      populateExistingLongTermSelect(document.getElementById('dt-lt-existing-select'));
-      document.getElementById('dt-lt-new-title').value = '';
-      document.getElementById('dt-lt-new-deadline').value = getTodayStr(21);
-
-      if (id) {
-        const list = appState.dailyPlans[selectedDate] || [];
-        const t = list.find(item => item.id === id);
-        if (!t) return;
-        modalTitle.textContent = '編輯學習任務';
-        idInput.value = t.id;
-        titleInput.value = t.title;
-        populateSubjectDropdowns(t.category);
-        prioInput.value = t.priority || 'medium';
-        slotInput.value = t.timeSlot || '';
-        hoursInput.value = t.hours || 1.0;
-
-        const linkedLt = t.longTermId ? (appState.longTasks || []).find(item => item.id === t.longTermId) : null;
-        if (linkedLt) {
-          modeSel.classList.add('hidden');
-          modeSel.value = 'none';
-          document.getElementById('dt-lt-existing-box').classList.add('hidden');
-          document.getElementById('dt-lt-new-box').classList.add('hidden');
-          linkedInfo.classList.remove('hidden');
-          linkedTag.classList.remove('hidden');
-          linkedName.textContent = `長期任務：${linkedLt.title}`;
-        } else {
-          modeSel.classList.remove('hidden');
-          modeSel.value = 'none';
-          linkedInfo.classList.add('hidden');
-          linkedTag.classList.add('hidden');
-          handleDailyModalLtModeChange();
-        }
-      } else {
-        modalTitle.textContent = '新增學習任務';
-        idInput.value = '';
-        titleInput.value = '';
-        populateSubjectDropdowns();
-        prioInput.value = 'medium';
-        slotInput.value = '';
-        hoursInput.value = '1.0';
-        modeSel.classList.remove('hidden');
-        modeSel.value = 'none';
-        linkedInfo.classList.add('hidden');
-        linkedTag.classList.add('hidden');
-        handleDailyModalLtModeChange();
-      }
-      openModal('dailytask-modal');
-    };
-
-    window.saveDailyTask = function() {
-      const id = document.getElementById('dt-edit-id').value;
-      const title = document.getElementById('dt-title-input').value.trim();
-      const category = document.getElementById('dt-category-input').value;
-      const priority = document.getElementById('dt-priority-input').value;
-      const timeSlot = document.getElementById('dt-timeslot-input').value.trim();
-      const hours = parseFloat(document.getElementById('dt-hours-input').value) || 1.0;
-      const linkMode = document.getElementById('dt-lt-link-mode').value;
-      const existingLtId = document.getElementById('dt-lt-existing-select').value;
-      const newLtTitle = document.getElementById('dt-lt-new-title').value.trim();
-      const newLtDeadline = document.getElementById('dt-lt-new-deadline').value;
-
-      if (!title) {
-        showToast('請輸入任務內容', 'error');
-        return;
-      }
-
-      if (linkMode === 'existing' && !existingLtId) {
-        showToast('請選擇現有長期任務，或改選「建立為全新長期任務」', 'error');
-        return;
-      }
-
-      if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
-      const list = appState.dailyPlans[selectedDate];
-      let targetTask = null;
-
-      if (id) {
-        const idx = list.findIndex(t => t.id === id);
-        if (idx !== -1) {
-          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
-          if (modalUnlinkRequested) {
-            delete list[idx].longTermId;
-            delete list[idx].subtaskId;
-          }
-          targetTask = list[idx];
-        }
-      } else {
-        const newId = 'dt_' + Date.now();
-        targetTask = {
-          id: newId,
-          title,
-          category,
-          priority,
-          timeSlot,
-          hours,
-          done: false,
-          originDate: selectedDate,
-          originTaskId: newId
-        };
-        list.push(targetTask);
-      }
-
-      if (targetTask && linkMode !== 'none') {
-        attachDailyTaskToLongTerm(targetTask, linkMode, {
-          existingLtId,
-          newTitle: newLtTitle || title,
-          newCategory: category,
-          newDeadline: newLtDeadline
-        });
-      }
-
-      persistState();
-      renderDailySection();
-      renderLongTasks();
-      closeModal('dailytask-modal');
-      showToast(linkMode !== 'none' ? '學習任務已儲存並連結至長期任務！' : '學習任務已儲存', 'success');
-    };
-
-    // ==================== 當日任務一鍵加入長期任務視窗邏輯 ====================
-    let promoteMode = 'existing';
-
-    window.switchPromoteMode = function(mode) {
-      promoteMode = mode;
-      const tabEx = document.getElementById('promote-tab-existing');
-      const tabNew = document.getElementById('promote-tab-new');
-      const panelEx = document.getElementById('promote-panel-existing');
-      const panelNew = document.getElementById('promote-panel-new');
-
-      if (mode === 'existing') {
-        tabEx.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition';
-        tabNew.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition';
-        panelEx.classList.remove('hidden');
-        panelNew.classList.add('hidden');
-      } else {
-        tabNew.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition';
-        tabEx.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition';
-        panelNew.classList.remove('hidden');
-        panelEx.classList.add('hidden');
-      }
-    };
-
-    window.openPromoteToLongTermModal = function(dtId) {
-      const list = appState.dailyPlans[selectedDate] || [];
-      const task = list.find(t => t.id === dtId);
-      if (!task) return;
-
-      document.getElementById('promote-dt-id').value = task.id;
-      document.getElementById('promote-dt-preview').textContent = task.title;
-      document.getElementById('promote-new-title').value = task.title.replace(/^\[[^\]]+\]\s*/, '').trim() || task.title;
-      populateSubjectDropdowns(task.category);
-      document.getElementById('promote-new-deadline').value = getTodayStr(21);
-
-      const selectEl = document.getElementById('promote-existing-select');
-      populateExistingLongTermSelect(selectEl);
-
-      // 優先預設選中同科目的長期任務
-      const sameCatLt = (appState.longTasks || []).find(lt => lt.category === task.category && !lt.completed)
-        || (appState.longTasks || []).find(lt => lt.category === task.category);
-      if (sameCatLt && selectEl) {
-        selectEl.value = sameCatLt.id;
-      }
-
-      if ((appState.longTasks || []).length > 0) {
-        switchPromoteMode('existing');
-      } else {
-        switchPromoteMode('new');
-      }
-
-      openModal('promote-lt-modal');
-    };
-
-    window.confirmPromoteToLongTerm = function() {
-      const dtId = document.getElementById('promote-dt-id').value;
-      const list = appState.dailyPlans[selectedDate] || [];
-      const task = list.find(t => t.id === dtId);
-      if (!task) return;
-
-      if (promoteMode === 'existing') {
-        const ltId = document.getElementById('promote-existing-select').value;
-        if (!ltId) {
-          showToast('請選擇目標長期任務，或切換至「建立為新長期任務」', 'error');
-          return;
-        }
-        attachDailyTaskToLongTerm(task, 'existing', { existingLtId: ltId });
-      } else {
-        const newTitle = document.getElementById('promote-new-title').value.trim();
-        const newCategory = document.getElementById('promote-new-category').value;
-        const newDeadline = document.getElementById('promote-new-deadline').value;
-        if (!newTitle) {
-          showToast('請輸入長期任務標題', 'error');
-          return;
-        }
-        attachDailyTaskToLongTerm(task, 'new', {
-          newTitle,
-          newCategory,
-          newDeadline
-        });
-      }
-
-      persistState();
-      renderDailySection();
-      renderLongTasks();
-      closeModal('promote-lt-modal');
-      showToast('已成功加入並雙向綁定至長期任務！', 'success');
-    };
-
     window.saveKeyDate = function() {
       const id = document.getElementById('date-edit-id').value;
       const title = document.getElementById('date-title-input').value.trim();
@@ -2760,7 +2493,6 @@
         const dayKeyDates = keyDatesByDate[dateStr] || [];
         const dayTasks = appState.dailyPlans[dateStr] || [];
         const completedCount = dayTasks.filter(t => t.done).length;
-        // 純粹僅當該日實際有已完成任務時才顯示綠點
         const hasCompletedTasks = completedCount > 0;
 
         let borderClass = 'border-zinc-200/80 dark:border-zinc-800 hover:border-crimson-500/60';
@@ -2862,25 +2594,67 @@
       `;
     }
 
+    // ==================== 3. 長期任務與階段里程碑（雙向同步） ====================
     function populateExistingLongTermSelect(selectEl) {
       if (!selectEl) return;
       const list = appState.longTasks || [];
       if (!list.length) {
-        selectEl.innerHTML = `<option value="">尚無現有長期任務（請改選建立新長期任務）</option>`;
+        selectEl.innerHTML = `<option value="">尚無現有長期任務（請改選同時建立為新的長期任務）</option>`;
         return;
       }
       selectEl.innerHTML = list.map(lt => {
         const statusPrefix = lt.completed ? '[已完成] ' : '';
-        return `<option value="${lt.id}">${statusPrefix}${escapeHTML(lt.title)} (${escapeHTML(lt.category)})</option>`;
+        const subCount = Array.isArray(lt.subtasks) ? lt.subtasks.length : 0;
+        const subTag = subCount > 0 ? ` · ${subCount}項子任務` : ' · 獨立任務';
+        return `<option value="${lt.id}">${statusPrefix}${escapeHTML(lt.title)} (${escapeHTML(lt.category)}${subTag})</option>`;
       }).join('');
     }
 
     window.handleDailyModalLtModeChange = function() {
-      const mode = document.getElementById('dt-lt-link-mode').value;
+      const mode = document.getElementById('daily-lt-mode').value;
       const exBox = document.getElementById('dt-lt-existing-box');
       const newBox = document.getElementById('dt-lt-new-box');
       if (exBox) exBox.classList.toggle('hidden', mode !== 'existing');
       if (newBox) newBox.classList.toggle('hidden', mode !== 'new');
+      if (mode === 'existing') {
+        handleExistingLtSelectChange();
+      }
+    };
+
+    window.handleExistingLtSelectChange = function() {
+      const ltId = document.getElementById('daily-lt-existing-select').value;
+      const lt = (appState.longTasks || []).find(item => item.id === ltId);
+      const hintEl = document.getElementById('dt-lt-existing-hint');
+      if (!hintEl) return;
+      if (!lt) {
+        hintEl.textContent = '儲存後將自動加入為該長期任務的子任務，並雙向連動完成狀態。';
+        return;
+      }
+      hintEl.textContent = `將自動加入為「${lt.title}」的新子任務，並雙向連動完成進度。`;
+    };
+
+    window.toggleDailyNewLtNoDeadline = function() {
+      const noDeadlineCb = document.getElementById('dt-lt-new-nodeadline');
+      const deadlineInput = document.getElementById('dt-lt-new-deadline');
+      if (!noDeadlineCb || !deadlineInput) return;
+      if (noDeadlineCb.checked) {
+        deadlineInput.value = '';
+        deadlineInput.disabled = true;
+      } else {
+        deadlineInput.disabled = false;
+      }
+    };
+
+    window.togglePromoteNewNoDeadline = function() {
+      const noDeadlineCb = document.getElementById('promote-new-nodeadline');
+      const deadlineInput = document.getElementById('promote-new-deadline');
+      if (!noDeadlineCb || !deadlineInput) return;
+      if (noDeadlineCb.checked) {
+        deadlineInput.value = '';
+        deadlineInput.disabled = true;
+      } else {
+        deadlineInput.disabled = false;
+      }
     };
 
     function syncLongTermFromDailyTask(dailyTask) {
@@ -2900,7 +2674,6 @@
       return true;
     }
 
-    // ==================== 3. 長期任務與階段里程碑（支援與每日任務雙向同步） ====================
     window.setLongTaskFilter = function(cat) {
       longTaskFilter = cat;
       renderLongTaskFilterBar();
@@ -2954,6 +2727,7 @@
       }
 
       const sortedFiltered = [...filtered].sort((a, b) => Number(Boolean(a.completed)) - Number(Boolean(b.completed)));
+      const todayMidnight = new Date(getTodayStr() + 'T00:00:00');
 
       container.innerHTML = sortedFiltered.map(lt => {
         const subtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
@@ -2964,6 +2738,26 @@
         const pct = total > 0 ? Math.round((doneCount / total) * 100) : (isLtCompleted ? 100 : 0);
         const catStyle = getSubjectStyle(lt.category);
 
+        let deadlineBadgeHtml = '';
+        const cleanDeadline = lt.deadline ? String(lt.deadline).trim() : '';
+        if (cleanDeadline) {
+          const targetMidnight = new Date(cleanDeadline + 'T00:00:00');
+          const diffDays = Math.ceil((targetMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+          let countdownTag = '';
+          if (!isNaN(diffDays) && !isLtCompleted) {
+            if (diffDays > 0) {
+              countdownTag = `<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">剩 ${diffDays} 天</span>`;
+            } else if (diffDays === 0) {
+              countdownTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-crimson-600/15 text-crimson-600 dark:text-crimson-400 border border-crimson-500/30">今日截止</span>`;
+            } else {
+              countdownTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-600/15 text-red-500 border border-red-500/30">已逾期 ${Math.abs(diffDays)} 天</span>`;
+            }
+          }
+          deadlineBadgeHtml = `<span class="text-[11px] font-mono text-zinc-500"><i class="fa-regular fa-clock mr-1"></i>截止 ${escapeHTML(cleanDeadline)}</span>${countdownTag}`;
+        } else {
+          deadlineBadgeHtml = `<span class="text-[10px] font-medium px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-obsidian-800 text-zinc-500 dark:text-zinc-400 border border-zinc-300/70 dark:border-zinc-700/70">無截止日期</span>`;
+        }
+
         return `
           <div class="p-3.5 rounded-xl border space-y-2.5 transition ${isLtCompleted ? 'bg-zinc-100/70 dark:bg-obsidian-950/70 border-emerald-500/40 opacity-85' : 'bg-zinc-50 dark:bg-obsidian-850 border-zinc-200/80 dark:border-zinc-800'}">
             <div class="flex items-start justify-between gap-2">
@@ -2973,7 +2767,7 @@
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${catStyle.badge}">${escapeHTML(lt.category)}</span>
                     ${isLtCompleted ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-check mr-0.5"></i>已完成</span>` : ''}
-                    ${lt.deadline ? `<span class="text-[11px] font-mono text-zinc-500"><i class="fa-regular fa-clock mr-1"></i>${lt.deadline}</span>` : ''}
+                    ${deadlineBadgeHtml}
                   </div>
                   <h4 class="font-bold text-sm leading-snug ${isLtCompleted ? 'line-through text-zinc-400' : ''}">${escapeHTML(lt.title)}</h4>
                 </div>
@@ -3091,7 +2885,7 @@
 
     window.pushSubtaskToToday = function(ltId, stId) {
       const lt = appState.longTasks.find(t => t.id === ltId);
-      if (!lt) return;
+      if (!lt || !Array.isArray(lt.subtasks)) return;
       const st = lt.subtasks.find(s => s.id === stId);
       if (!st) return;
 
@@ -3117,11 +2911,24 @@
       showToast(`已將「${st.title}」排入 ${selectedDate}`, 'success');
     };
 
+    window.toggleLtNoDeadline = function() {
+      const noDeadlineCb = document.getElementById('ltModalNoDeadline');
+      const deadlineInput = document.getElementById('ltModalDeadline');
+      if (!noDeadlineCb || !deadlineInput) return;
+      if (noDeadlineCb.checked) {
+        deadlineInput.value = '';
+        deadlineInput.disabled = true;
+      } else {
+        deadlineInput.disabled = false;
+      }
+    };
+
     window.openLongTaskModal = function(id = null) {
       const modalTitle = document.getElementById('longtask-modal-title');
       const idInput = document.getElementById('lt-edit-id');
       const titleInput = document.getElementById('lt-title-input');
-      const deadlineInput = document.getElementById('lt-deadline-input');
+      const deadlineInput = document.getElementById('ltModalDeadline');
+      const noDeadlineCb = document.getElementById('ltModalNoDeadline');
       const subInput = document.getElementById('lt-subtasks-input');
 
       if (id) {
@@ -3131,14 +2938,25 @@
         idInput.value = lt.id;
         titleInput.value = lt.title;
         populateSubjectDropdowns(lt.category);
-        deadlineInput.value = lt.deadline || '';
-        subInput.value = lt.subtasks.map(s => s.title).join('\n');
+        const existingDeadline = lt.deadline ? String(lt.deadline).trim() : '';
+        if (existingDeadline) {
+          noDeadlineCb.checked = false;
+          deadlineInput.disabled = false;
+          deadlineInput.value = existingDeadline;
+        } else {
+          noDeadlineCb.checked = true;
+          deadlineInput.value = '';
+          deadlineInput.disabled = true;
+        }
+        subInput.value = (lt.subtasks || []).map(s => s.title).join('\n');
       } else {
         modalTitle.textContent = '新增長期任務';
         idInput.value = '';
         titleInput.value = '';
         populateSubjectDropdowns();
-        deadlineInput.value = getTodayStr(21);
+        noDeadlineCb.checked = true;
+        deadlineInput.value = '';
+        deadlineInput.disabled = true;
         subInput.value = '';
       }
       openModal('longtask-modal');
@@ -3148,7 +2966,9 @@
       const id = document.getElementById('lt-edit-id').value;
       const title = document.getElementById('lt-title-input').value.trim();
       const category = document.getElementById('lt-category-input').value;
-      const deadline = document.getElementById('lt-deadline-input').value;
+      const noDeadline = document.getElementById('ltModalNoDeadline').checked;
+      const rawDeadline = document.getElementById('ltModalDeadline').value.trim();
+      const deadline = noDeadline || !rawDeadline ? '' : rawDeadline;
       const lines = document.getElementById('lt-subtasks-input').value
         .split('\n')
         .map(l => l.trim())
@@ -3162,7 +2982,7 @@
       if (id) {
         const idx = appState.longTasks.findIndex(t => t.id === id);
         if (idx !== -1) {
-          const oldSubs = appState.longTasks[idx].subtasks;
+          const oldSubs = appState.longTasks[idx].subtasks || [];
           const newSubs = lines.map((line, i) => {
             const matched = oldSubs.find(o => o.title === line);
             return matched ? matched : { id: 'st_' + Date.now() + '_' + i, title: line, done: false };
@@ -3198,7 +3018,7 @@
       showToast('已刪除長期任務', 'info');
     };
 
-    // ==================== 4. 每日學習任務規劃 & 全鏈溯源同步 (Origin Lineage Sync) ====================
+    // ==================== 4. 每日學習任務規劃 & 長期任務連結 ====================
     window.selectDate = function(dateStr) {
       if (!dateStr) return;
       selectedDate = dateStr;
@@ -3235,7 +3055,6 @@
       const total = tasks.length;
       const doneCount = tasks.filter(t => t.done).length;
       const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-      // 僅計算「已完成」且「時數歸屬此日 (hoursCounted !== false)」的學習時數
       const completedHours = tasks
         .filter(t => t.done && t.hoursCounted !== false)
         .reduce((acc, t) => acc + (Number(t.hours) || 0), 0);
@@ -3285,7 +3104,7 @@
           ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 max-w-[160px] truncate" title="已連結長期任務：${escapeHTML(linkedLt.title)}"><i class="fa-solid fa-link mr-0.5 text-[9px]"></i>長期任務：${escapeHTML(linkedLt.title)}</span>`
           : '';
         const promoteBtnHtml = !linkedLt
-          ? `<button onclick="openPromoteToLongTermModal('${t.id}')" class="px-1.5 py-0.5 rounded bg-crimson-600/10 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition flex items-center gap-0.5" title="將此任務加入長期任務"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i><span class="hidden sm:inline">加入長期</span></button>`
+          ? `<button onclick="openPromoteToLongTermModal('${t.id}')" class="px-1.5 py-0.5 rounded bg-crimson-600/10 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition flex items-center gap-0.5" title="將此任務加入長期任務"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i><span>+ 長目標</span></button>`
           : '';
 
         const hoursDisplayHtml = isResolvedElsewhere
@@ -3321,7 +3140,315 @@
 
     let modalUnlinkRequested = false;
 
-    // 解析任務的最原始溯源錨點 (rootOriginDate, rootOriginTaskId)
+    window.unlinkDailyTaskInModal = function() {
+      modalUnlinkRequested = true;
+      document.getElementById('dt-lt-linked-info').classList.add('hidden');
+      document.getElementById('dt-lt-already-linked-tag').classList.add('hidden');
+      const modeSel = document.getElementById('daily-lt-mode');
+      modeSel.classList.remove('hidden');
+      modeSel.value = 'none';
+      handleDailyModalLtModeChange();
+    };
+
+    window.switchLinkedLongTermInModal = function() {
+      modalUnlinkRequested = true;
+      document.getElementById('dt-lt-linked-info').classList.add('hidden');
+      document.getElementById('dt-lt-already-linked-tag').classList.add('hidden');
+      const modeSel = document.getElementById('daily-lt-mode');
+      modeSel.classList.remove('hidden');
+      modeSel.value = (appState.longTasks || []).length > 0 ? 'existing' : 'new';
+      handleDailyModalLtModeChange();
+    };
+
+    function bindTaskLineageToLongTerm(dailyTask, ltId, stId) {
+      const { rootDate, rootId } = resolveRootOrigin(dailyTask, selectedDate);
+      Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
+        if (!Array.isArray(dayList)) return;
+        dayList.forEach(item => {
+          const itemRoot = resolveRootOrigin(item, dateKey);
+          if (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId) {
+            item.longTermId = ltId;
+            item.subtaskId = stId;
+          }
+        });
+      });
+    }
+
+    function attachDailyTaskToLongTerm(dailyTask, mode, options = {}) {
+      if (!dailyTask || mode === 'none') return;
+
+      if (mode === 'existing') {
+        const targetLt = (appState.longTasks || []).find(item => item.id === options.existingLtId);
+        if (!targetLt) return;
+        const cleanSubTitle = dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
+        if (!Array.isArray(targetLt.subtasks)) targetLt.subtasks = [];
+
+        const newSubId = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        targetLt.subtasks.push({
+          id: newSubId,
+          title: cleanSubTitle,
+          done: Boolean(dailyTask.done)
+        });
+        recalculateLongTaskCompletion(targetLt, false);
+        bindTaskLineageToLongTerm(dailyTask, targetLt.id, newSubId);
+      } else if (mode === 'new') {
+        const cleanTitle = (options.newTitle || '').trim() || dailyTask.title.replace(/^\[[^\]]+\]\s*/, '').trim() || dailyTask.title;
+        const category = options.newCategory || dailyTask.category || (appState.subjects[0] ? appState.subjects[0].name : '英語閱讀');
+        const deadline = options.newDeadline !== undefined ? String(options.newDeadline).trim() : '';
+        const newLtId = 'lt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+
+        appState.longTasks.push({
+          id: newLtId,
+          title: cleanTitle,
+          category,
+          deadline,
+          completed: Boolean(dailyTask.done),
+          subtasks: []
+        });
+        bindTaskLineageToLongTerm(dailyTask, newLtId, null);
+      }
+    }
+
+    window.openDailyTaskModal = function(id = null) {
+      const modalTitle = document.getElementById('dailytask-modal-title');
+      const idInput = document.getElementById('dt-edit-id');
+      const titleInput = document.getElementById('dt-title-input');
+      const prioInput = document.getElementById('dt-priority-input');
+      const slotInput = document.getElementById('dt-timeslot-input');
+      const hoursInput = document.getElementById('dt-hours-input');
+      const modeSel = document.getElementById('daily-lt-mode');
+      const linkedInfo = document.getElementById('dt-lt-linked-info');
+      const linkedName = document.getElementById('dt-lt-linked-name');
+      const linkedTag = document.getElementById('dt-lt-already-linked-tag');
+
+      modalUnlinkRequested = false;
+      populateExistingLongTermSelect(document.getElementById('daily-lt-existing-select'));
+      document.getElementById('dt-lt-new-title').value = '';
+      const newNoDlCb = document.getElementById('dt-lt-new-nodeadline');
+      const newDlInput = document.getElementById('dt-lt-new-deadline');
+      if (newNoDlCb && newDlInput) {
+        newNoDlCb.checked = true;
+        newDlInput.value = '';
+        newDlInput.disabled = true;
+      }
+
+      if (id) {
+        const list = appState.dailyPlans[selectedDate] || [];
+        const t = list.find(item => item.id === id);
+        if (!t) return;
+        modalTitle.textContent = '編輯學習任務';
+        idInput.value = t.id;
+        titleInput.value = t.title;
+        populateSubjectDropdowns(t.category);
+        prioInput.value = t.priority || 'medium';
+        slotInput.value = t.timeSlot || '';
+        hoursInput.value = t.hours || 1.0;
+
+        const linkedLt = t.longTermId ? (appState.longTasks || []).find(item => item.id === t.longTermId) : null;
+        if (linkedLt) {
+          const linkedSub = t.subtaskId && Array.isArray(linkedLt.subtasks)
+            ? linkedLt.subtasks.find(s => s.id === t.subtaskId)
+            : null;
+          modeSel.classList.add('hidden');
+          modeSel.value = 'none';
+          document.getElementById('dt-lt-existing-box').classList.add('hidden');
+          document.getElementById('dt-lt-new-box').classList.add('hidden');
+          linkedInfo.classList.remove('hidden');
+          linkedTag.classList.remove('hidden');
+          linkedName.textContent = linkedSub
+            ? `長期任務：${linkedLt.title} → ${linkedSub.title}`
+            : `長期任務：${linkedLt.title}`;
+        } else {
+          modeSel.classList.remove('hidden');
+          modeSel.value = 'none';
+          linkedInfo.classList.add('hidden');
+          linkedTag.classList.add('hidden');
+          handleDailyModalLtModeChange();
+        }
+      } else {
+        modalTitle.textContent = '新增學習任務';
+        idInput.value = '';
+        titleInput.value = '';
+        populateSubjectDropdowns();
+        prioInput.value = 'medium';
+        slotInput.value = '';
+        hoursInput.value = '1.0';
+        modeSel.classList.remove('hidden');
+        modeSel.value = 'none';
+        linkedInfo.classList.add('hidden');
+        linkedTag.classList.add('hidden');
+        handleDailyModalLtModeChange();
+      }
+      openModal('daily-modal');
+    };
+
+    window.saveDailyTask = function() {
+      const id = document.getElementById('dt-edit-id').value;
+      const title = document.getElementById('dt-title-input').value.trim();
+      const category = document.getElementById('dt-category-input').value;
+      const priority = document.getElementById('dt-priority-input').value;
+      const timeSlot = document.getElementById('dt-timeslot-input').value.trim();
+      const hours = parseFloat(document.getElementById('dt-hours-input').value) || 1.0;
+      const linkMode = document.getElementById('daily-lt-mode').value;
+      const existingLtId = document.getElementById('daily-lt-existing-select').value;
+      const newLtTitle = document.getElementById('dt-lt-new-title').value.trim();
+      const newLtNoDeadline = document.getElementById('dt-lt-new-nodeadline')?.checked ?? true;
+      const newLtDeadlineRaw = document.getElementById('dt-lt-new-deadline').value.trim();
+      const newLtDeadline = newLtNoDeadline || !newLtDeadlineRaw ? '' : newLtDeadlineRaw;
+
+      if (!title) {
+        showToast('請輸入任務內容', 'error');
+        return;
+      }
+
+      if (linkMode === 'existing' && !existingLtId) {
+        showToast('請選擇現有長期任務，或改選「同時建立為新的長期任務」', 'error');
+        return;
+      }
+
+      if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
+      const list = appState.dailyPlans[selectedDate];
+      let targetTask = null;
+
+      if (id) {
+        const idx = list.findIndex(t => t.id === id);
+        if (idx !== -1) {
+          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
+          if (modalUnlinkRequested) {
+            delete list[idx].longTermId;
+            delete list[idx].subtaskId;
+          }
+          targetTask = list[idx];
+        }
+      } else {
+        const newId = 'dt_' + Date.now();
+        targetTask = {
+          id: newId,
+          title,
+          category,
+          priority,
+          timeSlot,
+          hours,
+          done: false,
+          hoursCounted: true,
+          originDate: selectedDate,
+          originTaskId: newId
+        };
+        list.push(targetTask);
+      }
+
+      if (targetTask && linkMode !== 'none') {
+        attachDailyTaskToLongTerm(targetTask, linkMode, {
+          existingLtId,
+          newTitle: newLtTitle || title,
+          newCategory: category,
+          newDeadline: newLtDeadline
+        });
+      }
+
+      persistState();
+      renderDailySection();
+      renderLongTasks();
+      closeModal('daily-modal');
+      showToast(linkMode !== 'none' ? '學習任務已儲存並加入至長期任務子任務！' : '學習任務已儲存', 'success');
+    };
+
+    // ==================== 當日任務一鍵加入長期任務視窗邏輯 ====================
+    let promoteMode = 'existing';
+
+    window.switchPromoteMode = function(mode) {
+      promoteMode = mode;
+      const tabEx = document.getElementById('promote-tab-existing');
+      const tabNew = document.getElementById('promote-tab-new');
+      const panelEx = document.getElementById('promote-panel-existing');
+      const panelNew = document.getElementById('promote-panel-new');
+
+      if (mode === 'existing') {
+        tabEx.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition';
+        tabNew.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition';
+        panelEx.classList.remove('hidden');
+        panelNew.classList.add('hidden');
+      } else {
+        tabNew.className = 'py-2 rounded-lg text-xs font-bold bg-crimson-600 text-white transition';
+        tabEx.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition';
+        panelNew.classList.remove('hidden');
+        panelEx.classList.add('hidden');
+      }
+    };
+
+    window.openPromoteToLongTermModal = function(dtId) {
+      const list = appState.dailyPlans[selectedDate] || [];
+      const task = list.find(t => t.id === dtId);
+      if (!task) return;
+
+      document.getElementById('promote-dt-id').value = task.id;
+      document.getElementById('promote-dt-preview').textContent = task.title;
+      document.getElementById('promote-new-title').value = task.title.replace(/^\[[^\]]+\]\s*/, '').trim() || task.title;
+      populateSubjectDropdowns(task.category);
+      const promoNoDl = document.getElementById('promote-new-nodeadline');
+      const promoDl = document.getElementById('promote-new-deadline');
+      if (promoNoDl && promoDl) {
+        promoNoDl.checked = true;
+        promoDl.value = '';
+        promoDl.disabled = true;
+      }
+
+      const selectEl = document.getElementById('promote-existing-select');
+      populateExistingLongTermSelect(selectEl);
+
+      const sameCatLt = (appState.longTasks || []).find(lt => lt.category === task.category && !lt.completed)
+        || (appState.longTasks || []).find(lt => lt.category === task.category);
+      if (sameCatLt && selectEl) {
+        selectEl.value = sameCatLt.id;
+      }
+
+      if ((appState.longTasks || []).length > 0) {
+        switchPromoteMode('existing');
+      } else {
+        switchPromoteMode('new');
+      }
+
+      openModal('promote-lt-modal');
+    };
+
+    window.confirmPromoteToLongTerm = function() {
+      const dtId = document.getElementById('promote-dt-id').value;
+      const list = appState.dailyPlans[selectedDate] || [];
+      const task = list.find(t => t.id === dtId);
+      if (!task) return;
+
+      if (promoteMode === 'existing') {
+        const ltId = document.getElementById('promote-existing-select').value;
+        if (!ltId) {
+          showToast('請選擇目標長期任務，或切換至「建立為新長期任務」', 'error');
+          return;
+        }
+        attachDailyTaskToLongTerm(task, 'existing', { existingLtId: ltId });
+      } else {
+        const newTitle = document.getElementById('promote-new-title').value.trim();
+        const newCategory = document.getElementById('promote-new-category').value;
+        const noDl = document.getElementById('promote-new-nodeadline')?.checked ?? true;
+        const rawDl = document.getElementById('promote-new-deadline').value.trim();
+        const newDeadline = noDl || !rawDl ? '' : rawDl;
+        if (!newTitle) {
+          showToast('請輸入長期任務標題', 'error');
+          return;
+        }
+        attachDailyTaskToLongTerm(task, 'new', {
+          newTitle,
+          newCategory,
+          newDeadline
+        });
+      }
+
+      persistState();
+      renderDailySection();
+      renderLongTasks();
+      closeModal('promote-lt-modal');
+      showToast('已成功加入至長期任務子任務並雙向綁定！', 'success');
+    };
+
+    // ==================== 溯源鏈全網同步與複製以往未完成 ====================
     function resolveRootOrigin(task, fallbackDate) {
       return {
         rootDate: task.originDate || fallbackDate,
@@ -3329,8 +3456,6 @@
       };
     }
 
-    // 全鏈溯源同步：當在任一天勾選/取消勾選任務時，同步更新原始日與所有衍生補做日的狀態；
-    // 學習時數僅計入「實際勾選完成的那一天 (selectedDate)」，其他日期標記為 hoursCounted: false
     window.toggleDailyTask = function(id) {
       const tasks = appState.dailyPlans[selectedDate] || [];
       const targetTask = tasks.find(item => item.id === id);
@@ -3354,7 +3479,6 @@
 
             if (newDoneState) {
               item.completedOnDate = selectedDate;
-              // 只有實際勾選完成的那一天（或同源且為當日唯一紀錄）計入學習時數，其餘關聯日不計入時數
               item.hoursCounted = (dateKey === selectedDate && item.id === targetTask.id);
             } else {
               delete item.completedOnDate;
@@ -3385,7 +3509,6 @@
       }
     };
 
-    // 複製以往未完成任務：自動追認最原始源頭，並防重複匯入
     window.copyPastUnfinished = function() {
       const allDates = Object.keys(appState.dailyPlans || {})
         .filter(dStr => dStr < selectedDate)
@@ -3394,7 +3517,6 @@
       if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
       const todayList = appState.dailyPlans[selectedDate];
 
-      // 建立選定日期已存在的根源錨點集合，避免重複複製同一條溯源任務
       const alreadyPresentRoots = new Set(
         todayList.map(t => {
           const r = resolveRootOrigin(t, selectedDate);
@@ -3402,7 +3524,6 @@
         })
       );
 
-      // 建立全庫已完成根源錨點集合（若已在其他天完成則不再當成未完成複製）
       const completedRoots = new Set();
       Object.entries(appState.dailyPlans || {}).forEach(([dStr, list]) => {
         (Array.isArray(list) ? list : []).forEach(t => {
@@ -3428,6 +3549,7 @@
                 ...t,
                 id: 'dt_cp_' + Date.now() + '_' + importedCount + '_' + idx,
                 done: false,
+                hoursCounted: true,
                 originDate: rootDate,
                 originTaskId: rootId
               });
@@ -3455,13 +3577,11 @@
       const targetTask = appState.dailyPlans[selectedDate].find(t => t.id === id);
       if (!targetTask) return;
 
-      // 1. 從當日任務清單移除該筆任務
       appState.dailyPlans[selectedDate] = appState.dailyPlans[selectedDate].filter(t => t.id !== id);
 
       let updatedLongTerm = false;
       let revertedSubtaskTitle = '';
 
-      // 2. 若該任務有連結至長期任務，掃描所有日期檢查該子任務的剩餘出現情況
       if (targetTask.longTermId) {
         const lt = (appState.longTasks || []).find(item => item.id === targetTask.longTermId);
         if (lt) {
@@ -3475,7 +3595,6 @@
             });
           });
 
-          // 若該子任務只出現在剛才刪除的那日，或剩餘其他日期的關聯任務皆未完成，則同步更新為未完成
           const hasAnyRemainingDone = remainingLinkedTasks.some(dt => Boolean(dt.done));
 
           if (targetTask.subtaskId && Array.isArray(lt.subtasks)) {
