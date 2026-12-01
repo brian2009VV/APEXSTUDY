@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796127504468,
+  "updatedAt": 1796127511495,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -47,11 +47,6 @@
       "deadline": "2027-01-16",
       "completed": false,
       "subtasks": [
-        {
-          "id": "st_1796127011425_1",
-          "title": "唐宋、元明清文學",
-          "done": false
-        },
         {
           "id": "st_1796127011425_2",
           "title": "中國現代文學",
@@ -113,8 +108,6 @@
         "hours": 1,
         "done": false,
         "hoursCounted": true,
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796127011425_1",
         "originDate": "2026-11-30",
         "originTaskId": "dt_1796127492414_csqs"
       }
@@ -130,8 +123,6 @@
         "hours": 1,
         "done": false,
         "hoursCounted": true,
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796127011425_1",
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796127504468_zidi"
       }
