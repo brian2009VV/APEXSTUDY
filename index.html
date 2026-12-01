@@ -2974,18 +2974,135 @@
       if (id) {
         const idx = appState.longTasks.findIndex(t => t.id === id);
         if (idx !== -1) {
-          const oldSubs = appState.longTasks[idx].subtasks || [];
-          const newSubs = lines.map((line, i) => {
-            const matched = oldSubs.find(o => o.title === line);
-            return matched ? matched : { id: 'st_' + Date.now() + '_' + i, title: line, done: false };
+          const oldLt = appState.longTasks[idx];
+          const oldSubs = Array.isArray(oldLt.subtasks) ? oldLt.subtasks : [];
+          const usedOldIds = new Set();
+          const lineAssignments = new Array(lines.length).fill(null);
+
+          // 1. 優先比對完全未修改名稱的既有子任務，保留其 id 與完成狀態
+          lines.forEach((line, i) => {
+            const exactMatch = oldSubs.find(o => !usedOldIds.has(o.id) && o.title === line);
+            if (exactMatch) {
+              usedOldIds.add(exactMatch.id);
+              lineAssignments[i] = { ...exactMatch, title: line };
+            }
           });
+
+          // 2. 針對被重新命名的行，依原位置或剩餘未配對的舊子任務延續其 id 與完成狀態
+          const remainingOldSubs = oldSubs.filter(o => !usedOldIds.has(o.id));
+          let remCursor = 0;
+
+          lines.forEach((line, i) => {
+            if (lineAssignments[i]) return;
+
+            let matchedOld = null;
+            if (oldSubs[i] && !usedOldIds.has(oldSubs[i].id)) {
+              matchedOld = oldSubs[i];
+            } else {
+              while (remCursor < remainingOldSubs.length && usedOldIds.has(remainingOldSubs[remCursor].id)) {
+                remCursor++;
+              }
+              if (remCursor < remainingOldSubs.length) {
+                matchedOld = remainingOldSubs[remCursor];
+              }
+            }
+
+            if (matchedOld) {
+              usedOldIds.add(matchedOld.id);
+              lineAssignments[i] = {
+                ...matchedOld,
+                title: line
+              };
+            } else {
+              lineAssignments[i] = {
+                id: 'st_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+                title: line,
+                done: false
+              };
+            }
+          });
+
+          const newSubs = lineAssignments;
+          const retainedSubIds = new Set(newSubs.map(s => s.id));
+          const removedSubIds = new Set(
+            oldSubs.filter(o => !retainedSubIds.has(o.id)).map(o => o.id)
+          );
+
+          // 建立子任務改名對照表 (subtaskId -> { oldTitle, newTitle })
+          const renamedSubMap = new Map();
+          newSubs.forEach(ns => {
+            const prev = oldSubs.find(o => o.id === ns.id);
+            if (prev && prev.title !== ns.title) {
+              renamedSubMap.set(ns.id, { oldTitle: prev.title, newTitle: ns.title });
+            }
+          });
+
+          // 3. 同步更新所有關聯的當日任務（改名同步、分類同步、刪除子任務則解除長期任務綁定）
+          const syncedLineageRoots = new Set();
+          Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
+            if (!Array.isArray(dayList)) return;
+            dayList.forEach(dt => {
+              if (dt.longTermId !== id) return;
+
+              if (dt.subtaskId && removedSubIds.has(dt.subtaskId)) {
+                // 子任務已被刪除：解除此當日任務的長期任務關聯，保留當日任務本身
+                delete dt.longTermId;
+                delete dt.subtaskId;
+              } else {
+                const { rootDate, rootId } = resolveRootOrigin(dt, dateKey);
+                syncedLineageRoots.add(`${rootDate}::${rootId}`);
+
+                // 同步科目分類變更
+                dt.category = category;
+
+                // 若對應子任務名稱已更改，同步更新當日任務標題
+                if (dt.subtaskId && renamedSubMap.has(dt.subtaskId)) {
+                  const { oldTitle, newTitle } = renamedSubMap.get(dt.subtaskId);
+                  const prefixMatch = String(dt.title || '').match(/^(\[[^\]]+\]\s*)/);
+                  if (prefixMatch && dt.title.slice(prefixMatch[1].length) === oldTitle) {
+                    dt.title = prefixMatch[1] + newTitle;
+                  } else {
+                    dt.title = newTitle;
+                  }
+                } else if (!dt.subtaskId && oldLt.title !== title) {
+                  // 獨立長期任務本身改名時同步更新標題
+                  dt.title = title;
+                }
+              }
+            });
+          });
+
+          // 確保同溯源鏈上所有過去/未來日期的複本任務亦同步更新名稱與分類
+          if (syncedLineageRoots.size > 0) {
+            Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
+              if (!Array.isArray(dayList)) return;
+              dayList.forEach(dt => {
+                const { rootDate, rootId } = resolveRootOrigin(dt, dateKey);
+                if (syncedLineageRoots.has(`${rootDate}::${rootId}`)) {
+                  dt.category = category;
+                  if (dt.subtaskId && renamedSubMap.has(dt.subtaskId)) {
+                    const { oldTitle, newTitle } = renamedSubMap.get(dt.subtaskId);
+                    const prefixMatch = String(dt.title || '').match(/^(\[[^\]]+\]\s*)/);
+                    if (prefixMatch && dt.title.slice(prefixMatch[1].length) === oldTitle) {
+                      dt.title = prefixMatch[1] + newTitle;
+                    } else {
+                      dt.title = newTitle;
+                    }
+                  } else if (!dt.subtaskId && oldLt.title !== title) {
+                    dt.title = title;
+                  }
+                }
+              });
+            });
+          }
+
           appState.longTasks[idx] = {
-            ...appState.longTasks[idx],
+            ...oldLt,
             title,
             category,
             deadline,
             subtasks: newSubs,
-            completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(appState.longTasks[idx].completed)
+            completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(oldLt.completed)
           };
         }
       } else {
@@ -2999,15 +3116,29 @@
 
       persistState();
       renderLongTasks();
+      renderDailySection();
       closeModal('longtask-modal');
-      showToast('長期任務已儲存', 'success');
+      showToast('長期任務已儲存並同步更新關聯任務', 'success');
     };
 
     window.deleteLongTask = function(id) {
       appState.longTasks = appState.longTasks.filter(t => t.id !== id);
+
+      // 刪除整項長期任務時，將所有關聯的當日任務轉為「無長期任務」獨立任務
+      Object.values(appState.dailyPlans || {}).forEach(dayList => {
+        if (!Array.isArray(dayList)) return;
+        dayList.forEach(dt => {
+          if (dt.longTermId === id) {
+            delete dt.longTermId;
+            delete dt.subtaskId;
+          }
+        });
+      });
+
       persistState();
       renderLongTasks();
-      showToast('已刪除長期任務', 'info');
+      renderDailySection();
+      showToast('已刪除長期任務，關聯的當日任務已轉為獨立任務', 'info');
     };
 
     // ==================== 4. 每日學習任務規劃 & 長期任務連結 ====================
@@ -3305,12 +3436,57 @@
       if (id) {
         const idx = list.findIndex(t => t.id === id);
         if (idx !== -1) {
-          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
+          const prevTask = list[idx];
+          const prevLongTermId = prevTask.longTermId || null;
+          const prevSubtaskId = prevTask.subtaskId || null;
+          const { rootDate, rootId } = resolveRootOrigin(prevTask, selectedDate);
+
+          list[idx] = { ...prevTask, title, category, priority, timeSlot, hours };
           if (modalUnlinkRequested) {
             delete list[idx].longTermId;
             delete list[idx].subtaskId;
           }
           targetTask = list[idx];
+
+          // 1. 同步更新過去、今日與未來所有日期中同溯源鏈或同長期任務關聯的任務名稱與分類
+          Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
+            if (!Array.isArray(dayList)) return;
+            dayList.forEach(item => {
+              const itemRoot = resolveRootOrigin(item, dateKey);
+              const isSameLineage = (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId);
+              const isSameLtLink = Boolean(
+                prevLongTermId &&
+                item.longTermId === prevLongTermId &&
+                (item.subtaskId || null) === prevSubtaskId
+              );
+
+              if (isSameLineage || isSameLtLink) {
+                item.title = title;
+                item.category = category;
+                if (modalUnlinkRequested) {
+                  delete item.longTermId;
+                  delete item.subtaskId;
+                }
+              }
+            });
+          });
+
+          // 2. 若仍保持連結長期任務，同步更新對應的長期任務或子任務名稱與分類
+          if (!modalUnlinkRequested && prevLongTermId) {
+            const linkedLt = (appState.longTasks || []).find(lt => lt.id === prevLongTermId);
+            if (linkedLt) {
+              const cleanName = title.replace(/^\[[^\]]+\]\s*/, '').trim() || title;
+              if (prevSubtaskId && Array.isArray(linkedLt.subtasks)) {
+                const linkedSub = linkedLt.subtasks.find(st => st.id === prevSubtaskId);
+                if (linkedSub) {
+                  linkedSub.title = cleanName;
+                }
+              } else if (!prevSubtaskId) {
+                linkedLt.title = cleanName;
+                linkedLt.category = category;
+              }
+            }
+          }
         }
       } else {
         const newId = 'dt_' + Date.now();
@@ -3342,7 +3518,7 @@
       renderDailySection();
       renderLongTasks();
       closeModal('daily-modal');
-      showToast(linkMode !== 'none' ? '學習任務已儲存並加入至長期任務子任務！' : '學習任務已儲存', 'success');
+      showToast(linkMode !== 'none' ? '學習任務已儲存並加入至長期任務子任務！' : '學習任務已儲存並同步更新關聯紀錄', 'success');
     };
 
     // ==================== 當日任務一鍵加入長期任務視窗邏輯 ====================
