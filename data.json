@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796127059125,
+  "updatedAt": 1796127060211,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -161,13 +161,12 @@
         "priority": "medium",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796127048283",
         "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796127048283_wdx3",
-        "completedOnDate": "2026-12-01"
+        "subtaskId": "st_1796127048283_wdx3"
       }
     ],
     "2026-12-02": [],
