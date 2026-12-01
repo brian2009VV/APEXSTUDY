@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796119591753,
+  "updatedAt": 1796119594899,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -90,12 +90,12 @@
       "title": "清華面試特訓",
       "category": "其他",
       "deadline": "2027-01-16",
-      "completed": true,
+      "completed": false,
       "subtasks": [
         {
           "id": "st_1796119586463_um1d",
           "title": "12",
-          "done": true
+          "done": false
         }
       ]
     },
@@ -182,7 +182,7 @@
         "priority": "medium",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796119586463",
