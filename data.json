@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228816958,
+  "updatedAt": 1796228997103,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -55,7 +55,7 @@
         {
           "id": "st_1796206442633_1",
           "title": "唐宋、元明清文學",
-          "done": false
+          "done": true
         },
         {
           "id": "st_1796206442633_2",
@@ -193,7 +193,7 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
