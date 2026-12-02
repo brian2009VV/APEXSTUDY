@@ -89,7 +89,7 @@
 <body class="bg-zinc-100 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-white tech-grid-bg min-h-screen flex flex-col">
 
   <!-- Toast 通知容器 -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ==================== 全屏極簡 GitHub 倉庫直連遮罩 (僅 3 個欄位) ==================== -->
   <div id="auth-gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 backdrop-blur-xl p-4 overflow-y-auto tech-grid-bg">
@@ -407,7 +407,7 @@
             </span>
           </div>
 
-          <!-- 1. 睡眠時間記錄（純自動計算，無手動微調控制） -->
+          <!-- 1. 睡眠時間記錄（純自動計算） -->
           <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
@@ -530,7 +530,7 @@
           </div>
         </div>
 
-        <!-- 圖例說明（已完成任務純淨指標） -->
+        <!-- 圖例說明 -->
         <div class="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500 dark:text-zinc-400">
           <span class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
@@ -935,9 +935,9 @@
           </div>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80">
-        <button type="button" onclick="closeModal('daily-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">取消</button>
-        <button type="button" onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/20 transition">儲存任務</button>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('daily-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
+        <button onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white">儲存任務</button>
       </div>
     </div>
   </div>
@@ -1004,10 +1004,9 @@
         </div>
       </div>
 
-      <!-- 視窗底部按鈕列：已正確包覆在卡片容器內部下方 -->
-      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80">
-        <button type="button" onclick="closeModal('promote-lt-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">取消</button>
-        <button type="button" onclick="confirmPromoteToLongTerm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/20 transition">確認加入並綁定</button>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('promote-lt-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
+        <button onclick="confirmPromoteToLongTerm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm">確認加入並綁定</button>
       </div>
     </div>
   </div>
@@ -1062,6 +1061,35 @@
       <div class="space-y-2">
         <div class="text-xs font-bold text-zinc-500">現有科目列表（可直接修改名稱或刪除）</div>
         <div id="subjects-manage-list" class="space-y-2 max-h-[280px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 全局「確認刪除」雙重確認視窗 (z-[65] 高於所有編輯視窗) -->
+  <div id="confirm-delete-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-white dark:bg-obsidian-900 border-2 border-crimson-600/60 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-crimson-800 via-crimson-500 to-crimson-800"></div>
+
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-crimson-600/15 border border-crimson-500/40 flex items-center justify-center text-crimson-500 shrink-0 mt-0.5">
+          <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-crimson-500 font-bold">CONFIRM DELETION</div>
+          <h3 id="confirm-delete-title" class="font-black text-lg text-zinc-900 dark:text-white mt-0.5">確認刪除此項目？</h3>
+          <p id="confirm-delete-item-name" class="mt-2 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-900 dark:text-zinc-100 break-words"></p>
+          <p id="confirm-delete-desc" class="text-xs text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+        <button type="button" onclick="cancelConfirmDelete()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 text-zinc-800 dark:text-zinc-200 transition">
+          取消
+        </button>
+        <button type="button" id="btn-confirm-delete-exec" onclick="executeConfirmDelete()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/30 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>確認刪除</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1137,6 +1165,9 @@
     let trendChartInstance = null;
     let moodChartInstance = null;
 
+    // 全局確認刪除回呼狀態
+    let pendingConfirmDeleteCallback = null;
+
     // ==================== 基礎工具函數 ====================
     function getTodayStr(offsetDays = 0) {
       const d = new Date();
@@ -1185,6 +1216,42 @@
         setTimeout(() => toast.remove(), 300);
       }, 3400);
     }
+
+    // ==================== 全局「確認刪除」彈出視窗控制 ====================
+    function requestConfirmDelete({ title, itemName, description, onConfirm }) {
+      const titleEl = document.getElementById('confirm-delete-title');
+      const itemEl = document.getElementById('confirm-delete-item-name');
+      const descEl = document.getElementById('confirm-delete-desc');
+
+      if (titleEl) titleEl.textContent = title || '確認刪除此項目？';
+      if (itemEl) {
+        if (itemName) {
+          itemEl.textContent = itemName;
+          itemEl.classList.remove('hidden');
+        } else {
+          itemEl.textContent = '';
+          itemEl.classList.add('hidden');
+        }
+      }
+      if (descEl) descEl.textContent = description || '此操作無法復原，刪除後將自動同步至 GitHub 倉庫。';
+
+      pendingConfirmDeleteCallback = typeof onConfirm === 'function' ? onConfirm : null;
+      openModal('confirm-delete-modal');
+    }
+
+    window.cancelConfirmDelete = function() {
+      pendingConfirmDeleteCallback = null;
+      closeModal('confirm-delete-modal');
+    };
+
+    window.executeConfirmDelete = function() {
+      const cb = pendingConfirmDeleteCallback;
+      pendingConfirmDeleteCallback = null;
+      closeModal('confirm-delete-modal');
+      if (typeof cb === 'function') {
+        cb();
+      }
+    };
 
     window.toggleInputVisibility = function(inputId) {
       const el = document.getElementById(inputId);
@@ -2036,23 +2103,34 @@
       }
       const target = appState.subjects.find(s => s.id === subId);
       if (!target) return;
-      appState.subjects = appState.subjects.filter(s => s.id !== subId);
-      const fallbackName = appState.subjects[0].name;
+      const fallbackName = appState.subjects.find(s => s.id !== subId)?.name || '預設科目';
 
-      (appState.longTasks || []).forEach(lt => {
-        if (lt.category === target.name) lt.category = fallbackName;
-      });
-      Object.values(appState.dailyPlans || {}).forEach(list => {
-        (Array.isArray(list) ? list : []).forEach(dt => {
-          if (dt.category === target.name) dt.category = fallbackName;
-        });
-      });
-      if (longTaskFilter === target.name) longTaskFilter = 'ALL';
+      requestConfirmDelete({
+        title: '確認刪除自訂科目？',
+        itemName: `科目分類：${target.name}`,
+        description: `刪除後，原本歸類於「${target.name}」的長期任務與每日學習任務將自動轉移至「${fallbackName}」，此操作無法復原。`,
+        onConfirm: () => {
+          const latestTarget = (appState.subjects || []).find(s => s.id === subId);
+          if (!latestTarget || (appState.subjects || []).length <= 1) return;
+          appState.subjects = appState.subjects.filter(s => s.id !== subId);
+          const nextFallback = appState.subjects[0].name;
 
-      persistState();
-      renderSubjectsManageList();
-      renderAll();
-      showToast(`已刪除科目「${target.name}」`, 'info');
+          (appState.longTasks || []).forEach(lt => {
+            if (lt.category === latestTarget.name) lt.category = nextFallback;
+          });
+          Object.values(appState.dailyPlans || {}).forEach(list => {
+            (Array.isArray(list) ? list : []).forEach(dt => {
+              if (dt.category === latestTarget.name) dt.category = nextFallback;
+            });
+          });
+          if (longTaskFilter === latestTarget.name) longTaskFilter = 'ALL';
+
+          persistState();
+          renderSubjectsManageList();
+          renderAll();
+          showToast(`已刪除科目「${latestTarget.name}」`, 'info');
+        }
+      });
     };
 
     // ==================== 主題與導覽控制 ====================
@@ -2171,7 +2249,7 @@
       }
     }
 
-    // ==================== 1. 最終目標管理 (含即時進度調整) ====================
+    // ==================== 1. 最終目標管理 (含即時進度調整與確認刪除) ====================
     function renderGoals() {
       const container = document.getElementById('ultimate-goals-list');
       if (!appState.goals.length) {
@@ -2301,14 +2379,24 @@
     };
 
     window.deleteGoal = function(id) {
-      appState.goals = appState.goals.filter(g => g.id !== id);
-      persistState();
-      renderGoals();
-      if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
-      showToast('已刪除目標', 'info');
+      const target = appState.goals.find(g => g.id === id);
+      if (!target) return;
+
+      requestConfirmDelete({
+        title: '確認刪除最終目標？',
+        itemName: target.title,
+        description: `刪除後，此最終目標及其總體進度（${target.progress || 0}%）與預計達成日標記將會永久移除，無法復原。`,
+        onConfirm: () => {
+          appState.goals = appState.goals.filter(g => g.id !== id);
+          persistState();
+          renderGoals();
+          if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
+          showToast('已刪除目標', 'info');
+        }
+      });
     };
 
-    // ==================== 2. 重要日子倒數管理（無標籤純淨設計） ====================
+    // ==================== 2. 重要日子倒數管理（無標籤純淨設計 + 確認刪除） ====================
     function renderKeyDates() {
       const container = document.getElementById('key-dates-list');
       if (!appState.keyDates.length) {
@@ -2397,11 +2485,21 @@
     };
 
     window.deleteKeyDate = function(id) {
-      appState.keyDates = appState.keyDates.filter(k => k.id !== id);
-      persistState();
-      renderKeyDates();
-      if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
-      showToast('已刪除倒數日', 'info');
+      const target = appState.keyDates.find(k => k.id === id);
+      if (!target) return;
+
+      requestConfirmDelete({
+        title: '確認刪除重要日子倒數？',
+        itemName: `${target.title}（${target.date}）`,
+        description: '刪除後，此重要日子倒數與月曆上的對應標記將一併移除，無法復原。',
+        onConfirm: () => {
+          appState.keyDates = appState.keyDates.filter(k => k.id !== id);
+          persistState();
+          renderKeyDates();
+          if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
+          showToast('已刪除倒數日', 'info');
+        }
+      });
     };
 
     // ==================== 互動月曆總覽視圖 (Calendar View) ====================
@@ -2584,7 +2682,7 @@
       `;
     }
 
-    // ==================== 3. 長期任務與階段里程碑（雙向同步） ====================
+    // ==================== 3. 長期任務與階段里程碑（全日期雙向同步 + 確認刪除） ====================
     function populateExistingLongTermSelect(selectEl) {
       if (!selectEl) return;
       const list = appState.longTasks || [];
@@ -2716,6 +2814,7 @@
         return;
       }
 
+      const activeDayTasks = appState.dailyPlans[selectedDate] || [];
       const sortedFiltered = [...filtered].sort((a, b) => Number(Boolean(a.completed)) - Number(Boolean(b.completed)));
       const todayMidnight = new Date(getTodayStr() + 'T00:00:00');
 
@@ -2727,6 +2826,10 @@
         lt.completed = isLtCompleted;
         const pct = total > 0 ? Math.round((doneCount / total) * 100) : (isLtCompleted ? 100 : 0);
         const catStyle = getSubjectStyle(lt.category);
+
+        const isWholeLtAddedToday = total === 0 && activeDayTasks.some(
+          dt => dt.longTermId === lt.id && !dt.subtaskId
+        );
 
         let deadlineBadgeHtml = '';
         const cleanDeadline = lt.deadline ? String(lt.deadline).trim() : '';
@@ -2763,11 +2866,13 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                ${total === 0 && !isLtCompleted ? `
-                  <button onclick="pushLongTaskToToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition shrink-0" title="將此長期任務排入選定日期的學習清單">
-                    + 排入當日
-                  </button>
-                ` : ''}
+                ${total === 0 ? (
+                  isWholeLtAddedToday
+                    ? `<button onclick="removeLongTaskFromToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-purple-500/15 hover:bg-red-600/15 text-purple-600 dark:text-purple-400 hover:text-red-500 border border-purple-500/30 hover:border-red-500/30 text-[10px] font-bold transition shrink-0 flex items-center gap-1" title="已加入至 ${selectedDate} 當日任務（點擊從當日移除）"><i class="fa-solid fa-calendar-check text-[9px]"></i><span>已排入當日</span></button>`
+                    : (!isLtCompleted
+                        ? `<button onclick="pushLongTaskToToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition shrink-0" title="將此長期任務排入選定日期的學習清單">+ 排入當日</button>`
+                        : '')
+                ) : ''}
                 <button onclick="openLongTaskModal('${lt.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-crimson-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
                 <button onclick="deleteLongTask('${lt.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
@@ -2785,19 +2890,35 @@
               </div>
 
               <div class="space-y-1.5 pt-1">
-                ${subtasks.map(st => `
-                  <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80 transition group">
-                    <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-                      <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleLongSubtask('${lt.id}', '${st.id}')" class="w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" />
-                      <span class="truncate ${st.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(st.title)}</span>
-                    </label>
-                    ${!st.done ? `
+                ${subtasks.map(st => {
+                  const isAddedToday = activeDayTasks.some(
+                    dt => dt.longTermId === lt.id && dt.subtaskId === st.id
+                  );
+                  let subActionHtml = '';
+                  if (isAddedToday) {
+                    subActionHtml = `
+                      <button onclick="removeSubtaskFromToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-purple-500/15 hover:bg-red-600/15 text-purple-600 dark:text-purple-400 hover:text-red-500 border border-purple-500/30 hover:border-red-500/30 text-[10px] font-bold shrink-0 transition flex items-center gap-1" title="已加入到 ${selectedDate} 當日任務（點擊從當日移除）">
+                        <i class="fa-solid fa-calendar-check text-[9px]"></i>
+                        <span>已排入當日</span>
+                      </button>
+                    `;
+                  } else if (!st.done) {
+                    subActionHtml = `
                       <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入選定日期的學習任務">
                         + 排入當日
                       </button>
-                    ` : ''}
-                  </div>
-                `).join('')}
+                    `;
+                  }
+                  return `
+                    <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg ${isAddedToday ? 'bg-purple-500/5 border border-purple-500/20' : 'hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80'} transition group">
+                      <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                        <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleLongSubtask('${lt.id}', '${st.id}')" class="w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" />
+                        <span class="truncate ${st.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(st.title)}</span>
+                      </label>
+                      ${subActionHtml}
+                    </div>
+                  `;
+                }).join('')}
               </div>
             ` : `
               <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-0.5">
@@ -2809,6 +2930,22 @@
         `;
       }).join('');
     }
+
+    window.removeSubtaskFromToday = function(ltId, stId) {
+      const dayList = appState.dailyPlans[selectedDate] || [];
+      const target = dayList.find(dt => dt.longTermId === ltId && dt.subtaskId === stId);
+      if (target) {
+        deleteDailyTask(target.id);
+      }
+    };
+
+    window.removeLongTaskFromToday = function(ltId) {
+      const dayList = appState.dailyPlans[selectedDate] || [];
+      const target = dayList.find(dt => dt.longTermId === ltId && !dt.subtaskId);
+      if (target) {
+        deleteDailyTask(target.id);
+      }
+    };
 
     window.toggleLongTaskWhole = function(ltId) {
       const lt = appState.longTasks.find(t => t.id === ltId);
@@ -2870,6 +3007,7 @@
 
       persistState();
       renderDailySection();
+      renderLongTasks();
       showToast(`已將長期任務「${lt.title}」排入 ${selectedDate}`, 'success');
     };
 
@@ -2898,6 +3036,7 @@
 
       persistState();
       renderDailySection();
+      renderLongTasks();
       showToast(`已將「${st.title}」排入 ${selectedDate}`, 'success');
     };
 
@@ -2972,132 +3111,99 @@
       if (id) {
         const idx = appState.longTasks.findIndex(t => t.id === id);
         if (idx !== -1) {
-          const oldLt = appState.longTasks[idx];
-          const oldSubs = Array.isArray(oldLt.subtasks) ? oldLt.subtasks : [];
-          const usedOldIds = new Set();
-          const lineAssignments = new Array(lines.length).fill(null);
+          const oldSubs = appState.longTasks[idx].subtasks || [];
+          const usedOldSubIds = new Set();
 
-          // 1. 優先比對完全未修改名稱的既有子任務，保留其 id 與完成狀態
-          lines.forEach((line, i) => {
-            const exactMatch = oldSubs.find(o => !usedOldIds.has(o.id) && o.title === line);
+          const newSubs = lines.map((line, i) => {
+            const exactMatch = oldSubs.find(o => o.title === line && !usedOldSubIds.has(o.id));
             if (exactMatch) {
-              usedOldIds.add(exactMatch.id);
-              lineAssignments[i] = { ...exactMatch, title: line };
+              usedOldSubIds.add(exactMatch.id);
+              return exactMatch;
             }
+            if (i < oldSubs.length && !usedOldSubIds.has(oldSubs[i].id) && !lines.includes(oldSubs[i].title)) {
+              usedOldSubIds.add(oldSubs[i].id);
+              return { ...oldSubs[i], title: line };
+            }
+            return { id: 'st_' + Date.now() + '_' + i, title: line, done: false };
           });
 
-          // 2. 針對被重新命名的行，依原位置或剩餘未配對的舊子任務延續其 id 與完成狀態
-          const remainingOldSubs = oldSubs.filter(o => !usedOldIds.has(o.id));
-          let remCursor = 0;
+          const survivingSubMap = new Map(newSubs.map(s => [s.id, s]));
+          const removedSubs = oldSubs.filter(o => !survivingSubMap.has(o.id));
 
-          lines.forEach((line, i) => {
-            if (lineAssignments[i]) return;
+          const commitEditChanges = () => {
+            const latestIdx = appState.longTasks.findIndex(t => t.id === id);
+            if (latestIdx === -1) return;
 
-            let matchedOld = null;
-            if (oldSubs[i] && !usedOldIds.has(oldSubs[i].id)) {
-              matchedOld = oldSubs[i];
-            } else {
-              while (remCursor < remainingOldSubs.length && usedOldIds.has(remainingOldSubs[remCursor].id)) {
-                remCursor++;
-              }
-              if (remCursor < remainingOldSubs.length) {
-                matchedOld = remainingOldSubs[remCursor];
-              }
-            }
-
-            if (matchedOld) {
-              usedOldIds.add(matchedOld.id);
-              lineAssignments[i] = {
-                ...matchedOld,
-                title: line
-              };
-            } else {
-              lineAssignments[i] = {
-                id: 'st_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
-                title: line,
-                done: false
-              };
-            }
-          });
-
-          const newSubs = lineAssignments;
-          const retainedSubIds = new Set(newSubs.map(s => s.id));
-          const removedSubIds = new Set(
-            oldSubs.filter(o => !retainedSubIds.has(o.id)).map(o => o.id)
-          );
-
-          // 建立子任務改名對照表 (subtaskId -> { oldTitle, newTitle })
-          const renamedSubMap = new Map();
-          newSubs.forEach(ns => {
-            const prev = oldSubs.find(o => o.id === ns.id);
-            if (prev && prev.title !== ns.title) {
-              renamedSubMap.set(ns.id, { oldTitle: prev.title, newTitle: ns.title });
-            }
-          });
-
-          // 3. 同步更新所有關聯的當日任務（改名同步、分類同步、刪除子任務則解除長期任務綁定）
-          const syncedLineageRoots = new Set();
-          Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
-            if (!Array.isArray(dayList)) return;
-            dayList.forEach(dt => {
-              if (dt.longTermId !== id) return;
-
-              if (dt.subtaskId && removedSubIds.has(dt.subtaskId)) {
-                delete dt.longTermId;
-                delete dt.subtaskId;
-              } else {
-                const { rootDate, rootId } = resolveRootOrigin(dt, dateKey);
-                syncedLineageRoots.add(`${rootDate}::${rootId}`);
-
-                dt.category = category;
-
-                if (dt.subtaskId && renamedSubMap.has(dt.subtaskId)) {
-                  const { oldTitle, newTitle } = renamedSubMap.get(dt.subtaskId);
-                  const prefixMatch = String(dt.title || '').match(/^(\[[^\]]+\]\s*)/);
-                  if (prefixMatch && dt.title.slice(prefixMatch[1].length) === oldTitle) {
-                    dt.title = prefixMatch[1] + newTitle;
-                  } else {
-                    dt.title = newTitle;
-                  }
-                } else if (!dt.subtaskId && oldLt.title !== title) {
-                  dt.title = title;
-                }
-              }
-            });
-          });
-
-          // 確保同溯源鏈上所有過去/未來日期的複本任務亦同步更新名稱與分類
-          if (syncedLineageRoots.size > 0) {
+            const affectedRoots = new Set();
             Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
               if (!Array.isArray(dayList)) return;
               dayList.forEach(dt => {
-                const { rootDate, rootId } = resolveRootOrigin(dt, dateKey);
-                if (syncedLineageRoots.has(`${rootDate}::${rootId}`)) {
-                  dt.category = category;
-                  if (dt.subtaskId && renamedSubMap.has(dt.subtaskId)) {
-                    const { oldTitle, newTitle } = renamedSubMap.get(dt.subtaskId);
-                    const prefixMatch = String(dt.title || '').match(/^(\[[^\]]+\]\s*)/);
-                    if (prefixMatch && dt.title.slice(prefixMatch[1].length) === oldTitle) {
-                      dt.title = prefixMatch[1] + newTitle;
+                if (dt.longTermId === id) {
+                  if (dt.subtaskId) {
+                    const updatedSub = survivingSubMap.get(dt.subtaskId);
+                    if (updatedSub) {
+                      dt.title = updatedSub.title;
+                      dt.category = category;
+                      const r = resolveRootOrigin(dt, dateKey);
+                      affectedRoots.add(`${r.rootDate}::${r.rootId}`);
                     } else {
-                      dt.title = newTitle;
+                      delete dt.longTermId;
+                      delete dt.subtaskId;
                     }
-                  } else if (!dt.subtaskId && oldLt.title !== title) {
+                  } else {
                     dt.title = title;
+                    dt.category = category;
+                    const r = resolveRootOrigin(dt, dateKey);
+                    affectedRoots.add(`${r.rootDate}::${r.rootId}`);
                   }
                 }
               });
             });
+
+            if (affectedRoots.size > 0) {
+              Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
+                if (!Array.isArray(dayList)) return;
+                dayList.forEach(dt => {
+                  const r = resolveRootOrigin(dt, dateKey);
+                  if (affectedRoots.has(`${r.rootDate}::${r.rootId}`)) {
+                    const linkedSub = dt.subtaskId ? survivingSubMap.get(dt.subtaskId) : null;
+                    dt.title = linkedSub ? linkedSub.title : title;
+                    dt.category = category;
+                  }
+                });
+              });
+            }
+
+            appState.longTasks[latestIdx] = {
+              ...appState.longTasks[latestIdx],
+              title,
+              category,
+              deadline,
+              subtasks: newSubs,
+              completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(appState.longTasks[latestIdx].completed)
+            };
+
+            persistState();
+            renderLongTasks();
+            renderDailySection();
+            closeModal('longtask-modal');
+            showToast('長期任務已儲存並同步更新全日期關聯任務', 'success');
+          };
+
+          // 若偵測到有既有子任務被移除，先跳出確認刪除視窗
+          if (removedSubs.length > 0) {
+            const removedNames = removedSubs.map(s => `「${s.title}」`).join('、');
+            requestConfirmDelete({
+              title: `確認刪除 ${removedSubs.length} 項子任務？`,
+              itemName: removedNames,
+              description: '您從階段子任務清單中移除了以上既有子任務，確認刪除後，所有日期中對應的學習任務將同步解除長期任務綁定。',
+              onConfirm: commitEditChanges
+            });
+            return;
           }
 
-          appState.longTasks[idx] = {
-            ...oldLt,
-            title,
-            category,
-            deadline,
-            subtasks: newSubs,
-            completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(oldLt.completed)
-          };
+          commitEditChanges();
+          return;
         }
       } else {
         const subtasks = lines.map((line, i) => ({
@@ -3112,26 +3218,35 @@
       renderLongTasks();
       renderDailySection();
       closeModal('longtask-modal');
-      showToast('長期任務已儲存並同步更新關聯任務', 'success');
+      showToast('長期任務已儲存並同步更新全日期關聯任務', 'success');
     };
 
     window.deleteLongTask = function(id) {
-      appState.longTasks = appState.longTasks.filter(t => t.id !== id);
+      const target = appState.longTasks.find(t => t.id === id);
+      if (!target) return;
+      const subCount = Array.isArray(target.subtasks) ? target.subtasks.length : 0;
 
-      Object.values(appState.dailyPlans || {}).forEach(dayList => {
-        if (!Array.isArray(dayList)) return;
-        dayList.forEach(dt => {
-          if (dt.longTermId === id) {
-            delete dt.longTermId;
-            delete dt.subtaskId;
-          }
-        });
+      requestConfirmDelete({
+        title: '確認刪除長期任務？',
+        itemName: `${target.title}（${target.category}${subCount > 0 ? ` · 含 ${subCount} 項子任務` : ''}）`,
+        description: '刪除後，此長期任務與其所有階段子任務將永久移除，且已排入每日計畫的關聯任務將同步解除長期任務綁定。',
+        onConfirm: () => {
+          appState.longTasks = appState.longTasks.filter(t => t.id !== id);
+          Object.values(appState.dailyPlans || {}).forEach(dayList => {
+            if (!Array.isArray(dayList)) return;
+            dayList.forEach(dt => {
+              if (dt.longTermId === id) {
+                delete dt.longTermId;
+                delete dt.subtaskId;
+              }
+            });
+          });
+          persistState();
+          renderLongTasks();
+          renderDailySection();
+          showToast('已刪除長期任務並解除關聯任務綁定', 'info');
+        }
       });
-
-      persistState();
-      renderLongTasks();
-      renderDailySection();
-      showToast('已刪除長期任務，關聯的當日任務已轉為獨立任務', 'info');
     };
 
     // ==================== 4. 每日學習任務規劃 & 長期任務連結 ====================
@@ -3140,6 +3255,7 @@
       selectedDate = dateStr;
       renderDateHeader();
       renderDailySection();
+      renderLongTasks();
       renderJournalSection();
     };
 
@@ -3429,31 +3545,26 @@
       if (id) {
         const idx = list.findIndex(t => t.id === id);
         if (idx !== -1) {
-          const prevTask = list[idx];
-          const prevLongTermId = prevTask.longTermId || null;
-          const prevSubtaskId = prevTask.subtaskId || null;
-          const { rootDate, rootId } = resolveRootOrigin(prevTask, selectedDate);
+          const prevLtId = list[idx].longTermId;
+          const prevSubId = list[idx].subtaskId;
+          const { rootDate, rootId } = resolveRootOrigin(list[idx], selectedDate);
 
-          list[idx] = { ...prevTask, title, category, priority, timeSlot, hours };
+          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
           if (modalUnlinkRequested) {
             delete list[idx].longTermId;
             delete list[idx].subtaskId;
           }
           targetTask = list[idx];
 
-          // 1. 同步更新過去、今日與未來所有日期中同溯源鏈或同長期任務關聯的任務內容（包含名稱、分類、優先級、時段與時長）
+          // 全日期同步更新（所有過去與未來的關聯補做任務一併更新名稱、分類、優先級、時段與學習時長）
           Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
             if (!Array.isArray(dayList)) return;
             dayList.forEach(item => {
+              if (item === targetTask) return;
               const itemRoot = resolveRootOrigin(item, dateKey);
-              const isSameLineage = (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId);
-              const isSameLtLink = Boolean(
-                prevLongTermId &&
-                item.longTermId === prevLongTermId &&
-                (item.subtaskId || null) === prevSubtaskId
-              );
-
-              if (isSameLineage || isSameLtLink) {
+              const isSameLineage = itemRoot.rootDate === rootDate && itemRoot.rootId === rootId;
+              const isSameLtBinding = !modalUnlinkRequested && prevLtId && item.longTermId === prevLtId && (item.subtaskId || null) === (prevSubId || null);
+              if (isSameLineage || isSameLtBinding) {
                 item.title = title;
                 item.category = category;
                 item.priority = priority;
@@ -3467,18 +3578,17 @@
             });
           });
 
-          // 2. 若仍保持連結長期任務，同步更新對應的長期任務或子任務名稱與分類
-          if (!modalUnlinkRequested && prevLongTermId) {
-            const linkedLt = (appState.longTasks || []).find(lt => lt.id === prevLongTermId);
+          // 同步更新所連結的長期任務或子任務名稱
+          if (!modalUnlinkRequested && targetTask.longTermId) {
+            const linkedLt = (appState.longTasks || []).find(item => item.id === targetTask.longTermId);
             if (linkedLt) {
-              const cleanName = title.replace(/^\[[^\]]+\]\s*/, '').trim() || title;
-              if (prevSubtaskId && Array.isArray(linkedLt.subtasks)) {
-                const linkedSub = linkedLt.subtasks.find(st => st.id === prevSubtaskId);
+              if (targetTask.subtaskId && Array.isArray(linkedLt.subtasks)) {
+                const linkedSub = linkedLt.subtasks.find(s => s.id === targetTask.subtaskId);
                 if (linkedSub) {
-                  linkedSub.title = cleanName;
+                  linkedSub.title = title;
                 }
-              } else if (!prevSubtaskId) {
-                linkedLt.title = cleanName;
+              } else {
+                linkedLt.title = title;
                 linkedLt.category = category;
               }
             }
@@ -3514,7 +3624,7 @@
       renderDailySection();
       renderLongTasks();
       closeModal('daily-modal');
-      showToast(linkMode !== 'none' ? '學習任務已儲存並加入至長期任務子任務！' : '學習任務已儲存並同步更新關聯紀錄', 'success');
+      showToast(linkMode !== 'none' ? '學習任務已儲存並加入至長期任務子任務！' : '學習任務已儲存並同步更新關聯日期', 'success');
     };
 
     // ==================== 當日任務一鍵加入長期任務視窗邏輯 ====================
@@ -3741,67 +3851,82 @@
       const targetTask = appState.dailyPlans[selectedDate].find(t => t.id === id);
       if (!targetTask) return;
 
-      appState.dailyPlans[selectedDate] = appState.dailyPlans[selectedDate].filter(t => t.id !== id);
+      const linkedLt = targetTask.longTermId ? (appState.longTasks || []).find(item => item.id === targetTask.longTermId) : null;
+      const descText = linkedLt
+        ? `此任務已與長期任務「${linkedLt.title}」雙向綁定；刪除後將從 ${selectedDate} 的學習清單移除，並同步更新長期任務完成狀態。`
+        : `確認要從 ${selectedDate} 的學習清單中刪除此任務嗎？此操作無法復原。`;
 
-      let updatedLongTerm = false;
-      let revertedSubtaskTitle = '';
+      requestConfirmDelete({
+        title: '確認刪除當日學習任務？',
+        itemName: `${targetTask.title}（${targetTask.category} · ${Number(targetTask.hours || 0).toFixed(1)}h）`,
+        description: descText,
+        onConfirm: () => {
+          if (!appState.dailyPlans[selectedDate]) return;
+          const latestTarget = appState.dailyPlans[selectedDate].find(t => t.id === id);
+          if (!latestTarget) return;
 
-      if (targetTask.longTermId) {
-        const lt = (appState.longTasks || []).find(item => item.id === targetTask.longTermId);
-        if (lt) {
-          const remainingLinkedTasks = [];
-          Object.values(appState.dailyPlans || {}).forEach(dayList => {
-            if (!Array.isArray(dayList)) return;
-            dayList.forEach(dt => {
-              if (dt.longTermId === targetTask.longTermId && (dt.subtaskId || null) === (targetTask.subtaskId || null)) {
-                remainingLinkedTasks.push(dt);
+          appState.dailyPlans[selectedDate] = appState.dailyPlans[selectedDate].filter(t => t.id !== id);
+
+          let updatedLongTerm = false;
+          let revertedSubtaskTitle = '';
+
+          if (latestTarget.longTermId) {
+            const lt = (appState.longTasks || []).find(item => item.id === latestTarget.longTermId);
+            if (lt) {
+              const remainingLinkedTasks = [];
+              Object.values(appState.dailyPlans || {}).forEach(dayList => {
+                if (!Array.isArray(dayList)) return;
+                dayList.forEach(dt => {
+                  if (dt.longTermId === latestTarget.longTermId && (dt.subtaskId || null) === (latestTarget.subtaskId || null)) {
+                    remainingLinkedTasks.push(dt);
+                  }
+                });
+              });
+
+              const hasAnyRemainingDone = remainingLinkedTasks.some(dt => Boolean(dt.done));
+
+              if (latestTarget.subtaskId && Array.isArray(lt.subtasks)) {
+                const st = lt.subtasks.find(s => s.id === latestTarget.subtaskId);
+                if (st) {
+                  const nextStDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
+                  if (st.done !== nextStDone) {
+                    st.done = nextStDone;
+                    updatedLongTerm = true;
+                    if (!nextStDone) revertedSubtaskTitle = st.title;
+                  }
+                }
+                const prevLtCompleted = Boolean(lt.completed);
+                recalculateLongTaskCompletion(lt, false);
+                if (Boolean(lt.completed) !== prevLtCompleted) {
+                  updatedLongTerm = true;
+                }
+              } else {
+                const nextLtDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
+                if (Boolean(lt.completed) !== nextLtDone) {
+                  lt.completed = nextLtDone;
+                  updatedLongTerm = true;
+                  if (!nextLtDone) revertedSubtaskTitle = lt.title;
+                }
               }
-            });
-          });
-
-          const hasAnyRemainingDone = remainingLinkedTasks.some(dt => Boolean(dt.done));
-
-          if (targetTask.subtaskId && Array.isArray(lt.subtasks)) {
-            const st = lt.subtasks.find(s => s.id === targetTask.subtaskId);
-            if (st) {
-              const nextStDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
-              if (st.done !== nextStDone) {
-                st.done = nextStDone;
-                updatedLongTerm = true;
-                if (!nextStDone) revertedSubtaskTitle = st.title;
-              }
-            }
-            const prevLtCompleted = Boolean(lt.completed);
-            recalculateLongTaskCompletion(lt, false);
-            if (Boolean(lt.completed) !== prevLtCompleted) {
-              updatedLongTerm = true;
-            }
-          } else {
-            const nextLtDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
-            if (Boolean(lt.completed) !== nextLtDone) {
-              lt.completed = nextLtDone;
-              updatedLongTerm = true;
-              if (!nextLtDone) revertedSubtaskTitle = lt.title;
             }
           }
+
+          persistState();
+          renderDailySection();
+          renderLongTasks();
+
+          if (revertedSubtaskTitle) {
+            showToast(`已刪除任務，並將長期任務「${revertedSubtaskTitle}」同步更新為未完成`, 'info');
+          } else {
+            showToast('已刪除任務', 'info');
+          }
         }
-      }
-
-      persistState();
-      renderDailySection();
-      if (updatedLongTerm) {
-        renderLongTasks();
-      }
-
-      if (revertedSubtaskTitle) {
-        showToast(`已刪除任務，並將長期任務「${revertedSubtaskTitle}」同步更新為未完成`, 'info');
-      } else {
-        showToast('已刪除任務', 'info');
-      }
+      });
     };
 
     window.openImportFromLongTermModal = function() {
       const container = document.getElementById('import-lt-list');
+      const activeDayTasks = appState.dailyPlans[selectedDate] || [];
       const items = [];
       appState.longTasks.forEach(lt => {
         const subtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
@@ -3823,27 +3948,35 @@
       } else {
         container.innerHTML = items.map(({ lt, st }) => {
           if (st) {
+            const alreadyInToday = activeDayTasks.some(
+              dt => dt.longTermId === lt.id && dt.subtaskId === st.id
+            );
             return `
-              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${alreadyInToday ? 'border-purple-500/40' : 'border-zinc-200 dark:border-zinc-800'} flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · ${escapeHTML(lt.title)}</div>
                   <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(st.title)}</div>
                 </div>
-                <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">
-                  匯入
-                </button>
+                ${alreadyInToday
+                  ? `<span class="px-2.5 py-1 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-check text-[10px]"></i>已加入當日</span>`
+                  : `<button onclick="pushSubtaskToToday('${lt.id}', '${st.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">匯入</button>`
+                }
               </div>
             `;
           } else {
+            const alreadyInToday = activeDayTasks.some(
+              dt => dt.longTermId === lt.id && !dt.subtaskId
+            );
             return `
-              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${alreadyInToday ? 'border-purple-500/40' : 'border-zinc-200 dark:border-zinc-800'} flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · 獨立長期任務</div>
                   <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(lt.title)}</div>
                 </div>
-                <button onclick="pushLongTaskToToday('${lt.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">
-                  匯入
-                </button>
+                ${alreadyInToday
+                  ? `<span class="px-2.5 py-1 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-check text-[10px]"></i>已加入當日</span>`
+                  : `<button onclick="pushLongTaskToToday('${lt.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">匯入</button>`
+                }
               </div>
             `;
           }
