@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796205866678,
+  "updatedAt": 1796205870397,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -82,22 +82,7 @@
         "originTaskId": "dt_1796205866678_xmkj"
       }
     ],
-    "2026-12-02": [
-      {
-        "id": "dt_1796205855162_r6q7",
-        "title": "先秦、秦漢、魏晉南北朝文學",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1796205571427_0",
-        "originDate": "2026-12-02",
-        "originTaskId": "dt_1796205855162_r6q7"
-      }
-    ],
+    "2026-12-02": [],
     "2026-11-28": [],
     "2026-11-27": [],
     "2026-11-24": [],
