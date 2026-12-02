@@ -2803,11 +2803,22 @@
       }
     }
 
-    // 全日期唯一排程檢索：檢查長期任務或特定子任務是否已在任何日期排入過
+    // 全日期唯一排程檢索：優先檢查選定當日 (selectedDate)，再檢查其他日期
     function findScheduledDailyRecord(ltId, stId = null) {
       if (!ltId || !appState.dailyPlans) return null;
+      const activeDayList = appState.dailyPlans[selectedDate];
+      if (Array.isArray(activeDayList)) {
+        const foundToday = activeDayList.find(
+          dt => dt.longTermId === ltId && (dt.subtaskId || null) === (stId || null)
+        );
+        if (foundToday) {
+          return { date: selectedDate, task: foundToday };
+        }
+      }
+
       const sortedDates = Object.keys(appState.dailyPlans).sort();
       for (const dateKey of sortedDates) {
+        if (dateKey === selectedDate) continue;
         const dayList = appState.dailyPlans[dateKey];
         if (!Array.isArray(dayList)) continue;
         const found = dayList.find(
@@ -3196,11 +3207,9 @@
           const survivingSubMap = new Map(newSubs.map(s => [s.id, s]));
           const removedSubs = oldSubs.filter(o => !survivingSubMap.has(o.id));
 
-          const commitEditChanges = () => {
-            const latestIdx = appState.longTasks.findIndex(t => t.id === id);
-            if (latestIdx === -1) return;
-
+          const applyLongTaskChanges = () => {
             const affectedRoots = new Set();
+
             Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
               if (!Array.isArray(dayList)) return;
               dayList.forEach(dt => {
@@ -3240,13 +3249,13 @@
               });
             }
 
-            appState.longTasks[latestIdx] = {
-              ...appState.longTasks[latestIdx],
+            appState.longTasks[idx] = {
+              ...appState.longTasks[idx],
               title,
               category,
               deadline,
               subtasks: newSubs,
-              completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(appState.longTasks[latestIdx].completed)
+              completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(appState.longTasks[idx].completed)
             };
 
             persistState();
@@ -3256,19 +3265,18 @@
             showToast('長期任務已儲存並同步更新全日期關聯任務', 'success');
           };
 
-          // 若偵測到有既有子任務被移除，先跳出確認刪除視窗
           if (removedSubs.length > 0) {
-            const removedNames = removedSubs.map(s => `「${s.title}」`).join('、');
+            const removedTitles = removedSubs.map(s => `「${s.title}」`).join('、');
             requestConfirmDelete({
-              title: `確認刪除 ${removedSubs.length} 項子任務？`,
-              itemName: removedNames,
-              description: '您從階段子任務清單中移除了以上既有子任務，確認刪除後，所有日期中對應的學習任務將同步解除長期任務綁定。',
-              onConfirm: commitEditChanges
+              title: `確認刪除 ${removedSubs.length} 項階段子任務？`,
+              itemName: removedTitles,
+              description: '儲存後將從此長期任務中永久移除上述子任務，並自動解除對應當日學習任務的長期任務綁定。',
+              onConfirm: applyLongTaskChanges
             });
             return;
           }
 
-          commitEditChanges();
+          applyLongTaskChanges();
           return;
         }
       } else {
@@ -3284,7 +3292,7 @@
       renderLongTasks();
       renderDailySection();
       closeModal('longtask-modal');
-      showToast('長期任務已儲存並同步更新全日期關聯任務', 'success');
+      showToast('長期任務已儲存', 'success');
     };
 
     window.deleteLongTask = function(id) {
@@ -3293,9 +3301,9 @@
       const subCount = Array.isArray(target.subtasks) ? target.subtasks.length : 0;
 
       requestConfirmDelete({
-        title: '確認刪除長期任務？',
+        title: '確認刪除此長期任務？',
         itemName: `${target.title}（${target.category}${subCount > 0 ? ` · 含 ${subCount} 項子任務` : ''}）`,
-        description: '刪除後，此長期任務與其所有階段子任務將永久移除，且已排入每日計畫的關聯任務將同步解除長期任務綁定。',
+        description: '刪除後，此長期任務及其所有階段子任務將會永久移除，已排入每日清單的關聯任務將保留但解除長期任務綁定。',
         onConfirm: () => {
           appState.longTasks = appState.longTasks.filter(t => t.id !== id);
           Object.values(appState.dailyPlans || {}).forEach(dayList => {
@@ -3908,6 +3916,7 @@
 
       persistState();
       renderDailySection();
+      renderLongTasks();
       const fromDatesLabel = Array.from(sourceDatesSet).slice(-3).join('、');
       showToast(`已從以往（${fromDatesLabel}）匯入 ${importedCount} 項未完成任務！`, 'success');
     };
