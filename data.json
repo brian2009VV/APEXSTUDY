@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228512623,
+  "updatedAt": 1796228514579,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -74,7 +74,7 @@
       "title": "清華數學筆試特訓",
       "category": "學術",
       "deadline": "2027-01-16",
-      "completed": true,
+      "completed": false,
       "subtasks": [
         {
           "id": "st_1796217352846_r9bk",
@@ -84,7 +84,7 @@
         {
           "id": "st_1796227517911_1",
           "title": "2018年港澳台聯考",
-          "done": true
+          "done": false
         }
       ]
     },
@@ -202,7 +202,7 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796227517911_1",
