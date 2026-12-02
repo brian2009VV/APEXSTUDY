@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228360167,
+  "updatedAt": 1796228366201,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -103,11 +103,6 @@
         {
           "id": "st_1796228085177_1",
           "title": "七選五2篇",
-          "done": false
-        },
-        {
-          "id": "st_1796228359088_2",
-          "title": "介詞",
           "done": false
         }
       ]
@@ -237,8 +232,6 @@
         "hours": 1,
         "done": false,
         "hoursCounted": true,
-        "longTermId": "lt_1796206133546",
-        "subtaskId": "st_1796228359088_2",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796228360167_4cct"
       }
