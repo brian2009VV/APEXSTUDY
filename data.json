@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796178094048,
+  "updatedAt": 1796178125210,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -119,18 +119,6 @@
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796127721281_l0me"
-      },
-      {
-        "id": "dt_1796128060367",
-        "title": "特殊數列求和",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1.5,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-01",
-        "originTaskId": "dt_1796128060367"
       }
     ],
     "2026-12-02": [],
