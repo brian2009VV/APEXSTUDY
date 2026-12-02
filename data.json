@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796206099236,
+  "updatedAt": 1796206133546,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -57,6 +57,14 @@
     {
       "id": "lt_1796205762387",
       "title": "清華數學筆試特訓",
+      "category": "學術",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": []
+    },
+    {
+      "id": "lt_1796206133546",
+      "title": "清華英文筆試特訓",
       "category": "學術",
       "deadline": "2027-01-16",
       "completed": false,
@@ -297,6 +305,15 @@
       "reflection": ""
     },
     "2026-12-06": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-07": {
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
