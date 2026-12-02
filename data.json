@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228451436,
+  "updatedAt": 1796228460343,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -201,7 +201,7 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 2,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
