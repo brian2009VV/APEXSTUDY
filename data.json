@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228584815,
+  "updatedAt": 1796228586705,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -279,9 +279,9 @@
       "reflection": ""
     },
     "2026-12-03": {
-      "bedtime": "01:30",
+      "bedtime": "01:00",
       "waketime": "07:40",
-      "sleepHours": 6.2,
+      "sleepHours": 6.7,
       "sleepQuality": "良好",
       "mood": "專注充實",
       "energy": 4,
