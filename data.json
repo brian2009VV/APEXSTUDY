@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796206482454,
+  "updatedAt": 1796206487957,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -50,7 +50,7 @@
         {
           "id": "st_1796206475263_5843",
           "title": "先秦、秦漢、魏晉南北朝文學",
-          "done": false
+          "done": true
         },
         {
           "id": "st_1796206442633_1",
@@ -113,7 +113,7 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796205866678_xmkj",
@@ -129,7 +129,7 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796205866678_xmkj",
