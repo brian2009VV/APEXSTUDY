@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796195391491,
+  "updatedAt": 1796195396645,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -113,12 +113,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195345942_v9at"
+        "originTaskId": "dt_1796195345942_v9at",
+        "completedOnDate": "2026-12-01"
       },
       {
         "id": "dt_1796195390671_320n",
@@ -127,13 +128,12 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195390671_320n",
-        "completedOnDate": "2026-12-01"
+        "originTaskId": "dt_1796195390671_320n"
       }
     ],
     "2026-12-02": [
@@ -144,12 +144,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195345942_v9at"
+        "originTaskId": "dt_1796195345942_v9at",
+        "completedOnDate": "2026-12-01"
       }
     ],
     "2026-11-28": [],
