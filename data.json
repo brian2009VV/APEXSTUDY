@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796195548165,
+  "updatedAt": 1796195552547,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -40,35 +40,6 @@
     }
   ],
   "longTasks": [
-    {
-      "id": "lt_1796047810477",
-      "title": "清華中文筆試特訓",
-      "category": "學術",
-      "deadline": "2027-01-16",
-      "completed": false,
-      "subtasks": [
-        {
-          "id": "st_1796127615022_0",
-          "title": "先秦、秦漢、魏晉南北朝文學",
-          "done": false
-        },
-        {
-          "id": "st_1796127624231_1",
-          "title": "唐宋、元明清文學",
-          "done": false
-        },
-        {
-          "id": "st_1796127011425_2",
-          "title": "中國現代文學",
-          "done": false
-        },
-        {
-          "id": "st_1796195540686_3_kqa",
-          "title": "中國當代文學",
-          "done": false
-        }
-      ]
-    },
     {
       "id": "lt_1796048848053",
       "title": "清華英文筆試特訓",
@@ -115,8 +86,6 @@
         "hours": 2,
         "done": false,
         "hoursCounted": true,
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796195345942_v9at"
       }
@@ -131,8 +100,6 @@
         "hours": 2,
         "done": false,
         "hoursCounted": true,
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796195345942_v9at"
       },
@@ -145,8 +112,6 @@
         "hours": 1,
         "done": false,
         "hoursCounted": true,
-        "longTermId": "lt_1796047810477",
-        "subtaskId": "st_1796195540686_3_kqa",
         "originDate": "2026-12-02",
         "originTaskId": "dt_1796195548165_gr4j"
       }
