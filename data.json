@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796205470386,
+  "updatedAt": 1796205472250,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -44,22 +44,6 @@
       "id": "lt_1796048848053",
       "title": "清華英文筆試特訓",
       "category": "學術",
-      "deadline": "2027-01-16",
-      "completed": false,
-      "subtasks": []
-    },
-    {
-      "id": "lt_1796048870668",
-      "title": "清華數學筆試特訓",
-      "category": "學術",
-      "deadline": "2027-01-16",
-      "completed": false,
-      "subtasks": []
-    },
-    {
-      "id": "lt_1796048887187",
-      "title": "清華面試特訓",
-      "category": "其他",
       "deadline": "2027-01-16",
       "completed": false,
       "subtasks": []
