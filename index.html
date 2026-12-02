@@ -935,8 +935,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 視窗底部按鈕列：已正確包覆在卡片容器內部下方 -->
       <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80">
         <button type="button" onclick="closeModal('daily-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">取消</button>
         <button type="button" onclick="saveDailyTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm shadow-crimson-600/20 transition">儲存任務</button>
@@ -2860,7 +2858,7 @@
         title: lt.title,
         category: lt.category,
         priority: 'high',
-        timeSlot: '待安排',
+        timeSlot: '',
         hours: 1.0,
         done: false,
         hoursCounted: true,
@@ -2888,7 +2886,7 @@
         title: st.title,
         category: lt.category,
         priority: 'high',
-        timeSlot: '待安排',
+        timeSlot: '',
         hours: 1.0,
         done: false,
         hoursCounted: true,
@@ -3045,17 +3043,14 @@
               if (dt.longTermId !== id) return;
 
               if (dt.subtaskId && removedSubIds.has(dt.subtaskId)) {
-                // 子任務已被刪除：解除此當日任務的長期任務關聯，保留當日任務本身
                 delete dt.longTermId;
                 delete dt.subtaskId;
               } else {
                 const { rootDate, rootId } = resolveRootOrigin(dt, dateKey);
                 syncedLineageRoots.add(`${rootDate}::${rootId}`);
 
-                // 同步科目分類變更
                 dt.category = category;
 
-                // 若對應子任務名稱已更改，同步更新當日任務標題
                 if (dt.subtaskId && renamedSubMap.has(dt.subtaskId)) {
                   const { oldTitle, newTitle } = renamedSubMap.get(dt.subtaskId);
                   const prefixMatch = String(dt.title || '').match(/^(\[[^\]]+\]\s*)/);
@@ -3065,7 +3060,6 @@
                     dt.title = newTitle;
                   }
                 } else if (!dt.subtaskId && oldLt.title !== title) {
-                  // 獨立長期任務本身改名時同步更新標題
                   dt.title = title;
                 }
               }
@@ -3124,7 +3118,6 @@
     window.deleteLongTask = function(id) {
       appState.longTasks = appState.longTasks.filter(t => t.id !== id);
 
-      // 刪除整項長期任務時，將所有關聯的當日任務轉為「無長期任務」獨立任務
       Object.values(appState.dailyPlans || {}).forEach(dayList => {
         if (!Array.isArray(dayList)) return;
         dayList.forEach(dt => {
@@ -3448,7 +3441,7 @@
           }
           targetTask = list[idx];
 
-          // 1. 同步更新過去、今日與未來所有日期中同溯源鏈或同長期任務關聯的任務名稱與分類
+          // 1. 同步更新過去、今日與未來所有日期中同溯源鏈或同長期任務關聯的任務內容（包含名稱、分類、優先級、時段與時長）
           Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
             if (!Array.isArray(dayList)) return;
             dayList.forEach(item => {
@@ -3463,6 +3456,9 @@
               if (isSameLineage || isSameLtLink) {
                 item.title = title;
                 item.category = category;
+                item.priority = priority;
+                item.timeSlot = timeSlot;
+                item.hours = hours;
                 if (modalUnlinkRequested) {
                   delete item.longTermId;
                   delete item.subtaskId;
