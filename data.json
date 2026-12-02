@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796227517911,
+  "updatedAt": 1796227667889,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -78,7 +78,7 @@
       "subtasks": [
         {
           "id": "st_1796217352846_r9bk",
-          "title": "特殊數列求和",
+          "title": "特殊數列",
           "done": true
         },
         {
@@ -151,7 +151,7 @@
       },
       {
         "id": "dt_1796217352846",
-        "title": "特殊數列求和",
+        "title": "特殊數列",
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
