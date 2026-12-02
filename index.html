@@ -793,20 +793,35 @@
     </div>
   </div>
 
-  <!-- 4. 新增/編輯長期任務視窗（支援無截止日期與無子任務） -->
-  <div id="longtask-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="longtask-modal-title" class="font-bold text-lg">長期任務與子里程碑</h3>
-        <button onclick="closeModal('longtask-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+  <!-- 4. 新增/編輯長期任務視窗（固定頭尾 + 結構化獨立子任務列表編輯器） -->
+  <div id="longtask-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-lg w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      <!-- 固定頂部標題列 -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center text-crimson-500">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+          </div>
+          <div>
+            <h3 id="longtask-modal-title" class="font-bold text-base sm:text-lg leading-tight">長期任務與子里程碑</h3>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">設定主目標並逐項管理階段子任務（已完成自動沉底）</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('longtask-modal')" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-obsidian-800 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <input type="hidden" id="lt-edit-id" />
-      <div class="space-y-3">
+
+      <!-- 可捲動表單內容主體區 -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="lt-edit-id" />
+
         <div>
           <label class="block text-xs font-semibold mb-1">長期任務名稱</label>
-          <input type="text" id="lt-title-input" placeholder="例如：讀完這本英文短篇小說集" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+          <input type="text" id="lt-title-input" placeholder="例如：讀完這本英文短篇小說集" class="w-full px-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-semibold">科目分類</label>
@@ -827,14 +842,37 @@
             <input type="date" id="ltModalDeadline" class="w-full px-3 py-2 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">階段子任務（選填，每行一項；留空則建立獨立長期任務）</label>
-          <textarea id="lt-subtasks-input" rows="4" placeholder="若需拆解階段請每行輸入一項（留空則不建立子任務）：&#10;第 1-3 章 精讀與生詞整理&#10;第 4-6 章 閱讀與佳句摘錄" class="w-full p-3 rounded-xl text-sm bg-zinc-50 dark:bg-obsidian-850 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none"></textarea>
+
+        <!-- 結構化階段子任務編輯區 -->
+        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-zinc-700 dark:text-zinc-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-list-ol text-crimson-500"></i>
+              <span>階段子任務管理（選填）</span>
+            </label>
+            <span id="lt-subtask-count-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-200/80 dark:bg-obsidian-800 text-zinc-600 dark:text-zinc-400">共 0 項</span>
+          </div>
+
+          <!-- 新增單項子任務輸入列 -->
+          <div class="flex items-center gap-2">
+            <input type="text" id="lt-new-subtask-input" onkeydown="handleNewSubtaskKeydown(event)" placeholder="輸入子任務名稱，按 Enter 或點擊加入..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none" />
+            <button type="button" onclick="addModalSubtaskItem()" class="px-3 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shrink-0 transition flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i>
+              <span>加入子任務</span>
+            </button>
+          </div>
+
+          <!-- 獨立子任務卡片列表 -->
+          <div id="lt-subtasks-editor-list" class="space-y-2 max-h-[240px] overflow-y-auto pr-1">
+            <!-- 動態渲染可獨立編輯、勾選、同組上下排序與刪除的子任務項目 -->
+          </div>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('longtask-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800">取消</button>
-        <button onclick="saveLongTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white">儲存長期任務</button>
+
+      <!-- 固定底部操作按鈕列 -->
+      <div class="flex justify-end gap-2 px-5 sm:px-6 py-3.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-obsidian-950/60 shrink-0">
+        <button type="button" onclick="closeModal('longtask-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 dark:bg-obsidian-800 hover:bg-zinc-300 dark:hover:bg-obsidian-700 transition">取消</button>
+        <button type="button" onclick="saveLongTask()" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-700 text-white shadow-sm transition">儲存長期任務</button>
       </div>
     </div>
   </div>
@@ -1167,6 +1205,10 @@
 
     // 全局確認刪除回呼狀態
     let pendingConfirmDeleteCallback = null;
+
+    // 長期任務編輯視窗內的結構化子任務草稿狀態
+    let modalSubtaskDrafts = [];
+    let modalOriginalSubtaskIds = new Set();
 
     // ==================== 基礎工具函數 ====================
     function getTodayStr(offsetDays = 0) {
@@ -3131,13 +3173,132 @@
       }
     };
 
+    // 確保編輯長期任務時：未完成子任務在上，已完成子任務自動排列在最底部
+    function sortModalSubtaskDrafts() {
+      const unfinished = modalSubtaskDrafts.filter(st => !st.done);
+      const finished = modalSubtaskDrafts.filter(st => Boolean(st.done));
+      modalSubtaskDrafts = [...unfinished, ...finished];
+    }
+
+    function renderModalSubtasksEditor() {
+      sortModalSubtaskDrafts();
+      const listEl = document.getElementById('lt-subtasks-editor-list');
+      const countBadge = document.getElementById('lt-subtask-count-badge');
+      if (!listEl) return;
+
+      if (countBadge) {
+        countBadge.textContent = `共 ${modalSubtaskDrafts.length} 項`;
+      }
+
+      if (!modalSubtaskDrafts.length) {
+        listEl.innerHTML = `<div class="py-4 text-center text-[11px] text-zinc-400 border border-dashed border-zinc-300 dark:border-zinc-700 rounded-xl">尚未加入階段子任務（若留空則建立獨立長期任務）</div>`;
+        return;
+      }
+
+      listEl.innerHTML = modalSubtaskDrafts.map((st, idx) => {
+        const prevSameGroup = idx > 0 && Boolean(modalSubtaskDrafts[idx - 1].done) === Boolean(st.done);
+        const nextSameGroup = idx < modalSubtaskDrafts.length - 1 && Boolean(modalSubtaskDrafts[idx + 1].done) === Boolean(st.done);
+
+        return `
+          <div class="p-2 rounded-xl bg-white dark:bg-obsidian-900 border ${st.done ? 'border-emerald-500/30 opacity-80' : 'border-zinc-200 dark:border-zinc-700/80'} flex items-center gap-2 transition">
+            <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleModalSubtaskDraft(${idx})" class="w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" title="標記此子任務完成狀態（已完成將自動移至最底）" />
+            <span class="text-[10px] font-mono text-zinc-400 w-4 text-center shrink-0">${idx + 1}.</span>
+            <input type="text" value="${escapeHTML(st.title)}" oninput="updateModalSubtaskDraftTitle(${idx}, this.value)" placeholder="輸入子任務名稱..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-700 focus:border-crimson-500 focus:outline-none ${st.done ? 'line-through text-zinc-400' : ''}" />
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" onclick="moveModalSubtaskDraft(${idx}, -1)" ${!prevSameGroup ? 'disabled' : ''} class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition" title="上移">
+                <i class="fa-solid fa-arrow-up text-[10px]"></i>
+              </button>
+              <button type="button" onclick="moveModalSubtaskDraft(${idx}, 1)" ${!nextSameGroup ? 'disabled' : ''} class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition" title="下移">
+                <i class="fa-solid fa-arrow-down text-[10px]"></i>
+              </button>
+              <button type="button" onclick="removeModalSubtaskDraft(${idx})" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition" title="刪除此子任務">
+                <i class="fa-solid fa-trash text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.handleNewSubtaskKeydown = function(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        addModalSubtaskItem();
+      }
+    };
+
+    window.addModalSubtaskItem = function() {
+      const input = document.getElementById('lt-new-subtask-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
+        showToast('請先輸入子任務名稱', 'error');
+        input.focus();
+        return;
+      }
+      modalSubtaskDrafts.push({
+        id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title: text,
+        done: false,
+        isNew: true
+      });
+      input.value = '';
+      renderModalSubtasksEditor();
+      input.focus();
+    };
+
+    window.updateModalSubtaskDraftTitle = function(idx, val) {
+      if (modalSubtaskDrafts[idx]) {
+        modalSubtaskDrafts[idx].title = val;
+      }
+    };
+
+    window.toggleModalSubtaskDraft = function(idx) {
+      if (modalSubtaskDrafts[idx]) {
+        modalSubtaskDrafts[idx].done = !Boolean(modalSubtaskDrafts[idx].done);
+        renderModalSubtasksEditor();
+      }
+    };
+
+    window.moveModalSubtaskDraft = function(idx, dir) {
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= modalSubtaskDrafts.length) return;
+      if (Boolean(modalSubtaskDrafts[idx].done) !== Boolean(modalSubtaskDrafts[targetIdx].done)) return;
+      const temp = modalSubtaskDrafts[idx];
+      modalSubtaskDrafts[idx] = modalSubtaskDrafts[targetIdx];
+      modalSubtaskDrafts[targetIdx] = temp;
+      renderModalSubtasksEditor();
+    };
+
+    window.removeModalSubtaskDraft = function(idx) {
+      const target = modalSubtaskDrafts[idx];
+      if (!target) return;
+
+      if (!target.isNew && modalOriginalSubtaskIds.has(target.id)) {
+        requestConfirmDelete({
+          title: '確認刪除此階段子任務？',
+          itemName: target.title || '未命名子任務',
+          description: '刪除並儲存長期任務後，此子任務將被永久移除，且已排入每日清單的關聯任務將自動解除長期任務綁定。',
+          onConfirm: () => {
+            modalSubtaskDrafts.splice(idx, 1);
+            renderModalSubtasksEditor();
+          }
+        });
+      } else {
+        modalSubtaskDrafts.splice(idx, 1);
+        renderModalSubtasksEditor();
+      }
+    };
+
     window.openLongTaskModal = function(id = null) {
       const modalTitle = document.getElementById('longtask-modal-title');
       const idInput = document.getElementById('lt-edit-id');
       const titleInput = document.getElementById('lt-title-input');
       const deadlineInput = document.getElementById('ltModalDeadline');
       const noDeadlineCb = document.getElementById('ltModalNoDeadline');
-      const subInput = document.getElementById('lt-subtasks-input');
+      const newSubInput = document.getElementById('lt-new-subtask-input');
+
+      if (newSubInput) newSubInput.value = '';
 
       if (id) {
         const lt = appState.longTasks.find(t => t.id === id);
@@ -3156,7 +3317,14 @@
           deadlineInput.value = '';
           deadlineInput.disabled = true;
         }
-        subInput.value = (lt.subtasks || []).map(s => s.title).join('\n');
+        const rawSubs = Array.isArray(lt.subtasks) ? lt.subtasks : [];
+        modalOriginalSubtaskIds = new Set(rawSubs.map(s => s.id));
+        modalSubtaskDrafts = rawSubs.map(s => ({
+          id: s.id,
+          title: s.title,
+          done: Boolean(s.done),
+          isNew: false
+        }));
       } else {
         modalTitle.textContent = '新增長期任務';
         idInput.value = '';
@@ -3165,8 +3333,11 @@
         noDeadlineCb.checked = true;
         deadlineInput.value = '';
         deadlineInput.disabled = true;
-        subInput.value = '';
+        modalOriginalSubtaskIds = new Set();
+        modalSubtaskDrafts = [];
       }
+
+      renderModalSubtasksEditor();
       openModal('longtask-modal');
     };
 
@@ -3177,36 +3348,42 @@
       const noDeadline = document.getElementById('ltModalNoDeadline').checked;
       const rawDeadline = document.getElementById('ltModalDeadline').value.trim();
       const deadline = noDeadline || !rawDeadline ? '' : rawDeadline;
-      const lines = document.getElementById('lt-subtasks-input').value
-        .split('\n')
-        .map(l => l.trim())
-        .filter(Boolean);
+
+      // 若輸入框尚有未按加入的文字，自動併入子任務清單
+      const pendingNewInput = document.getElementById('lt-new-subtask-input');
+      if (pendingNewInput && pendingNewInput.value.trim()) {
+        modalSubtaskDrafts.push({
+          id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: pendingNewInput.value.trim(),
+          done: false,
+          isNew: true
+        });
+        pendingNewInput.value = '';
+      }
 
       if (!title) {
         showToast('請輸入長期任務名稱', 'error');
         return;
       }
 
+      const emptyDraftIdx = modalSubtaskDrafts.findIndex(s => !String(s.title || '').trim());
+      if (emptyDraftIdx !== -1) {
+        showToast(`第 ${emptyDraftIdx + 1} 項子任務名稱不可為空`, 'error');
+        return;
+      }
+
+      sortModalSubtaskDrafts();
+      const cleanedSubtasks = modalSubtaskDrafts.map(s => ({
+        id: s.id,
+        title: String(s.title).trim(),
+        done: Boolean(s.done)
+      }));
+
       if (id) {
         const idx = appState.longTasks.findIndex(t => t.id === id);
         if (idx !== -1) {
           const oldSubs = appState.longTasks[idx].subtasks || [];
-          const usedOldSubIds = new Set();
-
-          const newSubs = lines.map((line, i) => {
-            const exactMatch = oldSubs.find(o => o.title === line && !usedOldSubIds.has(o.id));
-            if (exactMatch) {
-              usedOldSubIds.add(exactMatch.id);
-              return exactMatch;
-            }
-            if (i < oldSubs.length && !usedOldSubIds.has(oldSubs[i].id) && !lines.includes(oldSubs[i].title)) {
-              usedOldSubIds.add(oldSubs[i].id);
-              return { ...oldSubs[i], title: line };
-            }
-            return { id: 'st_' + Date.now() + '_' + i, title: line, done: false };
-          });
-
-          const survivingSubMap = new Map(newSubs.map(s => [s.id, s]));
+          const survivingSubMap = new Map(cleanedSubtasks.map(s => [s.id, s]));
           const removedSubs = oldSubs.filter(o => !survivingSubMap.has(o.id));
 
           const applyLongTaskChanges = () => {
@@ -3221,6 +3398,13 @@
                     if (updatedSub) {
                       dt.title = updatedSub.title;
                       dt.category = category;
+                      dt.done = Boolean(updatedSub.done);
+                      if (dt.done) {
+                        if (dt.hoursCounted === undefined) dt.hoursCounted = (dateKey === selectedDate);
+                      } else {
+                        dt.hoursCounted = true;
+                        delete dt.completedOnDate;
+                      }
                       const r = resolveRootOrigin(dt, dateKey);
                       affectedRoots.add(`${r.rootDate}::${r.rootId}`);
                     } else {
@@ -3256,8 +3440,8 @@
               title,
               category,
               deadline,
-              subtasks: newSubs,
-              completed: newSubs.length > 0 ? newSubs.every(s => s.done) : Boolean(appState.longTasks[idx].completed)
+              subtasks: cleanedSubtasks,
+              completed: cleanedSubtasks.length > 0 ? cleanedSubtasks.every(s => s.done) : Boolean(appState.longTasks[idx].completed)
             };
 
             persistState();
@@ -3282,12 +3466,14 @@
           return;
         }
       } else {
-        const subtasks = lines.map((line, i) => ({
-          id: 'st_' + Date.now() + '_' + i,
-          title: line,
-          done: false
-        }));
-        appState.longTasks.push({ id: 'lt_' + Date.now(), title, category, deadline, completed: false, subtasks });
+        appState.longTasks.push({
+          id: 'lt_' + Date.now(),
+          title,
+          category,
+          deadline,
+          completed: cleanedSubtasks.length > 0 ? cleanedSubtasks.every(s => s.done) : false,
+          subtasks: cleanedSubtasks
+        });
       }
 
       persistState();
