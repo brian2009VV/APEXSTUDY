@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228804616,
+  "updatedAt": 1796228807907,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -107,7 +107,7 @@
         },
         {
           "id": "st_1796228085177_1",
-          "title": "七選五2篇",
+          "title": "七選五",
           "done": false
         }
       ]
@@ -230,7 +230,7 @@
       },
       {
         "id": "dt_1796228472002_c3bo",
-        "title": "七選五2篇",
+        "title": "七選五",
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
