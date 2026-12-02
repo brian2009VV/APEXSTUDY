@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796206516769,
+  "updatedAt": 1796216525697,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -112,7 +112,7 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 2,
+        "hours": 3,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-01",
@@ -128,7 +128,7 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 2,
+        "hours": 3,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-01",
