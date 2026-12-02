@@ -2803,6 +2803,27 @@
       }
     }
 
+    // 全日期唯一排程檢索：檢查長期任務或特定子任務是否已在任何日期排入過
+    function findScheduledDailyRecord(ltId, stId = null) {
+      if (!ltId || !appState.dailyPlans) return null;
+      const sortedDates = Object.keys(appState.dailyPlans).sort();
+      for (const dateKey of sortedDates) {
+        const dayList = appState.dailyPlans[dateKey];
+        if (!Array.isArray(dayList)) continue;
+        const found = dayList.find(
+          dt => dt.longTermId === ltId && (dt.subtaskId || null) === (stId || null)
+        );
+        if (found) {
+          return { date: dateKey, task: found };
+        }
+      }
+      return null;
+    }
+
+    window.notifyLockedLongTermSchedule = function(scheduledDate) {
+      showToast(`此任務已於 ${scheduledDate} 排入過，為避免重複計算，請使用當日任務上方的「複製以往未完成」作為補任務加入`, 'info');
+    };
+
     function renderLongTasks() {
       const container = document.getElementById('longterm-tasks-list');
       const filtered = longTaskFilter === 'ALL'
@@ -2830,6 +2851,23 @@
         const isWholeLtAddedToday = total === 0 && activeDayTasks.some(
           dt => dt.longTermId === lt.id && !dt.subtaskId
         );
+        const wholeLtOtherRecord = total === 0 && !isWholeLtAddedToday
+          ? findScheduledDailyRecord(lt.id, null)
+          : null;
+
+        let wholeLtActionHtml = '';
+        if (total === 0) {
+          if (isWholeLtAddedToday) {
+            wholeLtActionHtml = `<button onclick="removeLongTaskFromToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-purple-500/15 hover:bg-red-600/15 text-purple-600 dark:text-purple-400 hover:text-red-500 border border-purple-500/30 hover:border-red-500/30 text-[10px] font-bold transition shrink-0 flex items-center gap-1" title="已加入至 ${selectedDate} 當日任務（點擊從當日移除）"><i class="fa-solid fa-calendar-check text-[9px]"></i><span>已排入當日</span></button>`;
+          } else if (!isLtCompleted) {
+            if (wholeLtOtherRecord) {
+              const shortOtherDate = wholeLtOtherRecord.date.slice(5);
+              wholeLtActionHtml = `<button type="button" onclick="notifyLockedLongTermSchedule('${wholeLtOtherRecord.date}')" class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-bold shrink-0 flex items-center gap-1 cursor-not-allowed opacity-90" title="已於 ${wholeLtOtherRecord.date} 排入過，請使用當日任務上方的「複製以往未完成」補做"><i class="fa-solid fa-lock text-[9px]"></i><span>已於 ${shortOtherDate} 排入（請用補任務）</span></button>`;
+            } else {
+              wholeLtActionHtml = `<button onclick="pushLongTaskToToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition shrink-0" title="將此長期任務排入選定日期的學習清單">+ 排入當日</button>`;
+            }
+          }
+        }
 
         let deadlineBadgeHtml = '';
         const cleanDeadline = lt.deadline ? String(lt.deadline).trim() : '';
@@ -2866,13 +2904,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                ${total === 0 ? (
-                  isWholeLtAddedToday
-                    ? `<button onclick="removeLongTaskFromToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-purple-500/15 hover:bg-red-600/15 text-purple-600 dark:text-purple-400 hover:text-red-500 border border-purple-500/30 hover:border-red-500/30 text-[10px] font-bold transition shrink-0 flex items-center gap-1" title="已加入至 ${selectedDate} 當日任務（點擊從當日移除）"><i class="fa-solid fa-calendar-check text-[9px]"></i><span>已排入當日</span></button>`
-                    : (!isLtCompleted
-                        ? `<button onclick="pushLongTaskToToday('${lt.id}')" class="px-2 py-1 rounded-lg bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold transition shrink-0" title="將此長期任務排入選定日期的學習清單">+ 排入當日</button>`
-                        : '')
-                ) : ''}
+                ${wholeLtActionHtml}
                 <button onclick="openLongTaskModal('${lt.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-crimson-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
                 <button onclick="deleteLongTask('${lt.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-zinc-200 dark:hover:bg-obsidian-800" title="刪除"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
@@ -2894,6 +2926,10 @@
                   const isAddedToday = activeDayTasks.some(
                     dt => dt.longTermId === lt.id && dt.subtaskId === st.id
                   );
+                  const otherScheduledRecord = !isAddedToday
+                    ? findScheduledDailyRecord(lt.id, st.id)
+                    : null;
+
                   let subActionHtml = '';
                   if (isAddedToday) {
                     subActionHtml = `
@@ -2903,14 +2939,24 @@
                       </button>
                     `;
                   } else if (!st.done) {
-                    subActionHtml = `
-                      <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入選定日期的學習任務">
-                        + 排入當日
-                      </button>
-                    `;
+                    if (otherScheduledRecord) {
+                      const shortDate = otherScheduledRecord.date.slice(5);
+                      subActionHtml = `
+                        <button type="button" onclick="notifyLockedLongTermSchedule('${otherScheduledRecord.date}')" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-bold shrink-0 flex items-center gap-1 cursor-not-allowed opacity-90" title="已於 ${otherScheduledRecord.date} 排入過，請使用當日任務上方的「複製以往未完成」補做">
+                          <i class="fa-solid fa-lock text-[9px]"></i>
+                          <span>已於 ${shortDate} 排入（請用補任務）</span>
+                        </button>
+                      `;
+                    } else {
+                      subActionHtml = `
+                        <button onclick="pushSubtaskToToday('${lt.id}', '${st.id}')" class="px-2 py-0.5 rounded bg-crimson-600/15 hover:bg-crimson-600 text-crimson-600 dark:text-crimson-400 hover:text-white text-[10px] font-bold shrink-0 transition" title="排入選定日期的學習任務">
+                          + 排入當日
+                        </button>
+                      `;
+                    }
                   }
                   return `
-                    <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg ${isAddedToday ? 'bg-purple-500/5 border border-purple-500/20' : 'hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80'} transition group">
+                    <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg ${isAddedToday ? 'bg-purple-500/5 border border-purple-500/20' : otherScheduledRecord && !st.done ? 'bg-amber-500/5 border border-amber-500/15' : 'hover:bg-zinc-200/60 dark:hover:bg-obsidian-800/80'} transition group">
                       <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
                         <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleLongSubtask('${lt.id}', '${st.id}')" class="w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0" />
                         <span class="truncate ${st.done ? 'line-through text-zinc-400' : ''}">${escapeHTML(st.title)}</span>
@@ -2988,6 +3034,16 @@
       const lt = appState.longTasks.find(t => t.id === ltId);
       if (!lt) return;
 
+      const existingRecord = findScheduledDailyRecord(lt.id, null);
+      if (existingRecord) {
+        if (existingRecord.date === selectedDate) {
+          showToast(`此長期任務已加入至 ${selectedDate} 的當日清單中`, 'info');
+        } else {
+          notifyLockedLongTermSchedule(existingRecord.date);
+        }
+        return;
+      }
+
       if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
       const newId = 'dt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       appState.dailyPlans[selectedDate].push({
@@ -3016,6 +3072,16 @@
       if (!lt || !Array.isArray(lt.subtasks)) return;
       const st = lt.subtasks.find(s => s.id === stId);
       if (!st) return;
+
+      const existingRecord = findScheduledDailyRecord(lt.id, st.id);
+      if (existingRecord) {
+        if (existingRecord.date === selectedDate) {
+          showToast(`此子任務已加入至 ${selectedDate} 的當日清單中`, 'info');
+        } else {
+          notifyLockedLongTermSchedule(existingRecord.date);
+        }
+        return;
+      }
 
       if (!appState.dailyPlans[selectedDate]) appState.dailyPlans[selectedDate] = [];
       const newId = 'dt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
@@ -3951,32 +4017,44 @@
             const alreadyInToday = activeDayTasks.some(
               dt => dt.longTermId === lt.id && dt.subtaskId === st.id
             );
+            const otherRecord = !alreadyInToday ? findScheduledDailyRecord(lt.id, st.id) : null;
+            let actionHtml = '';
+            if (alreadyInToday) {
+              actionHtml = `<span class="px-2.5 py-1 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-check text-[10px]"></i>已加入當日</span>`;
+            } else if (otherRecord) {
+              actionHtml = `<span class="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1" title="已於 ${otherRecord.date} 排入，請用「複製以往未完成」補做"><i class="fa-solid fa-lock text-[10px]"></i>已於 ${otherRecord.date.slice(5)} 排入 · 需用補任務</span>`;
+            } else {
+              actionHtml = `<button onclick="pushSubtaskToToday('${lt.id}', '${st.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">匯入</button>`;
+            }
             return `
-              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${alreadyInToday ? 'border-purple-500/40' : 'border-zinc-200 dark:border-zinc-800'} flex items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${alreadyInToday ? 'border-purple-500/40' : otherRecord ? 'border-amber-500/30' : 'border-zinc-200 dark:border-zinc-800'} flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · ${escapeHTML(lt.title)}</div>
                   <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(st.title)}</div>
                 </div>
-                ${alreadyInToday
-                  ? `<span class="px-2.5 py-1 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-check text-[10px]"></i>已加入當日</span>`
-                  : `<button onclick="pushSubtaskToToday('${lt.id}', '${st.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">匯入</button>`
-                }
+                ${actionHtml}
               </div>
             `;
           } else {
             const alreadyInToday = activeDayTasks.some(
               dt => dt.longTermId === lt.id && !dt.subtaskId
             );
+            const otherRecord = !alreadyInToday ? findScheduledDailyRecord(lt.id, null) : null;
+            let actionHtml = '';
+            if (alreadyInToday) {
+              actionHtml = `<span class="px-2.5 py-1 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-check text-[10px]"></i>已加入當日</span>`;
+            } else if (otherRecord) {
+              actionHtml = `<span class="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1" title="已於 ${otherRecord.date} 排入，請用「複製以往未完成」補做"><i class="fa-solid fa-lock text-[10px]"></i>已於 ${otherRecord.date.slice(5)} 排入 · 需用補任務</span>`;
+            } else {
+              actionHtml = `<button onclick="pushLongTaskToToday('${lt.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">匯入</button>`;
+            }
             return `
-              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${alreadyInToday ? 'border-purple-500/40' : 'border-zinc-200 dark:border-zinc-800'} flex items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border ${alreadyInToday ? 'border-purple-500/40' : otherRecord ? 'border-amber-500/30' : 'border-zinc-200 dark:border-zinc-800'} flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[10px] font-bold text-crimson-500">${escapeHTML(lt.category)} · 獨立長期任務</div>
                   <div class="text-xs font-semibold truncate mt-0.5">${escapeHTML(lt.title)}</div>
                 </div>
-                ${alreadyInToday
-                  ? `<span class="px-2.5 py-1 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-check text-[10px]"></i>已加入當日</span>`
-                  : `<button onclick="pushLongTaskToToday('${lt.id}'); closeModal('import-lt-modal');" class="px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold shrink-0">匯入</button>`
-                }
+                ${actionHtml}
               </div>
             `;
           }
