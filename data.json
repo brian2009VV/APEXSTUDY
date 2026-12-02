@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796227762579,
+  "updatedAt": 1796227764925,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -183,6 +183,20 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s"
+      },
+      {
+        "id": "dt_1796227764925_n7qm",
+        "title": "2018年港澳台聯考",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796205762387",
+        "subtaskId": "st_1796227517911_1",
+        "originDate": "2026-12-03",
+        "originTaskId": "dt_1796227764925_n7qm"
       }
     ],
     "2026-12-04": [],
