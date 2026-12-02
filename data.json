@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796206469387,
+  "updatedAt": 1796206475263,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -61,6 +61,11 @@
           "id": "st_1796206442633_3",
           "title": "中國當代文學",
           "done": false
+        },
+        {
+          "id": "st_1796206475263_5843",
+          "title": "先秦、秦漢、魏晉南北朝文學",
+          "done": false
         }
       ]
     },
@@ -111,7 +116,9 @@
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796205866678_xmkj"
+        "originTaskId": "dt_1796205866678_xmkj",
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796206475263_5843"
       }
     ],
     "2026-12-02": [
@@ -125,7 +132,9 @@
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796205866678_xmkj"
+        "originTaskId": "dt_1796205866678_xmkj",
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796206475263_5843"
       }
     ],
     "2026-11-28": [],
