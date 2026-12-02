@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796195552547,
+  "updatedAt": 1796205384746,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -91,18 +91,6 @@
       }
     ],
     "2026-12-02": [
-      {
-        "id": "dt_cp_1796195358322_0_0",
-        "title": "先秦、秦漢、魏晉南北朝文學",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 2,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195345942_v9at"
-      },
       {
         "id": "dt_1796195548165_gr4j",
         "title": "中國當代文學",
