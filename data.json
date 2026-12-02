@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796217246582,
+  "updatedAt": 1796217352846,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -75,7 +75,13 @@
       "category": "學術",
       "deadline": "2027-01-16",
       "completed": false,
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "st_1796217352846_r9bk",
+          "title": "特殊數列求和",
+          "done": false
+        }
+      ]
     },
     {
       "id": "lt_1796206133546",
@@ -137,6 +143,20 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206475263_5843",
         "completedOnDate": "2026-12-02"
+      },
+      {
+        "id": "dt_1796217352846",
+        "title": "特殊數列求和",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1.5,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-02",
+        "originTaskId": "dt_1796217352846",
+        "longTermId": "lt_1796205762387",
+        "subtaskId": "st_1796217352846_r9bk"
       }
     ],
     "2026-11-28": [],
