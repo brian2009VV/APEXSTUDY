@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796205727990,
+  "updatedAt": 1796205762387,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -53,6 +53,14 @@
           "done": false
         }
       ]
+    },
+    {
+      "id": "lt_1796205762387",
+      "title": "清華數學筆試特訓",
+      "category": "學術",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": []
     }
   ],
   "dailyPlans": {
