@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796195397687,
+  "updatedAt": 1796195400287,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -50,7 +50,7 @@
         {
           "id": "st_1796127615022_0",
           "title": "先秦、秦漢、魏晉南北朝文",
-          "done": true
+          "done": false
         },
         {
           "id": "st_1796127624231_1",
@@ -113,13 +113,12 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195345942_v9at",
-        "completedOnDate": "2026-12-01"
+        "originTaskId": "dt_1796195345942_v9at"
       },
       {
         "id": "dt_1796195390671_320n",
@@ -128,13 +127,12 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195390671_320n",
-        "completedOnDate": "2026-12-01"
+        "originTaskId": "dt_1796195390671_320n"
       }
     ],
     "2026-12-02": [
@@ -145,13 +143,12 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796047810477",
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
-        "originTaskId": "dt_1796195345942_v9at",
-        "completedOnDate": "2026-12-01"
+        "originTaskId": "dt_1796195345942_v9at"
       }
     ],
     "2026-11-28": [],
