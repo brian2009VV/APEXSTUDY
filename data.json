@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796227938496,
+  "updatedAt": 1796227943421,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -93,12 +93,12 @@
       "title": "清華英文筆試特訓",
       "category": "學術",
       "deadline": "2027-01-16",
-      "completed": true,
+      "completed": false,
       "subtasks": [
         {
           "id": "st_1796227935770_0",
           "title": "閱讀理解3篇",
-          "done": true
+          "done": false
         }
       ]
     },
