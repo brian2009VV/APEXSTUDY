@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796205516039,
+  "updatedAt": 1796205518038,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -39,16 +39,7 @@
       "date": "2027-01-16"
     }
   ],
-  "longTasks": [
-    {
-      "id": "lt_1796205516039",
-      "title": "清華中文筆試特訓",
-      "category": "學術",
-      "deadline": "2027-01-16",
-      "completed": false,
-      "subtasks": []
-    }
-  ],
+  "longTasks": [],
   "dailyPlans": {
     "2026-11-30": [],
     "2026-11-29": [],
