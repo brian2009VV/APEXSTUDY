@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796193389112,
+  "updatedAt": 1796193400162,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -135,6 +135,20 @@
         "subtaskId": "st_1796127615022_0",
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796127721281_l0me"
+      },
+      {
+        "id": "dt_1796193400161_7uhr",
+        "title": "唐宋、元明清文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "待安排",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796127624231_1",
+        "originDate": "2026-12-02",
+        "originTaskId": "dt_1796193400161_7uhr"
       }
     ],
     "2026-11-28": [],
