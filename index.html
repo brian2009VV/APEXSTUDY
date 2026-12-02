@@ -2851,7 +2851,9 @@
       const todayMidnight = new Date(getTodayStr() + 'T00:00:00');
 
       container.innerHTML = sortedFiltered.map(lt => {
-        const subtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
+        const rawSubtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
+        // 未完成的子任務排在上方（保留原建立順序），已完成的子任務排在最底部
+        const subtasks = [...rawSubtasks].sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)));
         const total = subtasks.length;
         const doneCount = subtasks.filter(s => s.done).length;
         const isLtCompleted = total > 0 ? doneCount === total : Boolean(lt.completed);
