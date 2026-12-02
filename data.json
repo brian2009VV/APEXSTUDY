@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796228412642,
+  "updatedAt": 1796228421940,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -97,7 +97,7 @@
       "subtasks": [
         {
           "id": "st_1796227935770_0",
-          "title": "3篇閱讀理解",
+          "title": "閱讀理解3篇",
           "done": false
         },
         {
@@ -211,7 +211,7 @@
       },
       {
         "id": "dt_1796227944618_u80t",
-        "title": "3篇閱讀理解",
+        "title": "閱讀理解3篇",
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
