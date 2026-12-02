@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796227425222,
+  "updatedAt": 1796227427789,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -74,12 +74,12 @@
       "title": "清華數學筆試特訓",
       "category": "學術",
       "deadline": "2027-01-16",
-      "completed": false,
+      "completed": true,
       "subtasks": [
         {
           "id": "st_1796217352846_r9bk",
           "title": "特殊數列求和",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -151,12 +151,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2026-12-02",
         "originTaskId": "dt_1796217352846",
         "longTermId": "lt_1796205762387",
-        "subtaskId": "st_1796217352846_r9bk"
+        "subtaskId": "st_1796217352846_r9bk",
+        "completedOnDate": "2026-12-02"
       }
     ],
     "2026-11-28": [],
