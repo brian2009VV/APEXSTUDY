@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796294592632,
+  "updatedAt": 1796294714169,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -159,7 +159,7 @@
           "id": "st_1796294553869_k8ge",
           "title": "高考英文詞匯",
           "done": false,
-          "updatedAt": 1796294591219
+          "updatedAt": 1796294712602
         },
         {
           "id": "st_1796294559736_7wy5",
@@ -168,7 +168,7 @@
           "updatedAt": 1796294591219
         }
       ],
-      "updatedAt": 1796294591219
+      "updatedAt": 1796294712602
     },
     {
       "id": "lt_1796206146425",
@@ -290,14 +290,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796294553869_k8ge",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796294575243_q2tr",
-        "updatedAt": 1796294591219
+        "updatedAt": 1796294712602
       }
     ]
   },
