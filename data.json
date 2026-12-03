@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796268794821,
+  "updatedAt": 1796268796503,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -40,14 +40,6 @@
     }
   ],
   "longTasks": [
-    {
-      "id": "lt_1796048887187",
-      "title": "清華面試特訓",
-      "category": "其他",
-      "deadline": "2027-01-16",
-      "completed": false,
-      "subtasks": []
-    },
     {
       "id": "lt_1796049023139",
       "title": "IELTS特訓",
