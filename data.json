@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796294309736,
+  "updatedAt": 1796294566183,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -145,14 +145,29 @@
         {
           "id": "st_1796227935770_0",
           "title": "閱讀理解",
-          "done": false
+          "done": false,
+          "updatedAt": 1796294564630
         },
         {
           "id": "st_1796228085177_1",
           "title": "七選五",
-          "done": false
+          "done": false,
+          "updatedAt": 1796294564630
+        },
+        {
+          "id": "st_1796294553869_k8ge",
+          "title": "高考英文詞匯",
+          "done": false,
+          "updatedAt": 1796294564630
+        },
+        {
+          "id": "st_1796294559736_7wy5",
+          "title": "高考英文詞匯",
+          "done": false,
+          "updatedAt": 1796294564630
         }
-      ]
+      ],
+      "updatedAt": 1796294564630
     },
     {
       "id": "lt_1796206146425",
@@ -265,7 +280,8 @@
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796227935770_0",
         "originDate": "2026-12-03",
-        "originTaskId": "dt_1796227944618_u80t"
+        "originTaskId": "dt_1796227944618_u80t",
+        "updatedAt": 1796294564630
       },
       {
         "id": "dt_1796228472002_c3bo",
@@ -279,7 +295,8 @@
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796228085177_1",
         "originDate": "2026-12-03",
-        "originTaskId": "dt_1796228472002_c3bo"
+        "originTaskId": "dt_1796228472002_c3bo",
+        "updatedAt": 1796294564630
       }
     ]
   },
