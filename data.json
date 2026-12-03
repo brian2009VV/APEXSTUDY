@@ -1,8 +1,9 @@
 {
-  "updatedAt": 1796274683280,
+  "updatedAt": 1796274685521,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
-    "lt_1796048887187": 1796274683138
+    "lt_1796048887187": 1796274683138,
+    "lt_1796048870668": 1796274684288
   },
   "subjects": [
     {
@@ -167,14 +168,6 @@
       "deadline": "2027-01-16",
       "completed": false,
       "subtasks": []
-    },
-    {
-      "id": "lt_1796048870668",
-      "title": "清華數學筆試特訓",
-      "category": "學術",
-      "deadline": "2027-01-16",
-      "completed": false,
-      "subtasks": []
     }
   ],
   "dailyPlans": {
@@ -243,8 +236,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-01",
         "originTaskId": "dt_1796128060367",
-        "longTermId": "lt_1796048870668",
-        "subtaskId": "st_1796128060367_7g7c"
+        "updatedAt": 1796274684288
       }
     ],
     "2026-12-02": [
