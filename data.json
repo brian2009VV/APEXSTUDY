@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796319274972,
+  "updatedAt": 1796319300093,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -350,6 +350,21 @@
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796294575243_q2tr",
         "updatedAt": 1796319273246
+      },
+      {
+        "id": "dt_1796319298476_wr1n",
+        "title": "橢圓",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796205762387",
+        "subtaskId": "st_1796294192535_zxe0",
+        "originDate": "2026-12-04",
+        "originTaskId": "dt_1796319298476_wr1n",
+        "updatedAt": 1796319298476
       }
     ]
   },
