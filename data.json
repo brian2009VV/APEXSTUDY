@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796294036048,
+  "updatedAt": 1796294087926,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -69,7 +69,8 @@
         {
           "id": "st_1796206442633_1",
           "title": "唐宋、元明清文學",
-          "done": false
+          "done": true,
+          "updatedAt": 1796294086324
         },
         {
           "id": "st_1796206442633_2",
@@ -91,7 +92,8 @@
           "title": "先秦、秦漢、魏晉南北朝文學",
           "done": true
         }
-      ]
+      ],
+      "updatedAt": 1796294086324
     },
     {
       "id": "lt_1796205762387",
@@ -210,12 +212,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
-        "originTaskId": "dt_1796227762578_9h6s"
+        "originTaskId": "dt_1796227762578_9h6s",
+        "updatedAt": 1796294086324,
+        "completedOnDate": "2026-12-03"
       },
       {
         "id": "dt_1796227764925_n7qm",
