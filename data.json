@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796274591943,
+  "updatedAt": 1796274594283,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -122,14 +122,6 @@
     },
     {
       "id": "lt_1796206154898",
-      "title": "IELTS特訓",
-      "category": "語言",
-      "deadline": "",
-      "completed": false,
-      "subtasks": []
-    },
-    {
-      "id": "lt_1796049023139",
       "title": "IELTS特訓",
       "category": "語言",
       "deadline": "",
