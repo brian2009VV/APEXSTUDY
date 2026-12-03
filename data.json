@@ -1,44 +1,25 @@
 {
-  "updatedAt": 1796274493057,
-  "deletedIds": {
-    "lt_1796047810477": 1796274453858,
-    "st_1796127615022_0": 1796274453858,
-    "st_1796127624231_1": 1796274453858,
-    "st_1796127011425_2": 1796274453858,
-    "lt_1796048848053": 1796274455470,
-    "lt_1796048870668": 1796274457019,
-    "lt_1796048887187": 1796274458983,
-    "lt_1796049023139": 1796274461416,
-    "dt_1796049514893": 1796274478551,
-    "dt_cp_1796118535442_0_0": 1796274479950,
-    "dt_1796127721281_l0me": 1796274481324,
-    "dt_1796128060367": 1796274483370,
-    "dt_1796049054658": 1796274491656
-  },
+  "updatedAt": 1796274559526,
   "subjects": [
     {
       "id": "sub_1796047331351",
       "name": "學術",
-      "color": "crimson",
-      "updatedAt": 0
+      "color": "crimson"
     },
     {
       "id": "sub_1796047360501",
       "name": "語言",
-      "color": "blue",
-      "updatedAt": 0
+      "color": "blue"
     },
     {
       "id": "sub_1796047536382",
       "name": "運動",
-      "color": "emerald",
-      "updatedAt": 0
+      "color": "emerald"
     },
     {
       "id": "sub_1796047553114",
       "name": "其他",
-      "color": "zinc",
-      "updatedAt": 0
+      "color": "zinc"
     }
   ],
   "goals": [
@@ -146,9 +127,67 @@
       "deadline": "",
       "completed": false,
       "subtasks": []
+    },
+    {
+      "id": "lt_1796047810477",
+      "title": "清華中文筆試特訓",
+      "category": "學術",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": [
+        {
+          "id": "st_1796127615022_0",
+          "title": "先秦、秦漢、魏晉南北朝文學",
+          "done": false
+        },
+        {
+          "id": "st_1796127624231_1",
+          "title": "唐宋、元明清文學",
+          "done": false
+        },
+        {
+          "id": "st_1796127011425_2",
+          "title": "中國現代文學",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "lt_1796048848053",
+      "title": "清華英文筆試特訓",
+      "category": "學術",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": []
+    },
+    {
+      "id": "lt_1796048870668",
+      "title": "清華數學筆試特訓",
+      "category": "學術",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": []
+    },
+    {
+      "id": "lt_1796048887187",
+      "title": "清華面試特訓",
+      "category": "其他",
+      "deadline": "2027-01-16",
+      "completed": false,
+      "subtasks": []
+    },
+    {
+      "id": "lt_1796049023139",
+      "title": "IELTS特訓",
+      "category": "語言",
+      "deadline": "",
+      "completed": false,
+      "subtasks": []
     }
   ],
   "dailyPlans": {
+    "2026-11-30": [],
+    "2026-11-29": [],
     "2026-12-01": [
       {
         "id": "dt_1796205866678_xmkj",
@@ -164,6 +203,58 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206475263_5843",
         "completedOnDate": "2026-12-02"
+      },
+      {
+        "id": "dt_1796049514893",
+        "title": "唐宋、元明清文學史",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1.5,
+        "done": false,
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796049514893",
+        "hoursCounted": true
+      },
+      {
+        "id": "dt_cp_1796118535442_0_0",
+        "title": "先秦、秦漢、魏晉南北朝文學史",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1.5,
+        "done": false,
+        "originDate": "2026-11-30",
+        "originTaskId": "dt_1796049054658",
+        "hoursCounted": true
+      },
+      {
+        "id": "dt_1796127721281_l0me",
+        "title": "先秦、秦漢、魏晉南北朝文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 2,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796047810477",
+        "subtaskId": "st_1796127615022_0",
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796127721281_l0me"
+      },
+      {
+        "id": "dt_1796128060367",
+        "title": "特殊數列求和",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1.5,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-01",
+        "originTaskId": "dt_1796128060367",
+        "longTermId": "lt_1796048870668",
+        "subtaskId": "st_1796128060367_7g7c"
       }
     ],
     "2026-12-02": [
@@ -198,6 +289,10 @@
         "completedOnDate": "2026-12-02"
       }
     ],
+    "2026-11-28": [],
+    "2026-11-27": [],
+    "2026-11-24": [],
+    "2026-11-23": [],
     "2026-12-03": [
       {
         "id": "dt_1796227762578_9h6s",
@@ -255,7 +350,9 @@
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796228472002_c3bo"
       }
-    ]
+    ],
+    "2026-12-04": [],
+    "2026-12-05": []
   },
   "journals": {
     "2026-11-30": {
