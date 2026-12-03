@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796274725868,
+  "updatedAt": 1796274730198,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -10,7 +10,9 @@
     "st_1796127624231_1": 1796274688170,
     "st_1796127011425_2": 1796274688170,
     "dt_1796049514893": 1796274724438,
-    "dt_cp_1796118535442_0_0": 1796274725440
+    "dt_cp_1796118535442_0_0": 1796274725440,
+    "dt_1796127721281_l0me": 1796274726422,
+    "dt_1796128060367": 1796274727503
   },
   "subjects": [
     {
@@ -161,32 +163,6 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206475263_5843",
         "completedOnDate": "2026-12-02"
-      },
-      {
-        "id": "dt_1796127721281_l0me",
-        "title": "先秦、秦漢、魏晉南北朝文學",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 2,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-01",
-        "originTaskId": "dt_1796127721281_l0me",
-        "updatedAt": 1796274688170
-      },
-      {
-        "id": "dt_1796128060367",
-        "title": "特殊數列求和",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1.5,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-01",
-        "originTaskId": "dt_1796128060367",
-        "updatedAt": 1796274684288
       }
     ],
     "2026-12-02": [
@@ -336,7 +312,7 @@
       "waketime": "07:40",
       "sleepHours": 6.2,
       "sleepQuality": "欠佳",
-      "mood": "專注充實",
+      "mood": "平靜穩定",
       "energy": 3,
       "reflection": ""
     },
