@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796295112627,
+  "updatedAt": 1796319236347,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -112,8 +112,8 @@
         {
           "id": "st_1796227517911_1",
           "title": "2013年港澳台聯考",
-          "done": false,
-          "updatedAt": 1796294307509
+          "done": true,
+          "updatedAt": 1796319234040
         },
         {
           "id": "st_1796294192535_zxe0",
@@ -134,7 +134,7 @@
           "updatedAt": 1796294272768
         }
       ],
-      "updatedAt": 1796294307509
+      "updatedAt": 1796319234040
     },
     {
       "id": "lt_1796206133546",
@@ -265,13 +265,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796227517911_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227764925_n7qm",
-        "updatedAt": 1796294307509
+        "updatedAt": 1796319234040,
+        "completedOnDate": "2026-12-03"
       },
       {
         "id": "dt_1796227944618_u80t",
