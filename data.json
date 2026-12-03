@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796268796503,
+  "updatedAt": 1796268798687,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -40,14 +40,6 @@
     }
   ],
   "longTasks": [
-    {
-      "id": "lt_1796049023139",
-      "title": "IELTS特訓",
-      "category": "語言",
-      "deadline": "",
-      "completed": false,
-      "subtasks": []
-    },
     {
       "id": "lt_1796047810477",
       "title": "清華中文筆試特訓",
