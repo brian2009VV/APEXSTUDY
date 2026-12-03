@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796268896752,
+  "updatedAt": 1796268899109,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -133,18 +133,6 @@
     "2026-11-30": [],
     "2026-11-29": [],
     "2026-12-01": [
-      {
-        "id": "dt_1796128060367",
-        "title": "特殊數列求和",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1.5,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-01",
-        "originTaskId": "dt_1796128060367"
-      },
       {
         "id": "dt_1796205866678_xmkj",
         "title": "先秦、秦漢、魏晉南北朝文學",
