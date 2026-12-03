@@ -1271,7 +1271,6 @@
       const delTs = Number(deletedIdsMap[item.id] || 0);
       if (!delTs) return false;
       const itemUpdated = Number(item.updatedAt || 0);
-      // 若該 ID 曾被刪除，且項目沒有比刪除時間更新的建立/修改時間戳，則視為已刪除
       return itemUpdated <= delTs;
     }
 
@@ -1475,11 +1474,11 @@
       };
     }
 
+    // 時間戳優先陣列合併（確保較新一方的陣列排列順序與子任務手動排序完全保留、不被舊順序蓋回）
     function mergeStates(localState, remoteState) {
       if (!remoteState || typeof remoteState !== 'object') return normalizeStateStructure(localState);
       if (!localState || typeof localState !== 'object') return normalizeStateStructure(remoteState);
 
-      // 1. 合併兩端刪除墓碑 (取最新刪除時間戳)
       const mergedDeletedIds = pruneDeletedIds({
         ...(remoteState.deletedIds || {}),
         ...(localState.deletedIds || {})
@@ -1490,32 +1489,50 @@
         mergedDeletedIds[id] = Math.max(lTs, rTs);
       });
 
-      const mergeById = (arrA = [], arrB = []) => {
-        const map = new Map();
-        (Array.isArray(arrB) ? arrB : []).forEach(item => {
+      const localIsNewer = Number(localState.updatedAt || 0) >= Number(remoteState.updatedAt || 0);
+
+      const mergeById = (arrA = [], arrB = [], preferAOrder = true) => {
+        const listA = Array.isArray(arrA) ? arrA : [];
+        const listB = Array.isArray(arrB) ? arrB : [];
+        const primary = preferAOrder ? listA : listB;
+        const secondary = preferAOrder ? listB : listA;
+        const secondaryMap = new Map();
+        secondary.forEach(item => {
           if (item && item.id && !isItemDeleted(item, mergedDeletedIds)) {
-            map.set(item.id, item);
+            secondaryMap.set(item.id, item);
           }
         });
-        (Array.isArray(arrA) ? arrA : []).forEach(item => {
-          if (!item || !item.id || isItemDeleted(item, mergedDeletedIds)) return;
-          const existing = map.get(item.id);
-          if (!existing) {
-            map.set(item.id, item);
+
+        const result = [];
+        const seenIds = new Set();
+
+        primary.forEach(item => {
+          if (!item || !item.id || isItemDeleted(item, mergedDeletedIds) || seenIds.has(item.id)) return;
+          seenIds.add(item.id);
+          const other = secondaryMap.get(item.id);
+          if (!other) {
+            result.push(item);
           } else {
-            const aTime = Number(item.updatedAt || 0);
-            const bTime = Number(existing.updatedAt || 0);
-            map.set(item.id, aTime >= bTime ? item : existing);
+            const pTime = Number(item.updatedAt || 0);
+            const sTime = Number(other.updatedAt || 0);
+            result.push(pTime >= sTime ? item : other);
           }
         });
-        return Array.from(map.values());
+
+        secondary.forEach(item => {
+          if (!item || !item.id || isItemDeleted(item, mergedDeletedIds) || seenIds.has(item.id)) return;
+          seenIds.add(item.id);
+          result.push(item);
+        });
+
+        return result;
       };
 
-      // 合併長期任務並同步合併各自的子任務（過濾已被刪除的子任務）
-      const mergedLongTasks = mergeById(localState.longTasks, remoteState.longTasks).map(lt => {
+      const mergedLongTasks = mergeById(localState.longTasks, remoteState.longTasks, localIsNewer).map(lt => {
         const localLt = (Array.isArray(localState.longTasks) ? localState.longTasks : []).find(x => x.id === lt.id);
         const remoteLt = (Array.isArray(remoteState.longTasks) ? remoteState.longTasks : []).find(x => x.id === lt.id);
-        const mergedSubs = mergeById(localLt?.subtasks || [], remoteLt?.subtasks || []);
+        const preferLocalSubOrder = Number(localLt?.updatedAt || 0) >= Number(remoteLt?.updatedAt || 0);
+        const mergedSubs = mergeById(localLt?.subtasks || [], remoteLt?.subtasks || [], preferLocalSubOrder);
         return {
           ...lt,
           subtasks: mergedSubs,
@@ -1523,7 +1540,6 @@
         };
       });
 
-      // 合併每日任務清單並徹底剔除已刪除項目
       const allDateKeys = new Set([
         ...Object.keys(remoteState.dailyPlans || {}),
         ...Object.keys(localState.dailyPlans || {})
@@ -1532,14 +1548,14 @@
       allDateKeys.forEach(dateKey => {
         const mergedList = mergeById(
           (localState.dailyPlans || {})[dateKey] || [],
-          (remoteState.dailyPlans || {})[dateKey] || []
+          (remoteState.dailyPlans || {})[dateKey] || [],
+          localIsNewer
         );
         if (mergedList.length > 0) {
           mergedDaily[dateKey] = mergedList;
         }
       });
 
-      // 合併每日心得（依單日 updatedAt 決定最新狀態）
       const allJournalDates = new Set([
         ...Object.keys(remoteState.journals || {}),
         ...Object.keys(localState.journals || {})
@@ -1555,14 +1571,14 @@
         }
       });
 
-      const mergedSubjects = mergeById(localState.subjects, remoteState.subjects);
+      const mergedSubjects = mergeById(localState.subjects, remoteState.subjects, localIsNewer);
 
       return normalizeStateStructure({
         updatedAt: Math.max(Number(localState.updatedAt || 0), Number(remoteState.updatedAt || 0), Date.now()),
         deletedIds: mergedDeletedIds,
         subjects: mergedSubjects.length ? mergedSubjects : [...DEFAULT_SUBJECTS],
-        goals: mergeById(localState.goals, remoteState.goals),
-        keyDates: mergeById(localState.keyDates, remoteState.keyDates),
+        goals: mergeById(localState.goals, remoteState.goals, localIsNewer),
+        keyDates: mergeById(localState.keyDates, remoteState.keyDates, localIsNewer),
         longTasks: mergedLongTasks,
         dailyPlans: mergedDaily,
         journals: mergedJournals
@@ -1784,7 +1800,6 @@
       updateSyncBadge('syncing', '同步中...');
 
       try {
-        // 推送前先拉取遠端最新版本並套用墓碑合併，避免舊 SHA 或多設備刪除衝突
         const latestRemote = await githubGetDataFile(ghConfig.owner, ghConfig.repo, ghConfig.token);
         if (latestRemote.exists && latestRemote.data) {
           const remoteNormalized = normalizeStateStructure(latestRemote.data);
@@ -1915,7 +1930,6 @@
             renderAll();
           }
 
-          // 若本機有尚未推送至遠端的新變更或新刪除紀錄，立即回寫合併結果至 GitHub
           if (afterSnapshot !== remoteSnapshot) {
             const putRes = await githubPutDataFile(
               ghConfig.owner,
@@ -3083,7 +3097,7 @@
 
       container.innerHTML = sortedFiltered.map(lt => {
         const rawSubtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
-        // 未完成的子任務排在上方（保留原建立順序），已完成的子任務排在最底部
+        // 未完成的子任務排在上方（保留原自訂順序），已完成的子任務排在最底部
         const subtasks = [...rawSubtasks].sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)));
         const total = subtasks.length;
         const doneCount = subtasks.filter(s => s.done).length;
@@ -3544,7 +3558,6 @@
       const rawDeadline = document.getElementById('ltModalDeadline').value.trim();
       const deadline = noDeadline || !rawDeadline ? '' : rawDeadline;
 
-      // 若輸入框尚有未按加入的文字，自動併入子任務清單
       const pendingNewInput = document.getElementById('lt-new-subtask-input');
       if (pendingNewInput && pendingNewInput.value.trim()) {
         modalSubtaskDrafts.push({
@@ -3569,10 +3582,11 @@
 
       sortModalSubtaskDrafts();
       const nowTs = Date.now();
-      const cleanedSubtasks = modalSubtaskDrafts.map(s => ({
+      const cleanedSubtasks = modalSubtaskDrafts.map((s, orderIdx) => ({
         id: s.id,
         title: String(s.title).trim(),
         done: Boolean(s.done),
+        sortOrder: orderIdx,
         updatedAt: nowTs
       }));
 
@@ -3584,7 +3598,6 @@
           const removedSubs = oldSubs.filter(o => !survivingSubMap.has(o.id));
 
           const applyLongTaskChanges = () => {
-            // 記錄被刪除的子任務墓碑 ID，防止跨設備同步時復活
             removedSubs.forEach(rem => recordDeletedId(rem.id));
 
             const affectedRoots = new Set();
@@ -3699,7 +3712,6 @@
         itemName: `${target.title}（${target.category}${subCount > 0 ? ` · 含 ${subCount} 項子任務` : ''}）`,
         description: '刪除後，此長期任務及其所有階段子任務將會永久移除，已排入每日清單的關聯任務將保留但解除長期任務綁定。',
         onConfirm: () => {
-          // 記錄長期任務與其底下所有子任務的墓碑 ID
           recordDeletedId(id);
           if (Array.isArray(target.subtasks)) {
             target.subtasks.forEach(st => recordDeletedId(st.id));
@@ -4035,7 +4047,6 @@
           }
           targetTask = list[idx];
 
-          // 全日期同步更新（所有過去與未來的關聯補做任務一併更新名稱、分類、優先級、時段與學習時長）
           Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
             if (!Array.isArray(dayList)) return;
             dayList.forEach(item => {
@@ -4058,7 +4069,6 @@
             });
           });
 
-          // 同步更新所連結的長期任務或子任務名稱
           if (!modalUnlinkRequested && targetTask.longTermId) {
             const linkedLt = (appState.longTasks || []).find(item => item.id === targetTask.longTermId);
             if (linkedLt) {
@@ -4351,7 +4361,6 @@
           const latestTarget = appState.dailyPlans[selectedDate].find(t => t.id === id);
           if (!latestTarget) return;
 
-          // 記錄當日任務墓碑 ID，確保跨設備同步時不會從其他設備舊快取復活
           recordDeletedId(id);
           appState.dailyPlans[selectedDate] = appState.dailyPlans[selectedDate].filter(t => t.id !== id);
           if (appState.dailyPlans[selectedDate].length === 0) {
@@ -4924,7 +4933,6 @@
         }
       });
 
-      // 切換分頁或重新聚焦視窗時自動向 GitHub 同步最新變更與刪除狀態
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && ghConfig && navigator.onLine && !isSyncingNow && !syncDebounceTimer) {
           pullFromGitHubAndMerge(false);
@@ -4937,7 +4945,6 @@
         }
       });
 
-      // 每 15 秒於背景自動輪詢同步（僅在無待推送變更時執行），確保手機與電腦即時一致
       autoPullIntervalId = setInterval(() => {
         if (document.visibilityState === 'visible' && ghConfig && navigator.onLine && !isSyncingNow && !syncDebounceTimer) {
           pullFromGitHubAndMerge(false);
