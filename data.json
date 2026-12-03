@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796274744487,
+  "updatedAt": 1796274820043,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -103,14 +103,17 @@
         {
           "id": "st_1796217352846_r9bk",
           "title": "特殊數列",
-          "done": true
+          "done": true,
+          "updatedAt": 1796274818356
         },
         {
           "id": "st_1796227517911_1",
-          "title": "2018年港澳台聯考",
-          "done": false
+          "title": "2013年港澳台聯考",
+          "done": false,
+          "updatedAt": 1796274818356
         }
-      ]
+      ],
+      "updatedAt": 1796274818357
     },
     {
       "id": "lt_1796206133546",
@@ -195,7 +198,8 @@
         "originTaskId": "dt_1796217352846",
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796217352846_r9bk",
-        "completedOnDate": "2026-12-02"
+        "completedOnDate": "2026-12-02",
+        "updatedAt": 1796274818357
       }
     ],
     "2026-12-03": [
@@ -215,7 +219,7 @@
       },
       {
         "id": "dt_1796227764925_n7qm",
-        "title": "2018年港澳台聯考",
+        "title": "2013年港澳台聯考",
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
@@ -225,7 +229,8 @@
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796227517911_1",
         "originDate": "2026-12-03",
-        "originTaskId": "dt_1796227764925_n7qm"
+        "originTaskId": "dt_1796227764925_n7qm",
+        "updatedAt": 1796274818357
       },
       {
         "id": "dt_1796227944618_u80t",
@@ -299,7 +304,7 @@
       "waketime": "07:40",
       "sleepHours": 6.2,
       "sleepQuality": "欠佳",
-      "mood": "專注充實",
+      "mood": "平靜穩定",
       "energy": 3,
       "reflection": ""
     },
