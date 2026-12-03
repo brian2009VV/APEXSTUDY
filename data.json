@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796294094264,
+  "updatedAt": 1796294274466,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -106,16 +106,34 @@
           "id": "st_1796217352846_r9bk",
           "title": "特殊數列",
           "done": true,
-          "updatedAt": 1796274818356
+          "updatedAt": 1796294272768
         },
         {
           "id": "st_1796227517911_1",
           "title": "2013年港澳台聯考",
           "done": false,
-          "updatedAt": 1796274818356
+          "updatedAt": 1796294272768
+        },
+        {
+          "id": "st_1796294192535_zxe0",
+          "title": "橢圓",
+          "done": false,
+          "updatedAt": 1796294272768
+        },
+        {
+          "id": "st_1796294155047_xcah",
+          "title": "雙曲線",
+          "done": false,
+          "updatedAt": 1796294272768
+        },
+        {
+          "id": "st_1796294168909_i2rf",
+          "title": "拋物線",
+          "done": false,
+          "updatedAt": 1796294272768
         }
       ],
-      "updatedAt": 1796274818357
+      "updatedAt": 1796294272768
     },
     {
       "id": "lt_1796206133546",
@@ -201,7 +219,7 @@
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796217352846_r9bk",
         "completedOnDate": "2026-12-02",
-        "updatedAt": 1796274818357
+        "updatedAt": 1796294272768
       }
     ],
     "2026-12-03": [
@@ -233,7 +251,7 @@
         "subtaskId": "st_1796227517911_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227764925_n7qm",
-        "updatedAt": 1796274818357
+        "updatedAt": 1796294272768
       },
       {
         "id": "dt_1796227944618_u80t",
