@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796268858848,
+  "updatedAt": 1796268876419,
   "subjects": [
     {
       "id": "sub_1796047331351",
@@ -130,20 +130,7 @@
     }
   ],
   "dailyPlans": {
-    "2026-11-30": [
-      {
-        "id": "dt_1796049054658",
-        "title": "先秦、秦漢、魏晉南北朝文學史",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1.5,
-        "done": false,
-        "originDate": "2026-11-30",
-        "originTaskId": "dt_1796049054658",
-        "hoursCounted": true
-      }
-    ],
+    "2026-11-30": [],
     "2026-11-29": [],
     "2026-12-01": [
       {
