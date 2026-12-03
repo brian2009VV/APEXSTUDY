@@ -1186,6 +1186,7 @@
 
     let appState = {
       updatedAt: 0,
+      deletedIds: {},
       subjects: [...DEFAULT_SUBJECTS],
       goals: [],
       keyDates: [],
@@ -1209,6 +1210,70 @@
     // 長期任務編輯視窗內的結構化子任務草稿狀態
     let modalSubtaskDrafts = [];
     let modalOriginalSubtaskIds = new Set();
+
+    // 跨設備背景自動同步計時器
+    let autoPullIntervalId = null;
+
+    // ==================== 全局「確認刪除」雙重確認視窗邏輯 ====================
+    function requestConfirmDelete({ title, itemName, description, onConfirm }) {
+      const titleEl = document.getElementById('confirm-delete-title');
+      const nameEl = document.getElementById('confirm-delete-item-name');
+      const descEl = document.getElementById('confirm-delete-desc');
+
+      if (titleEl) titleEl.textContent = title || '確認刪除此項目？';
+      if (nameEl) nameEl.textContent = itemName || '';
+      if (descEl) descEl.textContent = description || '此操作無法復原，確認要繼續刪除嗎？';
+
+      pendingConfirmDeleteCallback = typeof onConfirm === 'function' ? onConfirm : null;
+      openModal('confirm-delete-modal');
+    }
+
+    window.executeConfirmDelete = function() {
+      const cb = pendingConfirmDeleteCallback;
+      pendingConfirmDeleteCallback = null;
+      closeModal('confirm-delete-modal');
+      if (typeof cb === 'function') {
+        cb();
+      }
+    };
+
+    window.cancelConfirmDelete = function() {
+      pendingConfirmDeleteCallback = null;
+      closeModal('confirm-delete-modal');
+    };
+
+    // ==================== 墓碑刪除標記與清理工具 (Tombstone Deletion Sync) ====================
+    const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000; // 保留 90 天刪除紀錄
+
+    function pruneDeletedIds(rawDeletedIds) {
+      const result = {};
+      if (!rawDeletedIds || typeof rawDeletedIds !== 'object') return result;
+      const cutoff = Date.now() - TOMBSTONE_TTL_MS;
+      Object.entries(rawDeletedIds).forEach(([id, ts]) => {
+        const numTs = Number(ts);
+        if (id && !isNaN(numTs) && numTs > cutoff) {
+          result[id] = numTs;
+        }
+      });
+      return result;
+    }
+
+    function recordDeletedId(id) {
+      if (!id) return;
+      if (!appState.deletedIds || typeof appState.deletedIds !== 'object') {
+        appState.deletedIds = {};
+      }
+      appState.deletedIds[id] = Date.now();
+    }
+
+    function isItemDeleted(item, deletedIdsMap) {
+      if (!item || !item.id || !deletedIdsMap) return false;
+      const delTs = Number(deletedIdsMap[item.id] || 0);
+      if (!delTs) return false;
+      const itemUpdated = Number(item.updatedAt || 0);
+      // 若該 ID 曾被刪除，且項目沒有比刪除時間更新的建立/修改時間戳，則視為已刪除
+      return itemUpdated <= delTs;
+    }
 
     // ==================== 基礎工具函數 ====================
     function getTodayStr(offsetDays = 0) {
@@ -1258,42 +1323,6 @@
         setTimeout(() => toast.remove(), 300);
       }, 3400);
     }
-
-    // ==================== 全局「確認刪除」彈出視窗控制 ====================
-    function requestConfirmDelete({ title, itemName, description, onConfirm }) {
-      const titleEl = document.getElementById('confirm-delete-title');
-      const itemEl = document.getElementById('confirm-delete-item-name');
-      const descEl = document.getElementById('confirm-delete-desc');
-
-      if (titleEl) titleEl.textContent = title || '確認刪除此項目？';
-      if (itemEl) {
-        if (itemName) {
-          itemEl.textContent = itemName;
-          itemEl.classList.remove('hidden');
-        } else {
-          itemEl.textContent = '';
-          itemEl.classList.add('hidden');
-        }
-      }
-      if (descEl) descEl.textContent = description || '此操作無法復原，刪除後將自動同步至 GitHub 倉庫。';
-
-      pendingConfirmDeleteCallback = typeof onConfirm === 'function' ? onConfirm : null;
-      openModal('confirm-delete-modal');
-    }
-
-    window.cancelConfirmDelete = function() {
-      pendingConfirmDeleteCallback = null;
-      closeModal('confirm-delete-modal');
-    };
-
-    window.executeConfirmDelete = function() {
-      const cb = pendingConfirmDeleteCallback;
-      pendingConfirmDeleteCallback = null;
-      closeModal('confirm-delete-modal');
-      if (typeof cb === 'function') {
-        cb();
-      }
-    };
 
     window.toggleInputVisibility = function(inputId) {
       const el = document.getElementById(inputId);
@@ -1447,63 +1476,132 @@
     }
 
     function mergeStates(localState, remoteState) {
-      if (!remoteState || typeof remoteState !== 'object') return localState;
-      if (!localState || typeof localState !== 'object') return remoteState;
+      if (!remoteState || typeof remoteState !== 'object') return normalizeStateStructure(localState);
+      if (!localState || typeof localState !== 'object') return normalizeStateStructure(remoteState);
+
+      // 1. 合併兩端刪除墓碑 (取最新刪除時間戳)
+      const mergedDeletedIds = pruneDeletedIds({
+        ...(remoteState.deletedIds || {}),
+        ...(localState.deletedIds || {})
+      });
+      Object.keys(mergedDeletedIds).forEach(id => {
+        const lTs = Number((localState.deletedIds || {})[id] || 0);
+        const rTs = Number((remoteState.deletedIds || {})[id] || 0);
+        mergedDeletedIds[id] = Math.max(lTs, rTs);
+      });
 
       const mergeById = (arrA = [], arrB = []) => {
         const map = new Map();
-        (Array.isArray(arrB) ? arrB : []).forEach(item => map.set(item.id, item));
-        (Array.isArray(arrA) ? arrA : []).forEach(item => map.set(item.id, item));
+        (Array.isArray(arrB) ? arrB : []).forEach(item => {
+          if (item && item.id && !isItemDeleted(item, mergedDeletedIds)) {
+            map.set(item.id, item);
+          }
+        });
+        (Array.isArray(arrA) ? arrA : []).forEach(item => {
+          if (!item || !item.id || isItemDeleted(item, mergedDeletedIds)) return;
+          const existing = map.get(item.id);
+          if (!existing) {
+            map.set(item.id, item);
+          } else {
+            const aTime = Number(item.updatedAt || 0);
+            const bTime = Number(existing.updatedAt || 0);
+            map.set(item.id, aTime >= bTime ? item : existing);
+          }
+        });
         return Array.from(map.values());
       };
 
-      const mergedDaily = { ...(remoteState.dailyPlans || {}) };
-      Object.entries(localState.dailyPlans || {}).forEach(([dateKey, tasks]) => {
-        if (!mergedDaily[dateKey]) {
-          mergedDaily[dateKey] = tasks;
-        } else {
-          mergedDaily[dateKey] = mergeById(tasks, mergedDaily[dateKey]);
+      // 合併長期任務並同步合併各自的子任務（過濾已被刪除的子任務）
+      const mergedLongTasks = mergeById(localState.longTasks, remoteState.longTasks).map(lt => {
+        const localLt = (Array.isArray(localState.longTasks) ? localState.longTasks : []).find(x => x.id === lt.id);
+        const remoteLt = (Array.isArray(remoteState.longTasks) ? remoteState.longTasks : []).find(x => x.id === lt.id);
+        const mergedSubs = mergeById(localLt?.subtasks || [], remoteLt?.subtasks || []);
+        return {
+          ...lt,
+          subtasks: mergedSubs,
+          completed: mergedSubs.length > 0 ? mergedSubs.every(s => Boolean(s.done)) : Boolean(lt.completed)
+        };
+      });
+
+      // 合併每日任務清單並徹底剔除已刪除項目
+      const allDateKeys = new Set([
+        ...Object.keys(remoteState.dailyPlans || {}),
+        ...Object.keys(localState.dailyPlans || {})
+      ]);
+      const mergedDaily = {};
+      allDateKeys.forEach(dateKey => {
+        const mergedList = mergeById(
+          (localState.dailyPlans || {})[dateKey] || [],
+          (remoteState.dailyPlans || {})[dateKey] || []
+        );
+        if (mergedList.length > 0) {
+          mergedDaily[dateKey] = mergedList;
         }
       });
 
-      const mergedJournals = { ...(remoteState.journals || {}), ...(localState.journals || {}) };
+      // 合併每日心得（依單日 updatedAt 決定最新狀態）
+      const allJournalDates = new Set([
+        ...Object.keys(remoteState.journals || {}),
+        ...Object.keys(localState.journals || {})
+      ]);
+      const mergedJournals = {};
+      allJournalDates.forEach(dKey => {
+        const lJ = (localState.journals || {})[dKey];
+        const rJ = (remoteState.journals || {})[dKey];
+        if (lJ && rJ) {
+          mergedJournals[dKey] = Number(lJ.updatedAt || 0) >= Number(rJ.updatedAt || 0) ? lJ : rJ;
+        } else {
+          mergedJournals[dKey] = lJ || rJ;
+        }
+      });
+
       const mergedSubjects = mergeById(localState.subjects, remoteState.subjects);
 
-      return {
+      return normalizeStateStructure({
         updatedAt: Math.max(Number(localState.updatedAt || 0), Number(remoteState.updatedAt || 0), Date.now()),
+        deletedIds: mergedDeletedIds,
         subjects: mergedSubjects.length ? mergedSubjects : [...DEFAULT_SUBJECTS],
         goals: mergeById(localState.goals, remoteState.goals),
         keyDates: mergeById(localState.keyDates, remoteState.keyDates),
-        longTasks: mergeById(localState.longTasks, remoteState.longTasks),
+        longTasks: mergedLongTasks,
         dailyPlans: mergedDaily,
         journals: mergedJournals
-      };
+      });
     }
 
     function normalizeStateStructure(raw) {
+      const deletedIds = pruneDeletedIds(raw?.deletedIds);
+
       let subjects = Array.isArray(raw?.subjects) && raw.subjects.length > 0
-        ? raw.subjects.map((s, idx) => ({
-            id: s.id || `sub_${idx}_${Date.now()}`,
-            name: String(s.name || '').trim() || `科目 ${idx + 1}`,
-            color: SUBJECT_COLOR_STYLES[s.color] ? s.color : 'zinc'
-          }))
+        ? raw.subjects
+            .filter(s => s && !isItemDeleted(s, deletedIds))
+            .map((s, idx) => ({
+              id: s.id || `sub_${idx}_${Date.now()}`,
+              name: String(s.name || '').trim() || `科目 ${idx + 1}`,
+              color: SUBJECT_COLOR_STYLES[s.color] ? s.color : 'zinc',
+              updatedAt: Number(s.updatedAt || 0)
+            }))
         : [...DEFAULT_SUBJECTS];
+
+      if (!subjects.length) {
+        subjects = [...DEFAULT_SUBJECTS];
+      }
 
       const existingNames = new Set(subjects.map(s => s.name));
       const allUsedNames = new Set();
       (Array.isArray(raw?.longTasks) ? raw.longTasks : []).forEach(lt => {
-        if (lt && lt.category) allUsedNames.add(String(lt.category).trim());
+        if (lt && !isItemDeleted(lt, deletedIds) && lt.category) allUsedNames.add(String(lt.category).trim());
       });
       if (raw?.dailyPlans && typeof raw.dailyPlans === 'object') {
         Object.values(raw.dailyPlans).forEach(list => {
           (Array.isArray(list) ? list : []).forEach(dt => {
-            if (dt && dt.category) allUsedNames.add(String(dt.category).trim());
+            if (dt && !isItemDeleted(dt, deletedIds) && dt.category) allUsedNames.add(String(dt.category).trim());
           });
         });
       }
       allUsedNames.forEach(catName => {
         if (catName && !existingNames.has(catName)) {
-          subjects.push({ id: 'sub_auto_' + Math.random().toString(36).slice(2, 7), name: catName, color: 'zinc' });
+          subjects.push({ id: 'sub_auto_' + Math.random().toString(36).slice(2, 7), name: catName, color: 'zinc', updatedAt: 0 });
           existingNames.add(catName);
         }
       });
@@ -1511,32 +1609,45 @@
       const normalizedDaily = {};
       if (raw?.dailyPlans && typeof raw.dailyPlans === 'object') {
         Object.entries(raw.dailyPlans).forEach(([dateKey, list]) => {
-          normalizedDaily[dateKey] = (Array.isArray(list) ? list : []).map(t => {
-            const inferredHoursCounted = t.hoursCounted !== undefined
-              ? Boolean(t.hoursCounted)
-              : !(t.done && t.completedOnDate && t.completedOnDate !== dateKey);
-            return {
-              ...t,
-              originDate: t.originDate || dateKey,
-              originTaskId: t.originTaskId || t.id,
-              hoursCounted: inferredHoursCounted
-            };
-          });
+          const filteredList = (Array.isArray(list) ? list : [])
+            .filter(t => t && !isItemDeleted(t, deletedIds))
+            .map(t => {
+              const inferredHoursCounted = t.hoursCounted !== undefined
+                ? Boolean(t.hoursCounted)
+                : !(t.done && t.completedOnDate && t.completedOnDate !== dateKey);
+              return {
+                ...t,
+                originDate: t.originDate || dateKey,
+                originTaskId: t.originTaskId || t.id,
+                hoursCounted: inferredHoursCounted
+              };
+            });
+          if (filteredList.length > 0) {
+            normalizedDaily[dateKey] = filteredList;
+          }
         });
       }
 
+      const normalizedLongTasks = (Array.isArray(raw?.longTasks) ? raw.longTasks : [])
+        .filter(lt => lt && !isItemDeleted(lt, deletedIds))
+        .map(lt => {
+          const cleanSubs = (Array.isArray(lt?.subtasks) ? lt.subtasks : [])
+            .filter(st => st && !isItemDeleted(st, deletedIds));
+          return {
+            ...lt,
+            deadline: lt && lt.deadline ? String(lt.deadline).trim() : '',
+            subtasks: cleanSubs,
+            completed: cleanSubs.length > 0 ? cleanSubs.every(s => Boolean(s.done)) : Boolean(lt.completed)
+          };
+        });
+
       return {
         updatedAt: Number(raw?.updatedAt || Date.now()),
+        deletedIds,
         subjects,
-        goals: Array.isArray(raw?.goals) ? raw.goals : [],
-        keyDates: Array.isArray(raw?.keyDates) ? raw.keyDates : [],
-        longTasks: Array.isArray(raw?.longTasks)
-          ? raw.longTasks.map(lt => ({
-              ...lt,
-              deadline: lt && lt.deadline ? String(lt.deadline).trim() : '',
-              subtasks: Array.isArray(lt?.subtasks) ? lt.subtasks : []
-            }))
-          : [],
+        goals: (Array.isArray(raw?.goals) ? raw.goals : []).filter(g => g && !isItemDeleted(g, deletedIds)),
+        keyDates: (Array.isArray(raw?.keyDates) ? raw.keyDates : []).filter(kd => kd && !isItemDeleted(kd, deletedIds)),
+        longTasks: normalizedLongTasks,
         dailyPlans: normalizedDaily,
         journals: raw?.journals && typeof raw.journals === 'object' ? raw.journals : {}
       };
@@ -1574,9 +1685,7 @@
           if (localCacheRaw) {
             try {
               const localState = normalizeStateStructure(JSON.parse(localCacheRaw));
-              if (Number(localState.updatedAt || 0) > Number(remoteState.updatedAt || 0)) {
-                finalState = mergeStates(localState, remoteState);
-              }
+              finalState = mergeStates(localState, remoteState);
             } catch {
               // 忽略損毀快取
             }
@@ -1592,9 +1701,7 @@
           unlockAppUI();
           showToast(`已成功連線 ${owner}/${repo} 並同步資料！`, 'success');
 
-          if (Number(finalState.updatedAt || 0) > Number(remoteState.updatedAt || 0)) {
-            syncToGitHubNow();
-          }
+          syncToGitHubNow();
         } else {
           ghConfig = { owner, repo, token, remember };
           buildInitialDefaultState();
@@ -1677,7 +1784,17 @@
       updateSyncBadge('syncing', '同步中...');
 
       try {
-        saveLocalCacheImmediate();
+        // 推送前先拉取遠端最新版本並套用墓碑合併，避免舊 SHA 或多設備刪除衝突
+        const latestRemote = await githubGetDataFile(ghConfig.owner, ghConfig.repo, ghConfig.token);
+        if (latestRemote.exists && latestRemote.data) {
+          const remoteNormalized = normalizeStateStructure(latestRemote.data);
+          appState = mergeStates(appState, remoteNormalized);
+          currentFileSha = latestRemote.sha;
+          saveLocalCacheImmediate();
+          renderAll();
+        } else {
+          currentFileSha = null;
+        }
 
         let putRes = await githubPutDataFile(
           ghConfig.owner,
@@ -1688,11 +1805,11 @@
         );
 
         if (putRes.conflict) {
-          const latestRemote = await githubGetDataFile(ghConfig.owner, ghConfig.repo, ghConfig.token);
-          if (latestRemote.exists && latestRemote.data) {
-            const remoteNormalized = normalizeStateStructure(latestRemote.data);
+          const retryRemote = await githubGetDataFile(ghConfig.owner, ghConfig.repo, ghConfig.token);
+          if (retryRemote.exists && retryRemote.data) {
+            const remoteNormalized = normalizeStateStructure(retryRemote.data);
             appState = mergeStates(appState, remoteNormalized);
-            currentFileSha = latestRemote.sha;
+            currentFileSha = retryRemote.sha;
             saveLocalCacheImmediate();
             renderAll();
 
@@ -1730,12 +1847,14 @@
     window.forceManualSync = async function() {
       if (!ghConfig) return;
       clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = null;
       await pullFromGitHubAndMerge(true);
     };
 
     window.forcePushToGitHub = async function() {
       if (!ghConfig) return;
       clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = null;
       await pullFromGitHubAndMerge(true);
     };
 
@@ -1746,7 +1865,9 @@
         if (notifyUser) showToast('目前處於離線狀態，無法連線 GitHub', 'error');
         return;
       }
+      if (isSyncingNow) return;
 
+      isSyncingNow = true;
       setQuickSyncSpin(true);
       updateSyncBadge('syncing', '同步中...');
       updateModalSyncInfo('同步中...');
@@ -1755,28 +1876,69 @@
         const remoteFile = await githubGetDataFile(ghConfig.owner, ghConfig.repo, ghConfig.token);
         if (remoteFile.exists && remoteFile.data) {
           const remoteState = normalizeStateStructure(remoteFile.data);
-          const remoteTime = Number(remoteState.updatedAt || 0);
-          const localTime = Number(appState.updatedAt || 0);
+          const beforeSnapshot = JSON.stringify({
+            goals: appState.goals,
+            keyDates: appState.keyDates,
+            longTasks: appState.longTasks,
+            dailyPlans: appState.dailyPlans,
+            journals: appState.journals,
+            subjects: appState.subjects,
+            deletedIds: appState.deletedIds
+          });
 
-          if (remoteTime > localTime) {
-            appState = mergeStates(remoteState, appState);
-            currentFileSha = remoteFile.sha;
-            saveLocalCacheImmediate();
+          const mergedState = mergeStates(appState, remoteState);
+          const afterSnapshot = JSON.stringify({
+            goals: mergedState.goals,
+            keyDates: mergedState.keyDates,
+            longTasks: mergedState.longTasks,
+            dailyPlans: mergedState.dailyPlans,
+            journals: mergedState.journals,
+            subjects: mergedState.subjects,
+            deletedIds: mergedState.deletedIds
+          });
+
+          const remoteSnapshot = JSON.stringify({
+            goals: remoteState.goals,
+            keyDates: remoteState.keyDates,
+            longTasks: remoteState.longTasks,
+            dailyPlans: remoteState.dailyPlans,
+            journals: remoteState.journals,
+            subjects: remoteState.subjects,
+            deletedIds: remoteState.deletedIds
+          });
+
+          appState = mergedState;
+          currentFileSha = remoteFile.sha;
+          saveLocalCacheImmediate();
+
+          if (beforeSnapshot !== afterSnapshot) {
             renderAll();
-            if (notifyUser) showToast('已從 GitHub 同步最新進度！', 'success');
-          } else if (localTime > remoteTime) {
-            currentFileSha = remoteFile.sha;
-            await syncToGitHubNow();
-            if (notifyUser) showToast('已將本機最新修改強制同步至 GitHub！', 'success');
-            return;
+          }
+
+          // 若本機有尚未推送至遠端的新變更或新刪除紀錄，立即回寫合併結果至 GitHub
+          if (afterSnapshot !== remoteSnapshot) {
+            const putRes = await githubPutDataFile(
+              ghConfig.owner,
+              ghConfig.repo,
+              ghConfig.token,
+              appState,
+              currentFileSha
+            );
+            if (!putRes.conflict && putRes.newSha) {
+              currentFileSha = putRes.newSha;
+            }
+            if (notifyUser) showToast('已完成雙向資料與刪除狀態同步！', 'success');
           } else {
-            currentFileSha = remoteFile.sha;
-            if (notifyUser) showToast('目前已是最新同步狀態', 'info');
+            if (notifyUser) {
+              showToast(beforeSnapshot !== afterSnapshot ? '已從 GitHub 同步最新進度！' : '目前已是最新同步狀態', beforeSnapshot !== afterSnapshot ? 'success' : 'info');
+            }
           }
         } else {
-          await syncToGitHubNow();
+          const putRes = await githubPutDataFile(ghConfig.owner, ghConfig.repo, ghConfig.token, appState, null);
+          if (!putRes.conflict && putRes.newSha) {
+            currentFileSha = putRes.newSha;
+          }
           if (notifyUser) showToast('已在 GitHub 建立並同步 data.json！', 'success');
-          return;
         }
 
         lastSyncTimestamp = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
@@ -1787,7 +1949,11 @@
         updateSyncBadge('error', '同步受限（已用本機）');
         if (notifyUser) showToast(err.message || '同步失敗', 'error');
       } finally {
+        isSyncingNow = false;
         setQuickSyncSpin(false);
+        if (hasPendingSync) {
+          syncToGitHubNow();
+        }
       }
     }
 
@@ -1878,6 +2044,7 @@
 
       appState = {
         updatedAt: Date.now(),
+        deletedIds: {},
         subjects: [...DEFAULT_SUBJECTS],
         goals: [
           {
@@ -2095,7 +2262,8 @@
       appState.subjects.push({
         id: 'sub_' + Date.now(),
         name,
-        color: selectedNewSubColor
+        color: selectedNewSubColor,
+        updatedAt: Date.now()
       });
       input.value = '';
       persistState();
@@ -2112,13 +2280,20 @@
       if (!sub || sub.name === newName) return;
       const oldName = sub.name;
       sub.name = newName;
+      sub.updatedAt = Date.now();
 
       (appState.longTasks || []).forEach(lt => {
-        if (lt.category === oldName) lt.category = newName;
+        if (lt.category === oldName) {
+          lt.category = newName;
+          lt.updatedAt = Date.now();
+        }
       });
       Object.values(appState.dailyPlans || {}).forEach(list => {
         (Array.isArray(list) ? list : []).forEach(dt => {
-          if (dt.category === oldName) dt.category = newName;
+          if (dt.category === oldName) {
+            dt.category = newName;
+            dt.updatedAt = Date.now();
+          }
         });
       });
       if (longTaskFilter === oldName) longTaskFilter = newName;
@@ -2133,6 +2308,7 @@
       const sub = (appState.subjects || []).find(s => s.id === subId);
       if (!sub) return;
       sub.color = newColor;
+      sub.updatedAt = Date.now();
       persistState();
       renderSubjectsManageList();
       renderAll();
@@ -2154,15 +2330,22 @@
         onConfirm: () => {
           const latestTarget = (appState.subjects || []).find(s => s.id === subId);
           if (!latestTarget || (appState.subjects || []).length <= 1) return;
+          recordDeletedId(subId);
           appState.subjects = appState.subjects.filter(s => s.id !== subId);
           const nextFallback = appState.subjects[0].name;
 
           (appState.longTasks || []).forEach(lt => {
-            if (lt.category === latestTarget.name) lt.category = nextFallback;
+            if (lt.category === latestTarget.name) {
+              lt.category = nextFallback;
+              lt.updatedAt = Date.now();
+            }
           });
           Object.values(appState.dailyPlans || {}).forEach(list => {
             (Array.isArray(list) ? list : []).forEach(dt => {
-              if (dt.category === latestTarget.name) dt.category = nextFallback;
+              if (dt.category === latestTarget.name) {
+                dt.category = nextFallback;
+                dt.updatedAt = Date.now();
+              }
             });
           });
           if (longTaskFilter === latestTarget.name) longTaskFilter = 'ALL';
@@ -2352,6 +2535,7 @@
       const nextVal = Math.min(100, Math.max(0, oldVal + delta));
       if (oldVal === nextVal) return;
       g.progress = nextVal;
+      g.updatedAt = Date.now();
       persistState();
       renderGoals();
       if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendarView();
@@ -2409,9 +2593,9 @@
 
       if (id) {
         const idx = appState.goals.findIndex(g => g.id === id);
-        if (idx !== -1) appState.goals[idx] = { id, title, mantra, statusNote, targetDate, progress };
+        if (idx !== -1) appState.goals[idx] = { id, title, mantra, statusNote, targetDate, progress, updatedAt: Date.now() };
       } else {
-        appState.goals.push({ id: 'g_' + Date.now(), title, mantra, statusNote, targetDate, progress });
+        appState.goals.push({ id: 'g_' + Date.now(), title, mantra, statusNote, targetDate, progress, updatedAt: Date.now() });
       }
       persistState();
       renderGoals();
@@ -2429,6 +2613,7 @@
         itemName: target.title,
         description: `刪除後，此最終目標及其總體進度（${target.progress || 0}%）與預計達成日標記將會永久移除，無法復原。`,
         onConfirm: () => {
+          recordDeletedId(id);
           appState.goals = appState.goals.filter(g => g.id !== id);
           persistState();
           renderGoals();
@@ -2515,9 +2700,9 @@
 
       if (id) {
         const idx = appState.keyDates.findIndex(k => k.id === id);
-        if (idx !== -1) appState.keyDates[idx] = { id, title, date };
+        if (idx !== -1) appState.keyDates[idx] = { id, title, date, updatedAt: Date.now() };
       } else {
-        appState.keyDates.push({ id: 'kd_' + Date.now(), title, date });
+        appState.keyDates.push({ id: 'kd_' + Date.now(), title, date, updatedAt: Date.now() });
       }
       persistState();
       renderKeyDates();
@@ -2535,6 +2720,7 @@
         itemName: `${target.title}（${target.date}）`,
         description: '刪除後，此重要日子倒數與月曆上的對應標記將一併移除，無法復原。',
         onConfirm: () => {
+          recordDeletedId(id);
           appState.keyDates = appState.keyDates.filter(k => k.id !== id);
           persistState();
           renderKeyDates();
@@ -2796,11 +2982,13 @@
         const st = lt.subtasks.find(s => s.id === dailyTask.subtaskId);
         if (st) {
           st.done = Boolean(dailyTask.done);
+          st.updatedAt = Date.now();
         }
         recalculateLongTaskCompletion(lt, true);
       } else {
         lt.completed = Boolean(dailyTask.done);
       }
+      lt.updatedAt = Date.now();
       return true;
     }
 
@@ -2819,6 +3007,7 @@
             : (dt.longTermId === ltId && !dt.subtaskId);
           if (matchesTarget) {
             dt.done = isDone;
+            dt.updatedAt = Date.now();
             if (isDone) {
               if (dt.hoursCounted === undefined) {
                 dt.hoursCounted = (dateKey === selectedDate);
@@ -3053,9 +3242,11 @@
       if (!lt) return;
       const nextDone = !Boolean(lt.completed);
       lt.completed = nextDone;
+      lt.updatedAt = Date.now();
       if (Array.isArray(lt.subtasks) && lt.subtasks.length > 0) {
         lt.subtasks.forEach(st => {
           st.done = nextDone;
+          st.updatedAt = Date.now();
           syncLinkedDailyTasksFromLongTerm(lt.id, st.id, nextDone);
         });
       } else {
@@ -3077,6 +3268,8 @@
       if (!st) return;
 
       st.done = !Boolean(st.done);
+      st.updatedAt = Date.now();
+      lt.updatedAt = Date.now();
       recalculateLongTaskCompletion(lt, true);
       syncLinkedDailyTasksFromLongTerm(lt.id, st.id, st.done);
 
@@ -3113,7 +3306,8 @@
         longTermId: lt.id,
         subtaskId: null,
         originDate: selectedDate,
-        originTaskId: newId
+        originTaskId: newId,
+        updatedAt: Date.now()
       });
 
       persistState();
@@ -3152,7 +3346,8 @@
         longTermId: lt.id,
         subtaskId: st.id,
         originDate: selectedDate,
-        originTaskId: newId
+        originTaskId: newId,
+        updatedAt: Date.now()
       });
 
       persistState();
@@ -3373,10 +3568,12 @@
       }
 
       sortModalSubtaskDrafts();
+      const nowTs = Date.now();
       const cleanedSubtasks = modalSubtaskDrafts.map(s => ({
         id: s.id,
         title: String(s.title).trim(),
-        done: Boolean(s.done)
+        done: Boolean(s.done),
+        updatedAt: nowTs
       }));
 
       if (id) {
@@ -3387,6 +3584,9 @@
           const removedSubs = oldSubs.filter(o => !survivingSubMap.has(o.id));
 
           const applyLongTaskChanges = () => {
+            // 記錄被刪除的子任務墓碑 ID，防止跨設備同步時復活
+            removedSubs.forEach(rem => recordDeletedId(rem.id));
+
             const affectedRoots = new Set();
 
             Object.entries(appState.dailyPlans || {}).forEach(([dateKey, dayList]) => {
@@ -3399,6 +3599,7 @@
                       dt.title = updatedSub.title;
                       dt.category = category;
                       dt.done = Boolean(updatedSub.done);
+                      dt.updatedAt = Date.now();
                       if (dt.done) {
                         if (dt.hoursCounted === undefined) dt.hoursCounted = (dateKey === selectedDate);
                       } else {
@@ -3410,10 +3611,12 @@
                     } else {
                       delete dt.longTermId;
                       delete dt.subtaskId;
+                      dt.updatedAt = Date.now();
                     }
                   } else {
                     dt.title = title;
                     dt.category = category;
+                    dt.updatedAt = Date.now();
                     const r = resolveRootOrigin(dt, dateKey);
                     affectedRoots.add(`${r.rootDate}::${r.rootId}`);
                   }
@@ -3430,6 +3633,7 @@
                     const linkedSub = dt.subtaskId ? survivingSubMap.get(dt.subtaskId) : null;
                     dt.title = linkedSub ? linkedSub.title : title;
                     dt.category = category;
+                    dt.updatedAt = Date.now();
                   }
                 });
               });
@@ -3441,7 +3645,8 @@
               category,
               deadline,
               subtasks: cleanedSubtasks,
-              completed: cleanedSubtasks.length > 0 ? cleanedSubtasks.every(s => s.done) : Boolean(appState.longTasks[idx].completed)
+              completed: cleanedSubtasks.length > 0 ? cleanedSubtasks.every(s => s.done) : Boolean(appState.longTasks[idx].completed),
+              updatedAt: Date.now()
             };
 
             persistState();
@@ -3472,7 +3677,8 @@
           category,
           deadline,
           completed: cleanedSubtasks.length > 0 ? cleanedSubtasks.every(s => s.done) : false,
-          subtasks: cleanedSubtasks
+          subtasks: cleanedSubtasks,
+          updatedAt: Date.now()
         });
       }
 
@@ -3493,6 +3699,12 @@
         itemName: `${target.title}（${target.category}${subCount > 0 ? ` · 含 ${subCount} 項子任務` : ''}）`,
         description: '刪除後，此長期任務及其所有階段子任務將會永久移除，已排入每日清單的關聯任務將保留但解除長期任務綁定。',
         onConfirm: () => {
+          // 記錄長期任務與其底下所有子任務的墓碑 ID
+          recordDeletedId(id);
+          if (Array.isArray(target.subtasks)) {
+            target.subtasks.forEach(st => recordDeletedId(st.id));
+          }
+
           appState.longTasks = appState.longTasks.filter(t => t.id !== id);
           Object.values(appState.dailyPlans || {}).forEach(dayList => {
             if (!Array.isArray(dayList)) return;
@@ -3500,6 +3712,7 @@
               if (dt.longTermId === id) {
                 delete dt.longTermId;
                 delete dt.subtaskId;
+                dt.updatedAt = Date.now();
               }
             });
           });
@@ -3663,6 +3876,7 @@
           if (itemRoot.rootDate === rootDate && itemRoot.rootId === rootId) {
             item.longTermId = ltId;
             item.subtaskId = stId;
+            item.updatedAt = Date.now();
           }
         });
       });
@@ -3681,8 +3895,10 @@
         targetLt.subtasks.push({
           id: newSubId,
           title: cleanSubTitle,
-          done: Boolean(dailyTask.done)
+          done: Boolean(dailyTask.done),
+          updatedAt: Date.now()
         });
+        targetLt.updatedAt = Date.now();
         recalculateLongTaskCompletion(targetLt, false);
         bindTaskLineageToLongTerm(dailyTask, targetLt.id, newSubId);
       } else if (mode === 'new') {
@@ -3697,7 +3913,8 @@
           category,
           deadline,
           completed: Boolean(dailyTask.done),
-          subtasks: []
+          subtasks: [],
+          updatedAt: Date.now()
         });
         bindTaskLineageToLongTerm(dailyTask, newLtId, null);
       }
@@ -3811,7 +4028,7 @@
           const prevSubId = list[idx].subtaskId;
           const { rootDate, rootId } = resolveRootOrigin(list[idx], selectedDate);
 
-          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours };
+          list[idx] = { ...list[idx], title, category, priority, timeSlot, hours, updatedAt: Date.now() };
           if (modalUnlinkRequested) {
             delete list[idx].longTermId;
             delete list[idx].subtaskId;
@@ -3832,6 +4049,7 @@
                 item.priority = priority;
                 item.timeSlot = timeSlot;
                 item.hours = hours;
+                item.updatedAt = Date.now();
                 if (modalUnlinkRequested) {
                   delete item.longTermId;
                   delete item.subtaskId;
@@ -3844,10 +4062,12 @@
           if (!modalUnlinkRequested && targetTask.longTermId) {
             const linkedLt = (appState.longTasks || []).find(item => item.id === targetTask.longTermId);
             if (linkedLt) {
+              linkedLt.updatedAt = Date.now();
               if (targetTask.subtaskId && Array.isArray(linkedLt.subtasks)) {
                 const linkedSub = linkedLt.subtasks.find(s => s.id === targetTask.subtaskId);
                 if (linkedSub) {
                   linkedSub.title = title;
+                  linkedSub.updatedAt = Date.now();
                 }
               } else {
                 linkedLt.title = title;
@@ -3868,7 +4088,8 @@
           done: false,
           hoursCounted: true,
           originDate: selectedDate,
-          originTaskId: newId
+          originTaskId: newId,
+          updatedAt: Date.now()
         };
         list.push(targetTask);
       }
@@ -4012,6 +4233,7 @@
             item.originDate = rootDate;
             item.originTaskId = rootId;
             item.done = newDoneState;
+            item.updatedAt = Date.now();
 
             if (newDoneState) {
               item.completedOnDate = selectedDate;
@@ -4087,7 +4309,8 @@
                 done: false,
                 hoursCounted: true,
                 originDate: rootDate,
-                originTaskId: rootId
+                originTaskId: rootId,
+                updatedAt: Date.now()
               });
               alreadyPresentRoots.add(rootKey);
               sourceDatesSet.add(rootDate.slice(5));
@@ -4128,7 +4351,12 @@
           const latestTarget = appState.dailyPlans[selectedDate].find(t => t.id === id);
           if (!latestTarget) return;
 
+          // 記錄當日任務墓碑 ID，確保跨設備同步時不會從其他設備舊快取復活
+          recordDeletedId(id);
           appState.dailyPlans[selectedDate] = appState.dailyPlans[selectedDate].filter(t => t.id !== id);
+          if (appState.dailyPlans[selectedDate].length === 0) {
+            delete appState.dailyPlans[selectedDate];
+          }
 
           let updatedLongTerm = false;
           let revertedSubtaskTitle = '';
@@ -4154,6 +4382,8 @@
                   const nextStDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
                   if (st.done !== nextStDone) {
                     st.done = nextStDone;
+                    st.updatedAt = Date.now();
+                    lt.updatedAt = Date.now();
                     updatedLongTerm = true;
                     if (!nextStDone) revertedSubtaskTitle = st.title;
                   }
@@ -4161,12 +4391,14 @@
                 const prevLtCompleted = Boolean(lt.completed);
                 recalculateLongTaskCompletion(lt, false);
                 if (Boolean(lt.completed) !== prevLtCompleted) {
+                  lt.updatedAt = Date.now();
                   updatedLongTerm = true;
                 }
               } else {
                 const nextLtDone = remainingLinkedTasks.length > 0 ? hasAnyRemainingDone : false;
                 if (Boolean(lt.completed) !== nextLtDone) {
                   lt.completed = nextLtDone;
+                  lt.updatedAt = Date.now();
                   updatedLongTerm = true;
                   if (!nextLtDone) revertedSubtaskTitle = lt.title;
                 }
@@ -4327,6 +4559,7 @@
       j.bedtime = bed;
       j.waketime = wake;
       j.sleepHours = calculateSleepDurationHours(bed, wake);
+      j.updatedAt = Date.now();
 
       persistState();
       renderJournalSection();
@@ -4335,6 +4568,7 @@
     window.setSleepQuality = function(q) {
       const j = getOrCreateJournal(selectedDate);
       j.sleepQuality = q;
+      j.updatedAt = Date.now();
       persistState();
       renderJournalSection();
     };
@@ -4342,6 +4576,7 @@
     window.selectMood = function(mood) {
       const j = getOrCreateJournal(selectedDate);
       j.mood = mood;
+      j.updatedAt = Date.now();
       persistState();
       renderJournalSection();
     };
@@ -4349,6 +4584,7 @@
     window.handleEnergyChange = function(val) {
       const j = getOrCreateJournal(selectedDate);
       j.energy = Number(val);
+      j.updatedAt = Date.now();
       persistState();
       renderJournalSection();
     };
@@ -4357,6 +4593,7 @@
     window.handleJournalTextChange = function() {
       const j = getOrCreateJournal(selectedDate);
       j.reflection = document.getElementById('daily-reflection-input').value;
+      j.updatedAt = Date.now();
       const badge = document.getElementById('journal-saved-badge');
       if (badge) badge.innerHTML = '<i class="fa-solid fa-pen"></i> 輸入中...';
       clearTimeout(journalDebounce);
@@ -4686,6 +4923,26 @@
           updateSyncBadge('offline', `離線 (${ghConfig.repo})`);
         }
       });
+
+      // 切換分頁或重新聚焦視窗時自動向 GitHub 同步最新變更與刪除狀態
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && ghConfig && navigator.onLine && !isSyncingNow && !syncDebounceTimer) {
+          pullFromGitHubAndMerge(false);
+        }
+      });
+
+      window.addEventListener('focus', () => {
+        if (ghConfig && navigator.onLine && !isSyncingNow && !syncDebounceTimer) {
+          pullFromGitHubAndMerge(false);
+        }
+      });
+
+      // 每 15 秒於背景自動輪詢同步（僅在無待推送變更時執行），確保手機與電腦即時一致
+      autoPullIntervalId = setInterval(() => {
+        if (document.visibilityState === 'visible' && ghConfig && navigator.onLine && !isSyncingNow && !syncDebounceTimer) {
+          pullFromGitHubAndMerge(false);
+        }
+      }, 15000);
     };
   </script>
 </body>
