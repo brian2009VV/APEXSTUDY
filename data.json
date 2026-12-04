@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796390436612,
+  "updatedAt": 1796390474129,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -64,6 +64,12 @@
       "title": "X",
       "date": "2026-12-11",
       "updatedAt": 1796390435031
+    },
+    {
+      "id": "kd_1796390472584",
+      "title": "Y",
+      "date": "2027-12-11",
+      "updatedAt": 1796390472584
     }
   ],
   "longTasks": [
@@ -588,6 +594,15 @@
       "reflection": ""
     },
     "2026-12-07": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-12": {
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
