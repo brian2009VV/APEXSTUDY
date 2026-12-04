@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796403415131,
+  "updatedAt": 1796403420744,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -168,9 +168,9 @@
         {
           "id": "st_1796294553869_k8ge",
           "title": "高考英文詞匯",
-          "done": true,
+          "done": false,
           "sortOrder": 1,
-          "updatedAt": 1796403413705
+          "updatedAt": 1796403419337
         },
         {
           "id": "st_1796228085177_1",
@@ -187,7 +187,7 @@
           "updatedAt": 1796295110664
         }
       ],
-      "updatedAt": 1796403413705
+      "updatedAt": 1796403419337
     },
     {
       "id": "lt_1796206146425",
@@ -312,14 +312,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796294553869_k8ge",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796294575243_q2tr",
-        "updatedAt": 1796403413705,
-        "completedOnDate": "2026-12-03"
+        "updatedAt": 1796403419337
       }
     ],
     "2026-12-04": [
@@ -361,14 +360,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796294553869_k8ge",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796294575243_q2tr",
-        "updatedAt": 1796403413705,
-        "completedOnDate": "2026-12-03"
+        "updatedAt": 1796403419337
       },
       {
         "id": "dt_1796351413349_75ck",
