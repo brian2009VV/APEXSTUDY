@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796342124724,
+  "updatedAt": 1796351408177,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -104,37 +104,49 @@
       "completed": false,
       "subtasks": [
         {
-          "id": "st_1796217352846_r9bk",
-          "title": "特殊數列",
-          "done": true,
-          "updatedAt": 1796294272768
-        },
-        {
-          "id": "st_1796227517911_1",
-          "title": "2013年港澳台聯考",
-          "done": true,
-          "updatedAt": 1796319234040
+          "id": "st_1796351398095_ufoz",
+          "title": "向量",
+          "done": false,
+          "sortOrder": 0,
+          "updatedAt": 1796351406354
         },
         {
           "id": "st_1796294192535_zxe0",
           "title": "橢圓",
           "done": false,
-          "updatedAt": 1796294272768
+          "sortOrder": 1,
+          "updatedAt": 1796351406354
         },
         {
           "id": "st_1796294155047_xcah",
           "title": "雙曲線",
           "done": false,
-          "updatedAt": 1796294272768
+          "sortOrder": 2,
+          "updatedAt": 1796351406354
         },
         {
           "id": "st_1796294168909_i2rf",
           "title": "拋物線",
           "done": false,
-          "updatedAt": 1796294272768
+          "sortOrder": 3,
+          "updatedAt": 1796351406354
+        },
+        {
+          "id": "st_1796217352846_r9bk",
+          "title": "特殊數列",
+          "done": true,
+          "sortOrder": 4,
+          "updatedAt": 1796351406354
+        },
+        {
+          "id": "st_1796227517911_1",
+          "title": "2013年港澳台聯考",
+          "done": true,
+          "sortOrder": 5,
+          "updatedAt": 1796351406354
         }
       ],
-      "updatedAt": 1796319234040
+      "updatedAt": 1796351406355
     },
     {
       "id": "lt_1796206133546",
@@ -239,7 +251,7 @@
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796217352846_r9bk",
         "completedOnDate": "2026-12-02",
-        "updatedAt": 1796294272768
+        "updatedAt": 1796351406355
       }
     ],
     "2026-12-03": [
@@ -271,7 +283,7 @@
         "subtaskId": "st_1796227517911_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227764925_n7qm",
-        "updatedAt": 1796319234040,
+        "updatedAt": 1796351406355,
         "completedOnDate": "2026-12-03"
       },
       {
@@ -364,7 +376,7 @@
         "subtaskId": "st_1796294192535_zxe0",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796319298476_wr1n",
-        "updatedAt": 1796319298476
+        "updatedAt": 1796351406355
       }
     ]
   },
