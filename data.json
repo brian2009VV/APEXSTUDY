@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796401664913,
+  "updatedAt": 1796403392029,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -161,9 +161,9 @@
         {
           "id": "st_1796227935770_0",
           "title": "閱讀理解",
-          "done": false,
+          "done": true,
           "sortOrder": 0,
-          "updatedAt": 1796295110664
+          "updatedAt": 1796403390314
         },
         {
           "id": "st_1796294553869_k8ge",
@@ -187,7 +187,7 @@
           "updatedAt": 1796295110664
         }
       ],
-      "updatedAt": 1796401661999
+      "updatedAt": 1796403390314
     },
     {
       "id": "lt_1796206146425",
@@ -296,13 +296,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796227935770_0",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227944618_u80t",
-        "updatedAt": 1796295110664
+        "updatedAt": 1796403390313,
+        "completedOnDate": "2026-12-04"
       },
       {
         "id": "dt_1796294575243_q2tr",
@@ -343,13 +344,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796227935770_0",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227944618_u80t",
-        "updatedAt": 1796319273246
+        "updatedAt": 1796403390314,
+        "completedOnDate": "2026-12-04"
       },
       {
         "id": "dt_cp_1796319273246_2_3",
