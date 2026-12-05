@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796474241563,
+  "updatedAt": 1796474255261,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -112,7 +112,7 @@
           "title": "向量",
           "done": true,
           "sortOrder": 0,
-          "updatedAt": 1796474239995
+          "updatedAt": 1796474250957
         },
         {
           "id": "st_1796294192535_zxe0",
@@ -150,7 +150,7 @@
           "updatedAt": 1796351406354
         }
       ],
-      "updatedAt": 1796474239995
+      "updatedAt": 1796474250957
     },
     {
       "id": "lt_1796206133546",
@@ -375,14 +375,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 0.75,
+        "hours": 0.8,
         "done": true,
         "hoursCounted": false,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796351398095_ufoz",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796351413349_75ck",
-        "updatedAt": 1796474239995,
+        "updatedAt": 1796474250957,
         "completedOnDate": "2026-12-05"
       }
     ],
@@ -423,14 +423,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 0.75,
+        "hours": 0.8,
         "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796351398095_ufoz",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796351413349_75ck",
-        "updatedAt": 1796474239995,
+        "updatedAt": 1796474250957,
         "completedOnDate": "2026-12-05"
       },
       {
