@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796553436353,
+  "updatedAt": 1796553438396,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -105,7 +105,7 @@
       "title": "清華數學筆試特訓",
       "category": "學術",
       "deadline": "2027-01-16",
-      "completed": false,
+      "completed": true,
       "subtasks": [
         {
           "id": "st_1796351398095_ufoz",
@@ -117,16 +117,16 @@
         {
           "id": "st_1796294192535_zxe0",
           "title": "橢圓",
-          "done": false,
+          "done": true,
           "sortOrder": 1,
-          "updatedAt": 1796553429925
+          "updatedAt": 1796553436937
         },
         {
           "id": "st_1796294155047_xcah",
           "title": "雙曲線",
-          "done": false,
+          "done": true,
           "sortOrder": 2,
-          "updatedAt": 1796553429925
+          "updatedAt": 1796553437611
         },
         {
           "id": "st_1796294168909_i2rf",
@@ -150,7 +150,7 @@
           "updatedAt": 1796553433990
         }
       ],
-      "updatedAt": 1796553435503
+      "updatedAt": 1796553437611
     },
     {
       "id": "lt_1796206133546",
@@ -515,13 +515,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796294192535_zxe0",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527376380_1681",
-        "updatedAt": 1796553429925
+        "updatedAt": 1796553436937
       },
       {
         "id": "dt_1796527376887_x26l",
@@ -530,13 +530,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796294155047_xcah",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527376887_x26l",
-        "updatedAt": 1796553429925
+        "updatedAt": 1796553437612
       },
       {
         "id": "dt_1796527377390_zg2s",
