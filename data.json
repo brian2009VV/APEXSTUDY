@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796571464050,
+  "updatedAt": 1796571863300,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -184,9 +184,9 @@
         {
           "id": "st_1796294559736_7wy5",
           "title": "高考英文詞匯",
-          "done": false,
+          "done": true,
           "sortOrder": 1,
-          "updatedAt": 1796571462460
+          "updatedAt": 1796571862713
         },
         {
           "id": "st_1796527341740_568m",
@@ -217,7 +217,7 @@
           "updatedAt": 1796527344310
         }
       ],
-      "updatedAt": 1796571462460
+      "updatedAt": 1796571862713
     },
     {
       "id": "lt_1796206146425",
@@ -549,14 +549,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
-        "done": false,
+        "hours": 0.7,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796294559736_7wy5",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527304723_ix2k",
-        "updatedAt": 1796571462460
+        "updatedAt": 1796571862713,
+        "completedOnDate": "2026-12-06"
       },
       {
         "id": "dt_1796527376887_x26l",
