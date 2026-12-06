@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796527384985,
+  "updatedAt": 1796527389224,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -126,7 +126,7 @@
           "title": "雙曲線",
           "done": false,
           "sortOrder": 2,
-          "updatedAt": 1796351406354
+          "updatedAt": 1796527387664
         },
         {
           "id": "st_1796294168909_i2rf",
@@ -150,7 +150,7 @@
           "updatedAt": 1796351406354
         }
       ],
-      "updatedAt": 1796527383416
+      "updatedAt": 1796527387664
     },
     {
       "id": "lt_1796206133546",
@@ -533,14 +533,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796294155047_xcah",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527376887_x26l",
-        "updatedAt": 1796527376887
+        "updatedAt": 1796527387664
       },
       {
         "id": "dt_1796527377390_zg2s",
