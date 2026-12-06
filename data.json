@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796576619576,
+  "updatedAt": 1796576627835,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -588,6 +588,23 @@
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527377390_zg2s",
         "updatedAt": 1796571360637
+      }
+    ],
+    "2026-12-07": [
+      {
+        "id": "dt_1796576626365_4z7k",
+        "title": "閱讀理解",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1796527341740_568m",
+        "originDate": "2026-12-07",
+        "originTaskId": "dt_1796576626365_4z7k",
+        "updatedAt": 1796576626365
       }
     ]
   },
