@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796553943943,
+  "updatedAt": 1796555559486,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -177,9 +177,9 @@
         {
           "id": "st_1796228085177_1",
           "title": "七選五",
-          "done": false,
+          "done": true,
           "sortOrder": 0,
-          "updatedAt": 1796527344310
+          "updatedAt": 1796555510952
         },
         {
           "id": "st_1796294559736_7wy5",
@@ -217,7 +217,7 @@
           "updatedAt": 1796527344310
         }
       ],
-      "updatedAt": 1796527344310
+      "updatedAt": 1796555510952
     },
     {
       "id": "lt_1796206146425",
@@ -485,13 +485,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796228085177_1",
         "originDate": "2026-12-05",
         "originTaskId": "dt_1796471143999_y4ov",
-        "updatedAt": 1796527344310
+        "updatedAt": 1796555510952,
+        "completedOnDate": "2026-12-06"
       },
       {
         "id": "dt_1796553653983",
@@ -533,13 +534,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1796228085177_1",
         "originDate": "2026-12-05",
         "originTaskId": "dt_1796471143999_y4ov",
-        "updatedAt": 1796527344310
+        "updatedAt": 1796555510952,
+        "completedOnDate": "2026-12-06"
       },
       {
         "id": "dt_1796527304723_ix2k",
