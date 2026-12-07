@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796648459510,
+  "updatedAt": 1796648486598,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -108,11 +108,11 @@
         {
           "id": "st_1796644031094_fnv0",
           "title": "錯別字",
-          "done": false,
-          "updatedAt": 1796644031094
+          "done": true,
+          "updatedAt": 1796648485006
         }
       ],
-      "updatedAt": 1796648212639
+      "updatedAt": 1796648485006
     },
     {
       "id": "lt_1796205762387",
@@ -701,13 +701,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2026-12-07",
         "originTaskId": "dt_1796644031094",
-        "updatedAt": 1796644031094,
+        "updatedAt": 1796648485006,
         "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1796644031094_fnv0"
+        "subtaskId": "st_1796644031094_fnv0",
+        "completedOnDate": "2026-12-07"
       }
     ]
   },
