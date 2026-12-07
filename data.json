@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796648647009,
+  "updatedAt": 1796654243151,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -109,10 +109,10 @@
           "id": "st_1796644031094_fnv0",
           "title": "錯別字",
           "done": false,
-          "updatedAt": 1796648488591
+          "updatedAt": 1796654241173
         }
       ],
-      "updatedAt": 1796648566919
+      "updatedAt": 1796654241173
     },
     {
       "id": "lt_1796205762387",
@@ -699,12 +699,12 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 3,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-07",
         "originTaskId": "dt_1796644031094",
-        "updatedAt": 1796648488591,
+        "updatedAt": 1796654241173,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796644031094_fnv0"
       }
@@ -932,6 +932,150 @@
       "reflection": ""
     },
     "2026-12-08": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-09": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-10": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-11": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-13": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-14": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-15": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-20": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-16": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-17": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-18": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-25": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-19": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-21": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-23": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-24": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
+    },
+    "2026-12-26": {
       "bedtime": "23:30",
       "waketime": "07:00",
       "sleepHours": 7.5,
