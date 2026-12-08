@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796749051028,
+  "updatedAt": 1796749053273,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -125,9 +125,9 @@
         {
           "id": "st_1796553523632_ob1i",
           "title": "直線",
-          "done": false,
+          "done": true,
           "sortOrder": 0,
-          "updatedAt": 1796749046222
+          "updatedAt": 1796749051483
         },
         {
           "id": "st_1796553528296_bikz",
@@ -179,7 +179,7 @@
           "updatedAt": 1796737789149
         }
       ],
-      "updatedAt": 1796749050994
+      "updatedAt": 1796749051483
     },
     {
       "id": "lt_1796206133546",
@@ -748,13 +748,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796553523632_ob1i",
         "originDate": "2026-12-08",
         "originTaskId": "dt_1796737791291_jnos",
-        "updatedAt": 1796749046222
+        "updatedAt": 1796749051483,
+        "completedOnDate": "2026-12-08"
       },
       {
         "id": "dt_1796737791859_sk2h",
