@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796737780345,
+  "updatedAt": 1796737790556,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -123,63 +123,63 @@
       "completed": false,
       "subtasks": [
         {
-          "id": "st_1796294192535_zxe0",
-          "title": "橢圓",
-          "done": false,
-          "sortOrder": 0,
-          "updatedAt": 1796553535553
-        },
-        {
           "id": "st_1796553523632_ob1i",
           "title": "直線",
           "done": false,
-          "sortOrder": 1,
-          "updatedAt": 1796553535553
+          "sortOrder": 0,
+          "updatedAt": 1796737789149
         },
         {
           "id": "st_1796553528296_bikz",
           "title": "圓",
           "done": false,
+          "sortOrder": 1,
+          "updatedAt": 1796737789149
+        },
+        {
+          "id": "st_1796294192535_zxe0",
+          "title": "橢圓",
+          "done": false,
           "sortOrder": 2,
-          "updatedAt": 1796553535553
+          "updatedAt": 1796737789149
         },
         {
           "id": "st_1796294155047_xcah",
           "title": "雙曲線",
           "done": true,
           "sortOrder": 3,
-          "updatedAt": 1796571358199
+          "updatedAt": 1796737789149
         },
         {
           "id": "st_1796294168909_i2rf",
           "title": "拋物線",
           "done": true,
           "sortOrder": 4,
-          "updatedAt": 1796571360637
+          "updatedAt": 1796737789149
         },
         {
           "id": "st_1796351398095_ufoz",
           "title": "向量",
           "done": true,
           "sortOrder": 5,
-          "updatedAt": 1796553535553
+          "updatedAt": 1796737789149
         },
         {
           "id": "st_1796217352846_r9bk",
           "title": "特殊數列",
           "done": true,
           "sortOrder": 6,
-          "updatedAt": 1796553535553
+          "updatedAt": 1796737789149
         },
         {
           "id": "st_1796227517911_1",
           "title": "2013年港澳台聯考",
           "done": true,
           "sortOrder": 7,
-          "updatedAt": 1796553535553
+          "updatedAt": 1796737789149
         }
       ],
-      "updatedAt": 1796571360637
+      "updatedAt": 1796737789149
     },
     {
       "id": "lt_1796206133546",
@@ -342,7 +342,7 @@
         "originTaskId": "dt_1796217352846",
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796217352846_r9bk",
-        "updatedAt": 1796553535554
+        "updatedAt": 1796737789149
       }
     ],
     "2026-12-03": [
@@ -374,7 +374,7 @@
         "subtaskId": "st_1796227517911_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227764925_n7qm",
-        "updatedAt": 1796553535554
+        "updatedAt": 1796737789149
       },
       {
         "id": "dt_1796227944618_u80t",
@@ -470,7 +470,7 @@
         "subtaskId": "st_1796351398095_ufoz",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796351413349_75ck",
-        "updatedAt": 1796553535554
+        "updatedAt": 1796737789149
       }
     ],
     "2026-12-05": [
@@ -518,7 +518,7 @@
         "subtaskId": "st_1796351398095_ufoz",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796351413349_75ck",
-        "updatedAt": 1796553535554
+        "updatedAt": 1796737789149
       },
       {
         "id": "dt_1796471143999_y4ov",
@@ -613,7 +613,7 @@
         "subtaskId": "st_1796294155047_xcah",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527376887_x26l",
-        "updatedAt": 1796571358199
+        "updatedAt": 1796737789149
       },
       {
         "id": "dt_1796527377390_zg2s",
@@ -628,7 +628,7 @@
         "subtaskId": "st_1796294168909_i2rf",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527377390_zg2s",
-        "updatedAt": 1796571360637
+        "updatedAt": 1796737789149
       }
     ],
     "2026-12-07": [
