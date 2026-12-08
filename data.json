@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796703715620,
+  "updatedAt": 1796703754718,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -694,6 +694,38 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796644031094_fnv0",
         "completedOnDate": "2026-12-07"
+      }
+    ],
+    "2026-12-08": [
+      {
+        "id": "dt_cp_1796703752679_0_0",
+        "title": "唐宋、元明清文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 3,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796206442633_1",
+        "originDate": "2026-12-03",
+        "originTaskId": "dt_1796227762578_9h6s",
+        "updatedAt": 1796703752679
+      },
+      {
+        "id": "dt_cp_1796703752679_1_1",
+        "title": "高考英文詞匯",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 0.5,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1796527332508_wtq7",
+        "originDate": "2026-12-07",
+        "originTaskId": "dt_1796576627939_feop",
+        "updatedAt": 1796703752679
       }
     ]
   },
