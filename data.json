@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796749047775,
+  "updatedAt": 1796749051028,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -132,9 +132,9 @@
         {
           "id": "st_1796553528296_bikz",
           "title": "圓",
-          "done": false,
+          "done": true,
           "sortOrder": 1,
-          "updatedAt": 1796737789149
+          "updatedAt": 1796749050994
         },
         {
           "id": "st_1796294192535_zxe0",
@@ -179,7 +179,7 @@
           "updatedAt": 1796737789149
         }
       ],
-      "updatedAt": 1796749046222
+      "updatedAt": 1796749050994
     },
     {
       "id": "lt_1796206133546",
@@ -762,14 +762,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
-        "done": false,
+        "hours": 1.5,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796553528296_bikz",
         "originDate": "2026-12-08",
         "originTaskId": "dt_1796737791859_sk2h",
-        "updatedAt": 1796737791859
+        "updatedAt": 1796749050994,
+        "completedOnDate": "2026-12-08"
       }
     ]
   },
