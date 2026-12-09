@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796782889598,
+  "updatedAt": 1796816565460,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -773,6 +773,53 @@
         "updatedAt": 1796749050994,
         "completedOnDate": "2026-12-08"
       }
+    ],
+    "2026-12-09": [
+      {
+        "id": "dt_cp_1796816563817_0_0",
+        "title": "唐宋、元明清文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 3,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796206442633_1",
+        "originDate": "2026-12-03",
+        "originTaskId": "dt_1796227762578_9h6s",
+        "updatedAt": 1796816563817
+      },
+      {
+        "id": "dt_cp_1796816563817_1_1",
+        "title": "高考英文詞匯",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 0.5,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1796527332508_wtq7",
+        "originDate": "2026-12-07",
+        "originTaskId": "dt_1796576627939_feop",
+        "updatedAt": 1796816563817
+      },
+      {
+        "id": "dt_cp_1796816563817_2_2",
+        "title": "七選五",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 0.5,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1796648313727_vzkj",
+        "originDate": "2026-12-08",
+        "originTaskId": "dt_1796737743159_xogu",
+        "updatedAt": 1796816563817
+      }
     ]
   },
   "journals": {
@@ -817,7 +864,7 @@
       "waketime": "07:40",
       "sleepHours": 6.2,
       "sleepQuality": "欠佳",
-      "mood": "專注充實",
+      "mood": "平靜穩定",
       "energy": 3,
       "reflection": ""
     },
