@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796921166928,
+  "updatedAt": 1796921180168,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1089,6 +1089,21 @@
         "originDate": "2026-12-11",
         "originTaskId": "dt_1796921127331_aqii",
         "updatedAt": 1796921127331
+      },
+      {
+        "id": "dt_1796921178390_47lm",
+        "title": "Task1 Writing",
+        "category": "語言",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206154898",
+        "subtaskId": "st_1796553699435_3xji",
+        "originDate": "2026-12-11",
+        "originTaskId": "dt_1796921178390_47lm",
+        "updatedAt": 1796921178390
       }
     ]
   },
