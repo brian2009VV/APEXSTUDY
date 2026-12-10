@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796921091427,
+  "updatedAt": 1796921113998,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -176,9 +176,15 @@
           "done": true,
           "sortOrder": 13,
           "updatedAt": 1796909423264
+        },
+        {
+          "id": "st_1796921112176_vfh1",
+          "title": "成語",
+          "done": false,
+          "updatedAt": 1796921112176
         }
       ],
-      "updatedAt": 1796921039935
+      "updatedAt": 1796921112176
     },
     {
       "id": "lt_1796205762387",
@@ -1038,6 +1044,21 @@
         "originDate": "2026-12-10",
         "originTaskId": "dt_1796867297606_86hg",
         "updatedAt": 1796921083260
+      },
+      {
+        "id": "dt_1796921112176",
+        "title": "成語",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-11",
+        "originTaskId": "dt_1796921112176",
+        "updatedAt": 1796921112176,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796921112176_vfh1"
       }
     ]
   },
