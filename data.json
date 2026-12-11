@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797011298634,
+  "updatedAt": 1797011307411,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -184,9 +184,15 @@
           "title": "成語",
           "done": true,
           "updatedAt": 1797011258116
+        },
+        {
+          "id": "st_1797011305558_9wg5",
+          "title": "成語",
+          "done": false,
+          "updatedAt": 1797011305558
         }
       ],
-      "updatedAt": 1797011258116
+      "updatedAt": 1797011305558
     },
     {
       "id": "lt_1796205762387",
@@ -1182,7 +1188,9 @@
         "hoursCounted": true,
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011272778",
-        "updatedAt": 1797011272778
+        "updatedAt": 1797011305558,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1797011305558_9wg5"
       },
       {
         "id": "dt_1797011296470_jxkq",
