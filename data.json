@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797011321700,
+  "updatedAt": 1797011327144,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -397,7 +397,7 @@
           "title": "Focus英文堂",
           "done": false,
           "sortOrder": 1,
-          "updatedAt": 1796921190076
+          "updatedAt": 1797011325318
         },
         {
           "id": "st_1796553653983_newq",
@@ -407,7 +407,7 @@
           "updatedAt": 1796921190076
         }
       ],
-      "updatedAt": 1796921190076
+      "updatedAt": 1797011325318
     }
   ],
   "dailyPlans": {
@@ -1213,14 +1213,14 @@
         "category": "語言",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 1.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206154898",
         "subtaskId": "st_1796921190076_1jhw",
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011319424_ylve",
-        "updatedAt": 1797011319424
+        "updatedAt": 1797011325318
       }
     ]
   },
