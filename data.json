@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797011307411,
+  "updatedAt": 1797011311636,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -189,10 +189,10 @@
           "id": "st_1797011305558_9wg5",
           "title": "成語",
           "done": false,
-          "updatedAt": 1797011305558
+          "updatedAt": 1797011309864
         }
       ],
-      "updatedAt": 1797011305558
+      "updatedAt": 1797011309864
     },
     {
       "id": "lt_1796205762387",
@@ -1181,14 +1181,14 @@
         "id": "dt_1797011272778",
         "title": "成語",
         "category": "學術",
-        "priority": "medium",
+        "priority": "high",
         "timeSlot": "",
         "hours": 1,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011272778",
-        "updatedAt": 1797011305558,
+        "updatedAt": 1797011309864,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797011305558_9wg5"
       },
