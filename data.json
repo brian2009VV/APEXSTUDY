@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797089184507,
+  "updatedAt": 1797089196967,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -386,24 +386,31 @@
       "title": "IELTS特訓",
       "category": "語言",
       "deadline": "",
-      "completed": true,
+      "completed": false,
       "subtasks": [
+        {
+          "id": "st_1797089195572_qif5",
+          "title": "Focus英文堂",
+          "done": false,
+          "sortOrder": 0,
+          "updatedAt": 1797089195572
+        },
         {
           "id": "st_1796921190076_1jhw",
           "title": "Focus英文堂",
           "done": true,
-          "sortOrder": 0,
-          "updatedAt": 1797089182210
+          "sortOrder": 1,
+          "updatedAt": 1797089195572
         },
         {
           "id": "st_1796553653983_newq",
           "title": "Focus英文堂",
           "done": true,
-          "sortOrder": 1,
-          "updatedAt": 1797089182210
+          "sortOrder": 2,
+          "updatedAt": 1797089195572
         }
       ],
-      "updatedAt": 1797089182936
+      "updatedAt": 1797089195572
     }
   ],
   "dailyPlans": {
@@ -660,7 +667,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-05",
         "originTaskId": "dt_1796553653983",
-        "updatedAt": 1797089182936,
+        "updatedAt": 1797089195572,
         "longTermId": "lt_1796206154898",
         "subtaskId": "st_1796553653983_newq"
       }
@@ -1186,7 +1193,7 @@
         "subtaskId": "st_1796921190076_1jhw",
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011319424_ylve",
-        "updatedAt": 1797089182936,
+        "updatedAt": 1797089195572,
         "completedOnDate": "2026-12-12"
       }
     ]
