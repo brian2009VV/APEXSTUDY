@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797089176557,
+  "updatedAt": 1797089184507,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -29,7 +29,8 @@
     "dt_1796921127331_aqii": 1797011279368,
     "dt_cp_1797011266418_3_4": 1797011287946,
     "dt_cp_1797011266418_4_5": 1797089141612,
-    "dt_1796921178390_47lm": 1797089156850
+    "dt_1796921178390_47lm": 1797089156850,
+    "st_1796553699435_3xji": 1797089182936
   },
   "subjects": [
     {
@@ -385,31 +386,24 @@
       "title": "IELTS特訓",
       "category": "語言",
       "deadline": "",
-      "completed": false,
+      "completed": true,
       "subtasks": [
-        {
-          "id": "st_1796553699435_3xji",
-          "title": "Task1 Writing",
-          "done": false,
-          "sortOrder": 0,
-          "updatedAt": 1796921190076
-        },
         {
           "id": "st_1796921190076_1jhw",
           "title": "Focus英文堂",
           "done": true,
-          "sortOrder": 1,
-          "updatedAt": 1797089175152
+          "sortOrder": 0,
+          "updatedAt": 1797089182210
         },
         {
           "id": "st_1796553653983_newq",
           "title": "Focus英文堂",
           "done": true,
-          "sortOrder": 2,
-          "updatedAt": 1796921190076
+          "sortOrder": 1,
+          "updatedAt": 1797089182210
         }
       ],
-      "updatedAt": 1797089175152
+      "updatedAt": 1797089182936
     }
   ],
   "dailyPlans": {
@@ -666,7 +660,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-05",
         "originTaskId": "dt_1796553653983",
-        "updatedAt": 1796921190076,
+        "updatedAt": 1797089182936,
         "longTermId": "lt_1796206154898",
         "subtaskId": "st_1796553653983_newq"
       }
@@ -1192,7 +1186,7 @@
         "subtaskId": "st_1796921190076_1jhw",
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011319424_ylve",
-        "updatedAt": 1797089175152,
+        "updatedAt": 1797089182936,
         "completedOnDate": "2026-12-12"
       }
     ]
