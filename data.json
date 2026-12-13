@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797181161192,
+  "updatedAt": 1797181163414,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1359,6 +1359,36 @@
         "updatedAt": 1797181158957,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797181158956_55a4"
+      },
+      {
+        "id": "dt_cp_1797181161810_0_0",
+        "title": "唐宋、元明清文學",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 3,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796206442633_1",
+        "originDate": "2026-12-03",
+        "originTaskId": "dt_1796227762578_9h6s",
+        "updatedAt": 1797181161810
+      },
+      {
+        "id": "dt_cp_1797181161811_1_4",
+        "title": "倒裝、省略、否定、強調句",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1796648420161_nj27",
+        "originDate": "2026-12-12",
+        "originTaskId": "dt_1797011296470_jxkq",
+        "updatedAt": 1797181161811
       }
     ]
   },
