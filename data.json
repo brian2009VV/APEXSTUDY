@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797249724805,
+  "updatedAt": 1797256386355,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -358,9 +358,9 @@
         {
           "id": "st_1797248253950_9pwr",
           "title": "語法填空",
-          "done": false,
+          "done": true,
           "sortOrder": 6,
-          "updatedAt": 1797249580889
+          "updatedAt": 1797256384095
         },
         {
           "id": "st_1796648321843_qif0",
@@ -433,7 +433,7 @@
           "updatedAt": 1797248254634
         }
       ],
-      "updatedAt": 1797249580889
+      "updatedAt": 1797256384095
     },
     {
       "id": "lt_1796206146425",
@@ -1438,13 +1438,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797248253950_9pwr",
         "originDate": "2026-12-14",
         "originTaskId": "dt_1797249576835_234q",
-        "updatedAt": 1797249580889
+        "updatedAt": 1797256384095,
+        "completedOnDate": "2026-12-14"
       }
     ]
   },
