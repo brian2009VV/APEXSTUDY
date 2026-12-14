@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797256447141,
+  "updatedAt": 1797256459883,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1722,14 +1722,14 @@
       "updatedAt": 1797136829797
     },
     "2026-12-14": {
-      "bedtime": "01:45",
+      "bedtime": "01:50",
       "waketime": "07:50",
-      "sleepHours": 6.1,
+      "sleepHours": 6,
       "sleepQuality": "良好",
       "mood": "焦慮壓力",
       "energy": 2,
       "reflection": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
-      "updatedAt": 1797249722938
+      "updatedAt": 1797256458223
     },
     "2026-12-15": {
       "bedtime": "23:30",
