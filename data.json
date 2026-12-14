@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797256444258,
+  "updatedAt": 1797256447141,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -67,8 +67,8 @@
       "mantra": "Talent without working hard is nothing",
       "statusNote": "",
       "targetDate": "2027-01-16",
-      "progress": 25,
-      "updatedAt": 1797256442395
+      "progress": 20,
+      "updatedAt": 1797256444988
     }
   ],
   "keyDates": [
