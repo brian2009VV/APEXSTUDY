@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797247505828,
+  "updatedAt": 1797247622246,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1704,8 +1704,8 @@
       "sleepQuality": "良好",
       "mood": "焦慮壓力",
       "energy": 2,
-      "reflection": "相信下一次不會再是拒信......",
-      "updatedAt": 1797246378405
+      "reflection": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+      "updatedAt": 1797247620060
     },
     "2026-12-15": {
       "bedtime": "23:30",
