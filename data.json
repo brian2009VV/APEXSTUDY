@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353666055,
+  "updatedAt": 1797353708220,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -510,6 +510,15 @@
         }
       ],
       "updatedAt": 1797089195572
+    },
+    {
+      "id": "lt_1797353706641",
+      "title": "大學申請",
+      "category": "其他",
+      "deadline": "",
+      "completed": false,
+      "subtasks": [],
+      "updatedAt": 1797353706641
     }
   ],
   "dailyPlans": {
