@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797347371692,
+  "updatedAt": 1797347374059,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -215,11 +215,11 @@
         {
           "id": "st_1797344535677_yooa",
           "title": "文言實詞",
-          "done": false,
-          "updatedAt": 1797347370112
+          "done": true,
+          "updatedAt": 1797347372261
         }
       ],
-      "updatedAt": 1797347370112
+      "updatedAt": 1797347372261
     },
     {
       "id": "lt_1796205762387",
@@ -1548,13 +1548,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2026-12-15",
         "originTaskId": "dt_1797344525177",
-        "updatedAt": 1797347370112,
+        "updatedAt": 1797347372261,
         "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1797344535677_yooa"
+        "subtaskId": "st_1797344535677_yooa",
+        "completedOnDate": "2026-12-15"
       }
     ]
   },
