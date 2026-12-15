@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797344537534,
+  "updatedAt": 1797347371692,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -216,10 +216,10 @@
           "id": "st_1797344535677_yooa",
           "title": "文言實詞",
           "done": false,
-          "updatedAt": 1797344535677
+          "updatedAt": 1797347370112
         }
       ],
-      "updatedAt": 1797344535677
+      "updatedAt": 1797347370112
     },
     {
       "id": "lt_1796205762387",
@@ -1547,12 +1547,12 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-15",
         "originTaskId": "dt_1797344525177",
-        "updatedAt": 1797344535677,
+        "updatedAt": 1797347370112,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797344535677_yooa"
       }
