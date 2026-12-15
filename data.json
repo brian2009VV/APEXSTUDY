@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797354654570,
+  "updatedAt": 1797354661838,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -351,9 +351,9 @@
         {
           "id": "st_1797162284819_fovj",
           "title": "高考英文詞匯",
-          "done": true,
+          "done": false,
           "sortOrder": 0,
-          "updatedAt": 1797354653008
+          "updatedAt": 1797354660054
         },
         {
           "id": "st_1797162328897_9x33",
@@ -475,7 +475,7 @@
           "updatedAt": 1797353766254
         }
       ],
-      "updatedAt": 1797354653008
+      "updatedAt": 1797354660054
     },
     {
       "id": "lt_1796206146425",
@@ -1475,14 +1475,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162284819_fovj",
         "originDate": "2026-12-14",
         "originTaskId": "dt_1797181168004_tx9z",
-        "updatedAt": 1797354653008,
-        "completedOnDate": "2026-12-16"
+        "updatedAt": 1797354660054
       },
       {
         "id": "dt_1797249576835_234q",
@@ -1524,14 +1523,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162284819_fovj",
         "originDate": "2026-12-14",
         "originTaskId": "dt_1797181168004_tx9z",
-        "updatedAt": 1797354653008,
-        "completedOnDate": "2026-12-16"
+        "updatedAt": 1797354660054
       },
       {
         "id": "dt_1797301111723_kz0y",
@@ -1621,14 +1619,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162284819_fovj",
         "originDate": "2026-12-14",
         "originTaskId": "dt_1797181168004_tx9z",
-        "updatedAt": 1797354653008,
-        "completedOnDate": "2026-12-16"
+        "updatedAt": 1797354660054
       },
       {
         "id": "dt_1797353725124_0qyq",
