@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797344509983,
+  "updatedAt": 1797344527368,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1534,6 +1534,19 @@
         "updatedAt": 1797301172370,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797301151257_t9tk"
+      },
+      {
+        "id": "dt_1797344525177",
+        "title": "文言實詞",
+        "category": "學術",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-15",
+        "originTaskId": "dt_1797344525177",
+        "updatedAt": 1797344525177
       }
     ]
   },
