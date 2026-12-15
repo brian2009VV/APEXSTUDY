@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797351910243,
+  "updatedAt": 1797353654045,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -365,9 +365,9 @@
         {
           "id": "st_1797162336925_exnp",
           "title": "閱讀理解",
-          "done": false,
+          "done": true,
           "sortOrder": 3,
-          "updatedAt": 1797344508523
+          "updatedAt": 1797353651745
         },
         {
           "id": "st_1797248091730_tcsm",
@@ -461,7 +461,7 @@
           "updatedAt": 1797248254634
         }
       ],
-      "updatedAt": 1797344508523
+      "updatedAt": 1797353651745
     },
     {
       "id": "lt_1796206146425",
@@ -1531,13 +1531,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162336925_exnp",
         "originDate": "2026-12-15",
         "originTaskId": "dt_1797301125943_plba",
-        "updatedAt": 1797344508523
+        "updatedAt": 1797353651745,
+        "completedOnDate": "2026-12-15"
       },
       {
         "id": "dt_1797301151256",
