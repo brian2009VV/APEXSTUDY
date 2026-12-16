@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797435539459,
+  "updatedAt": 1797437469934,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -380,9 +380,9 @@
         {
           "id": "st_1797353764140_j9w2",
           "title": "語法填空",
-          "done": false,
+          "done": true,
           "sortOrder": 4,
-          "updatedAt": 1797353772866
+          "updatedAt": 1797437469913
         },
         {
           "id": "st_1796648420161_nj27",
@@ -476,7 +476,7 @@
           "updatedAt": 1797353766254
         }
       ],
-      "updatedAt": 1797354660054
+      "updatedAt": 1797437469913
     },
     {
       "id": "lt_1796206146425",
@@ -1649,14 +1649,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 0.5,
-        "done": false,
+        "hours": 0.7,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797353764140_j9w2",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353768064_3o2e",
-        "updatedAt": 1797353772866
+        "updatedAt": 1797437469913,
+        "completedOnDate": "2026-12-16"
       },
       {
         "id": "dt_1797353802678",
