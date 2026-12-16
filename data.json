@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797437906302,
+  "updatedAt": 1797437945644,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -236,10 +236,10 @@
           "id": "st_1797353802678_evx9",
           "title": "成語",
           "done": false,
-          "updatedAt": 1797353802678
+          "updatedAt": 1797437943771
         }
       ],
-      "updatedAt": 1797437904703
+      "updatedAt": 1797437943771
     },
     {
       "id": "lt_1796205762387",
@@ -1665,12 +1665,12 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797353802678,
+        "updatedAt": 1797437943771,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -1756,12 +1756,12 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797437671146,
+        "updatedAt": 1797437943771,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
