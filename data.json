@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797526280122,
+  "updatedAt": 1797529998926,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1768,6 +1768,20 @@
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
         "updatedAt": 1797437904703
+      },
+      {
+        "id": "dt_1797529997058",
+        "title": "研究數學",
+        "category": "學術",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1.5,
+        "done": true,
+        "hoursCounted": true,
+        "originDate": "2026-12-17",
+        "originTaskId": "dt_1797529997058",
+        "updatedAt": 1797529998420,
+        "completedOnDate": "2026-12-17"
       }
     ]
   },
