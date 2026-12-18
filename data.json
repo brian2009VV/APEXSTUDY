@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797561964658,
+  "updatedAt": 1797561981118,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -1852,6 +1852,21 @@
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
         "updatedAt": 1797561870376
+      },
+      {
+        "id": "dt_1797561979703_70v5",
+        "title": "虛擬語氣",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1797248091730_tcsm",
+        "originDate": "2026-12-18",
+        "originTaskId": "dt_1797561979703_70v5",
+        "updatedAt": 1797561979703
       }
     ]
   },
