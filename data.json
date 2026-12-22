@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797955674173,
+  "updatedAt": 1797955679623,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -404,7 +404,7 @@
           "title": "虛擬語氣",
           "done": false,
           "sortOrder": 2,
-          "updatedAt": 1797561991337
+          "updatedAt": 1797955676204
         },
         {
           "id": "st_1797248224590_aq8k",
@@ -519,7 +519,7 @@
           "updatedAt": 1797561991337
         }
       ],
-      "updatedAt": 1797955672602
+      "updatedAt": 1797955676204
     },
     {
       "id": "lt_1796206146425",
@@ -1886,14 +1886,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797248091730_tcsm",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561979703_70v5",
-        "updatedAt": 1797561991338
+        "updatedAt": 1797955676204
       },
       {
         "id": "dt_1797561993116_1b9s",
@@ -1994,14 +1994,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797248091730_tcsm",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561979703_70v5",
-        "updatedAt": 1797693208658
+        "updatedAt": 1797955676204
       },
       {
         "id": "dt_cp_1797693208658_6_5",
@@ -2102,14 +2102,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797248091730_tcsm",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561979703_70v5",
-        "updatedAt": 1797913070394
+        "updatedAt": 1797955676204
       },
       {
         "id": "dt_cp_1797913070394_6_5",
@@ -2195,14 +2195,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797248091730_tcsm",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561979703_70v5",
-        "updatedAt": 1797913071643
+        "updatedAt": 1797955676204
       },
       {
         "id": "dt_cp_1797913071643_6_5",
@@ -2303,14 +2303,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797248091730_tcsm",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561979703_70v5",
-        "updatedAt": 1797925066180
+        "updatedAt": 1797955676204
       },
       {
         "id": "dt_cp_1797925066180_6_5",
