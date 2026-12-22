@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797925067782,
+  "updatedAt": 1797925072548,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -2306,6 +2306,21 @@
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561993116_1b9s",
         "updatedAt": 1797925066180
+      },
+      {
+        "id": "dt_1797925069952_61p2",
+        "title": "病句",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1796820946782_zboj",
+        "originDate": "2026-12-22",
+        "originTaskId": "dt_1797925069952_61p2",
+        "updatedAt": 1797925069952
       }
     ]
   },
