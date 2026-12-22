@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797957403250,
+  "updatedAt": 1797957411755,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -413,7 +413,7 @@
           "title": "閱讀理解",
           "done": false,
           "sortOrder": 3,
-          "updatedAt": 1797957311498
+          "updatedAt": 1797957410114
         },
         {
           "id": "st_1797957309380_79ff",
@@ -535,7 +535,7 @@
           "updatedAt": 1797957311498
         }
       ],
-      "updatedAt": 1797957373251
+      "updatedAt": 1797957410114
     },
     {
       "id": "lt_1796206146425",
@@ -2437,14 +2437,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797957306780_x7vk",
         "originDate": "2026-12-23",
         "originTaskId": "dt_1797957401644_iid7",
-        "updatedAt": 1797957401644
+        "updatedAt": 1797957410114
       }
     ]
   },
