@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797915813132,
+  "updatedAt": 1797915818367,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -278,7 +278,7 @@
           "title": "二項式定理",
           "done": false,
           "sortOrder": 3,
-          "updatedAt": 1797915807918
+          "updatedAt": 1797915816351
         },
         {
           "id": "st_1796821339415_t2ru",
@@ -358,7 +358,7 @@
           "updatedAt": 1797915807918
         }
       ],
-      "updatedAt": 1797915807919
+      "updatedAt": 1797915816351
     },
     {
       "id": "lt_1796206133546",
@@ -2218,14 +2218,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 3,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1797915806918_bc1q",
         "originDate": "2026-12-21",
         "originTaskId": "dt_1797915809352_l3t5",
-        "updatedAt": 1797915809352
+        "updatedAt": 1797915816351
       }
     ]
   },
