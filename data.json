@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797957266942,
+  "updatedAt": 1797957295343,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -2352,6 +2352,23 @@
         "originTaskId": "dt_1797925069952_61p2",
         "updatedAt": 1797953468638,
         "completedOnDate": "2026-12-22"
+      }
+    ],
+    "2026-12-23": [
+      {
+        "id": "dt_1797957293250_8ari",
+        "title": "情態動詞",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "longTermId": "lt_1796206133546",
+        "subtaskId": "st_1797162328897_9x33",
+        "originDate": "2026-12-23",
+        "originTaskId": "dt_1797957293250_8ari",
+        "updatedAt": 1797957293250
       }
     ]
   },
