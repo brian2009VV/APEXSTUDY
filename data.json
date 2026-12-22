@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797957557351,
+  "updatedAt": 1797957713265,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -114,149 +114,157 @@
           "title": "唐宋、元明清文學",
           "done": false,
           "sortOrder": 0,
-          "updatedAt": 1797957491506
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796206442633_2",
           "title": "中國現代文學",
           "done": false,
           "sortOrder": 1,
-          "updatedAt": 1797347439710
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796206442633_3",
           "title": "中國當代文學",
           "done": false,
           "sortOrder": 2,
-          "updatedAt": 1797347439710
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796228702974_4",
           "title": "名號與稱謂",
           "done": false,
           "sortOrder": 3,
-          "updatedAt": 1797347439710
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796820933839_649i",
           "title": "文言虛詞",
           "done": false,
           "sortOrder": 4,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1796820946782_zboj",
-          "title": "病句",
-          "done": true,
-          "sortOrder": 5,
-          "updatedAt": 1797953468638
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796909412709_6kaw",
           "title": "文言句式",
           "done": false,
-          "sortOrder": 6,
-          "updatedAt": 1797347439710
+          "sortOrder": 5,
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796909417204_tu43",
           "title": "通假字",
           "done": false,
-          "sortOrder": 7,
-          "updatedAt": 1797347439710
+          "sortOrder": 6,
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1796909422724_nyik",
           "title": "詞類活用",
           "done": false,
-          "sortOrder": 8,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1797301151257_t9tk",
-          "title": "成語",
-          "done": true,
-          "sortOrder": 9,
-          "updatedAt": 1797351908332
+          "sortOrder": 7,
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1797347438710_3pbq",
           "title": "文言實詞",
           "done": false,
-          "sortOrder": 10,
-          "updatedAt": 1797437904703
-        },
-        {
-          "id": "st_1796909368194_47it",
-          "title": "成語",
-          "done": true,
-          "sortOrder": 11,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1796816577136_bdev",
-          "title": "錯別字",
-          "done": true,
-          "sortOrder": 12,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1796206475263_5843",
-          "title": "先秦、秦漢、魏晉南北朝文學",
-          "done": true,
-          "sortOrder": 13,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1796643951330_te3f",
-          "title": "成語",
-          "done": true,
-          "sortOrder": 14,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1796644031094_fnv0",
-          "title": "錯別字",
-          "done": true,
-          "sortOrder": 15,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1796921112176_vfh1",
-          "title": "成語",
-          "done": true,
-          "sortOrder": 16,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1797011305558_9wg5",
-          "title": "成語",
-          "done": true,
-          "sortOrder": 17,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1797181158956_55a4",
-          "title": "成語",
-          "done": true,
-          "sortOrder": 18,
-          "updatedAt": 1797347439710
-        },
-        {
-          "id": "st_1797344535677_yooa",
-          "title": "文言實詞",
-          "done": true,
-          "sortOrder": 19,
-          "updatedAt": 1797347439710
+          "sortOrder": 8,
+          "updatedAt": 1797957711523
         },
         {
           "id": "st_1797353802678_evx9",
           "title": "成語",
           "done": false,
-          "updatedAt": 1797437943771
+          "sortOrder": 9,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1797957710806_aviv",
+          "title": "病句",
+          "done": false,
+          "sortOrder": 10,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796820946782_zboj",
+          "title": "病句",
+          "done": true,
+          "sortOrder": 11,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1797301151257_t9tk",
+          "title": "成語",
+          "done": true,
+          "sortOrder": 12,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796909368194_47it",
+          "title": "成語",
+          "done": true,
+          "sortOrder": 13,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796816577136_bdev",
+          "title": "錯別字",
+          "done": true,
+          "sortOrder": 14,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796206475263_5843",
+          "title": "先秦、秦漢、魏晉南北朝文學",
+          "done": true,
+          "sortOrder": 15,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796643951330_te3f",
+          "title": "成語",
+          "done": true,
+          "sortOrder": 16,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796644031094_fnv0",
+          "title": "錯別字",
+          "done": true,
+          "sortOrder": 17,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1796921112176_vfh1",
+          "title": "成語",
+          "done": true,
+          "sortOrder": 18,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1797011305558_9wg5",
+          "title": "成語",
+          "done": true,
+          "sortOrder": 19,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1797181158956_55a4",
+          "title": "成語",
+          "done": true,
+          "sortOrder": 20,
+          "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1797344535677_yooa",
+          "title": "文言實詞",
+          "done": true,
+          "sortOrder": 21,
+          "updatedAt": 1797957711523
         }
       ],
-      "updatedAt": 1797957491506
+      "updatedAt": 1797957711523
     },
     {
       "id": "lt_1796205762387",
@@ -618,7 +626,7 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206475263_5843",
         "completedOnDate": "2026-12-02",
-        "updatedAt": 1797347439710
+        "updatedAt": 1797957711523
       }
     ],
     "2026-12-02": [
@@ -636,7 +644,7 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206475263_5843",
         "completedOnDate": "2026-12-02",
-        "updatedAt": 1797347439710
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_1796217352846",
@@ -668,7 +676,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_1796227764925_n7qm",
@@ -732,7 +740,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1796319273246_1_2",
@@ -796,7 +804,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1796471083428_1_3",
@@ -875,7 +883,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1796527211081_1_3",
@@ -983,7 +991,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-07",
         "originTaskId": "dt_1796643945758",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796643951330_te3f",
         "completedOnDate": "2026-12-07"
@@ -999,7 +1007,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-07",
         "originTaskId": "dt_1796644031094",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796644031094_fnv0"
       }
@@ -1018,7 +1026,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1796703752679_1_1",
@@ -1098,7 +1106,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1796816563817_1_1",
@@ -1142,7 +1150,7 @@
         "hoursCounted": false,
         "originDate": "2026-12-09",
         "originTaskId": "dt_1796816577136",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796816577136_bdev",
         "completedOnDate": "2026-12-10"
@@ -1160,7 +1168,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-09",
         "originTaskId": "dt_1796816577136",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796816577136_bdev",
         "completedOnDate": "2026-12-10"
@@ -1222,7 +1230,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-10",
         "originTaskId": "dt_1796909359044",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796909368194_47it",
         "completedOnDate": "2026-12-10"
@@ -1242,7 +1250,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1796921083260_2_2",
@@ -1271,7 +1279,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-11",
         "originTaskId": "dt_1796921112176",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796921112176_vfh1",
         "completedOnDate": "2026-12-11"
@@ -1307,7 +1315,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797011266418_1_2",
@@ -1352,7 +1360,7 @@
         "hoursCounted": false,
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011272778",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797011305558_9wg5",
         "completedOnDate": "2026-12-13"
@@ -1404,7 +1412,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797109912993_1_2",
@@ -1433,7 +1441,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-12",
         "originTaskId": "dt_1797011272778",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797011305558_9wg5",
         "completedOnDate": "2026-12-13"
@@ -1499,7 +1507,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-14",
         "originTaskId": "dt_1797181158956",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797181158956_55a4",
         "completedOnDate": "2026-12-14"
@@ -1517,7 +1525,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797181161811_1_4",
@@ -1581,7 +1589,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797301106908_1_3",
@@ -1641,7 +1649,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-15",
         "originTaskId": "dt_1797301151256",
-        "updatedAt": 1797351908332,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797301151257_t9tk",
         "completedOnDate": "2026-12-15"
@@ -1657,7 +1665,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-15",
         "originTaskId": "dt_1797344525177",
-        "updatedAt": 1797347439710,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797344535677_yooa",
         "completedOnDate": "2026-12-15"
@@ -1677,7 +1685,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797353723713_1_3",
@@ -1737,7 +1745,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797437943771,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -1754,7 +1762,7 @@
         "subtaskId": "st_1797347438710_3pbq",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
-        "updatedAt": 1797437904703
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_1797435535205",
@@ -1785,7 +1793,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797437671146_2_2",
@@ -1814,7 +1822,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797437943771,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -1831,7 +1839,7 @@
         "subtaskId": "st_1797347438710_3pbq",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
-        "updatedAt": 1797437904703
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_1797529997058",
@@ -1878,7 +1886,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797561870376_2_4",
@@ -1891,7 +1899,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797561870376,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -1908,7 +1916,7 @@
         "subtaskId": "st_1797347438710_3pbq",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
-        "updatedAt": 1797561870376
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_1797561979703_70v5",
@@ -1957,7 +1965,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797693208658_1_3",
@@ -1985,7 +1993,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797693208658,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -2002,7 +2010,7 @@
         "subtaskId": "st_1797347438710_3pbq",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
-        "updatedAt": 1797693208658
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797693208658_4_0",
@@ -2067,7 +2075,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797913070394_1_3",
@@ -2095,7 +2103,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797913070394,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -2112,7 +2120,7 @@
         "subtaskId": "st_1797347438710_3pbq",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
-        "updatedAt": 1797913070394
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797913070394_4_0",
@@ -2177,7 +2185,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797913071643_1_3",
@@ -2205,7 +2213,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797913071643,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -2272,7 +2280,7 @@
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1797957491506
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797925066180_1_3",
@@ -2300,7 +2308,7 @@
         "hoursCounted": true,
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353802678",
-        "updatedAt": 1797925066180,
+        "updatedAt": 1797957711523,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797353802678_evx9"
       },
@@ -2317,7 +2325,7 @@
         "subtaskId": "st_1797347438710_3pbq",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353827626_emrr",
-        "updatedAt": 1797925066180
+        "updatedAt": 1797957711523
       },
       {
         "id": "dt_cp_1797925066180_4_0",
@@ -2380,7 +2388,7 @@
         "subtaskId": "st_1796820946782_zboj",
         "originDate": "2026-12-22",
         "originTaskId": "dt_1797925069952_61p2",
-        "updatedAt": 1797953468638,
+        "updatedAt": 1797957711523,
         "completedOnDate": "2026-12-22"
       }
     ]
