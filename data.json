@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798020024073,
+  "updatedAt": 1798020028969,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -55,7 +55,8 @@
     "dt_cp_1797957389086_3_5": 1797957500136,
     "dt_1797957401644_iid7": 1797957501114,
     "dt_1797957417732_gqqx": 1797957502030,
-    "dt_1797957420344_ztyz": 1797957503252
+    "dt_1797957420344_ztyz": 1797957503252,
+    "dt_1798012724019_f3zl": 1798020027194
   },
   "subjects": [
     {
@@ -290,9 +291,9 @@
         {
           "id": "st_1797915806918_bc1q",
           "title": "二項式定理",
-          "done": false,
+          "done": true,
           "sortOrder": 2,
-          "updatedAt": 1798020010944
+          "updatedAt": 1798020024682
         },
         {
           "id": "st_1797949365289_hpxu",
@@ -407,7 +408,7 @@
           "updatedAt": 1798012790008
         }
       ],
-      "updatedAt": 1798020010944
+      "updatedAt": 1798020024682
     },
     {
       "id": "lt_1796206133546",
@@ -2474,28 +2475,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1797915806918_bc1q",
         "originDate": "2026-12-23",
         "originTaskId": "dt_1798012715779_bvge",
-        "updatedAt": 1798020010944
-      },
-      {
-        "id": "dt_1798012724019_f3zl",
-        "title": "概率",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "longTermId": "lt_1796205762387",
-        "subtaskId": "st_1797949365289_hpxu",
-        "originDate": "2026-12-23",
-        "originTaskId": "dt_1798012724019_f3zl",
-        "updatedAt": 1798012790008
+        "updatedAt": 1798020024682,
+        "completedOnDate": "2026-12-23"
       },
       {
         "id": "dt_1798012799704_dkx6",
