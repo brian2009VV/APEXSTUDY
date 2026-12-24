@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798102752327,
+  "updatedAt": 1798102758345,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -3022,11 +3022,11 @@
       "bedtime": "04:00",
       "waketime": "14:00",
       "sleepHours": 10,
-      "sleepQuality": "良好",
+      "sleepQuality": "普通",
       "mood": "專注充實",
       "energy": 4,
       "reflection": "",
-      "updatedAt": 1798102750850
+      "updatedAt": 1798102756320
     },
     "2026-12-26": {
       "bedtime": "23:30",
