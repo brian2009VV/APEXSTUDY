@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798195505485,
+  "updatedAt": 1798197147282,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -314,9 +314,9 @@
         {
           "id": "st_1798136738631_tzoa",
           "title": "概率",
-          "done": false,
+          "done": true,
           "sortOrder": 5,
-          "updatedAt": 1798195503911
+          "updatedAt": 1798197145642
         },
         {
           "id": "st_1797949365289_hpxu",
@@ -417,7 +417,7 @@
           "updatedAt": 1798136740964
         }
       ],
-      "updatedAt": 1798195503911
+      "updatedAt": 1798197145642
     },
     {
       "id": "lt_1796206133546",
@@ -2648,13 +2648,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1798136738631_tzoa",
         "originDate": "2026-12-25",
         "originTaskId": "dt_1798136747837_ctn2",
-        "updatedAt": 1798195503910
+        "updatedAt": 1798197145642,
+        "completedOnDate": "2026-12-25"
       },
       {
         "id": "dt_cp_1798191109299_0_0",
