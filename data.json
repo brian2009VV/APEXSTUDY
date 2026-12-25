@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798212525818,
+  "updatedAt": 1798216390930,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -186,9 +186,9 @@
         {
           "id": "st_1797957710806_aviv",
           "title": "病句",
-          "done": false,
+          "done": true,
           "sortOrder": 10,
-          "updatedAt": 1798212523041
+          "updatedAt": 1798216390134
         },
         {
           "id": "st_1796820946782_zboj",
@@ -268,7 +268,7 @@
           "updatedAt": 1797957711523
         }
       ],
-      "updatedAt": 1798212523041
+      "updatedAt": 1798216390134
     },
     {
       "id": "lt_1796205762387",
@@ -2771,14 +2771,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 0.5,
-        "done": false,
+        "hours": 1,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1797957710806_aviv",
         "originDate": "2026-12-25",
         "originTaskId": "dt_1798212496867_24x2",
-        "updatedAt": 1798212523041
+        "updatedAt": 1798216390134,
+        "completedOnDate": "2026-12-25"
       }
     ]
   },
