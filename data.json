@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798191212670,
+  "updatedAt": 1798191215797,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -3085,10 +3085,10 @@
       "waketime": "11:00",
       "sleepHours": 7.5,
       "sleepQuality": "良好",
-      "mood": "專注充實",
-      "energy": 3,
+      "mood": "突破喜悅",
+      "energy": 4,
       "reflection": "清華初審成功通過！",
-      "updatedAt": 1798191210672
+      "updatedAt": 1798191214089
     },
     "2026-12-19": {
       "bedtime": "20:30",
