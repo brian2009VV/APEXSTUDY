@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798195495038,
+  "updatedAt": 1798195505485,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -316,7 +316,7 @@
           "title": "概率",
           "done": false,
           "sortOrder": 5,
-          "updatedAt": 1798136740964
+          "updatedAt": 1798195503911
         },
         {
           "id": "st_1797949365289_hpxu",
@@ -417,7 +417,7 @@
           "updatedAt": 1798136740964
         }
       ],
-      "updatedAt": 1798136740964
+      "updatedAt": 1798195503911
     },
     {
       "id": "lt_1796206133546",
@@ -2647,14 +2647,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 2,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1798136738631_tzoa",
         "originDate": "2026-12-25",
         "originTaskId": "dt_1798136747837_ctn2",
-        "updatedAt": 1798136747837
+        "updatedAt": 1798195503910
       },
       {
         "id": "dt_cp_1798191109299_0_0",
