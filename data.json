@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798304175682,
+  "updatedAt": 1798304188041,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -272,9 +272,15 @@
           "done": true,
           "sortOrder": 21,
           "updatedAt": 1797957711523
+        },
+        {
+          "id": "st_1798304186586_jq9h",
+          "title": "病句",
+          "done": false,
+          "updatedAt": 1798304186586
         }
       ],
-      "updatedAt": 1798280040610
+      "updatedAt": 1798304186587
     },
     {
       "id": "lt_1796205762387",
@@ -2920,6 +2926,21 @@
         "originDate": "2026-12-26",
         "originTaskId": "dt_1798275513170_osa5",
         "updatedAt": 1798281834374
+      },
+      {
+        "id": "dt_1798304186586",
+        "title": "病句",
+        "category": "語言",
+        "priority": "medium",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-26",
+        "originTaskId": "dt_1798304186586",
+        "updatedAt": 1798304186587,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1798304186586_jq9h"
       }
     ]
   },
