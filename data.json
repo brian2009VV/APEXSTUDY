@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798304207984,
+  "updatedAt": 1798304261715,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -294,143 +294,150 @@
           "title": "複數",
           "done": false,
           "sortOrder": 0,
-          "updatedAt": 1798281869781
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1797162479737_ayba",
           "title": "三角函數",
           "done": false,
           "sortOrder": 1,
-          "updatedAt": 1798281869781
-        },
-        {
-          "id": "st_1797949369531_d0ct",
-          "title": "統計",
-          "done": true,
-          "sortOrder": 2,
-          "updatedAt": 1798304125578
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1798012771280_qver",
           "title": "立幾",
           "done": false,
-          "sortOrder": 3,
-          "updatedAt": 1798281869781
+          "sortOrder": 2,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1798012788284_my5n",
           "title": "導數",
           "done": false,
+          "sortOrder": 3,
+          "updatedAt": 1798304259264
+        },
+        {
+          "id": "st_1798304258446_3vz4",
+          "title": "統計",
+          "done": false,
           "sortOrder": 4,
-          "updatedAt": 1798281869781
+          "updatedAt": 1798304259264
+        },
+        {
+          "id": "st_1797949369531_d0ct",
+          "title": "統計",
+          "done": true,
+          "sortOrder": 5,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1798136738631_tzoa",
           "title": "概率",
           "done": true,
-          "sortOrder": 5,
-          "updatedAt": 1798281869781
+          "sortOrder": 6,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1797949365289_hpxu",
           "title": "概率",
           "done": true,
-          "sortOrder": 6,
-          "updatedAt": 1798281869781
+          "sortOrder": 7,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1797915806918_bc1q",
           "title": "二項式定理",
           "done": true,
-          "sortOrder": 7,
-          "updatedAt": 1798281869781
+          "sortOrder": 8,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1797561611079_uh5o",
           "title": "排列組合",
           "done": true,
-          "sortOrder": 8,
-          "updatedAt": 1798281869781
+          "sortOrder": 9,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796821339415_t2ru",
           "title": "等差數列",
           "done": true,
-          "sortOrder": 9,
-          "updatedAt": 1798281869781
+          "sortOrder": 10,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796821332849_q2pz",
           "title": "等比數列",
           "done": true,
-          "sortOrder": 10,
-          "updatedAt": 1798281869781
+          "sortOrder": 11,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796294192535_zxe0",
           "title": "橢圓",
           "done": true,
-          "sortOrder": 11,
-          "updatedAt": 1798281869781
+          "sortOrder": 12,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796820996429_ehdx",
           "title": "港澳台聯考",
           "done": true,
-          "sortOrder": 12,
-          "updatedAt": 1798281869781
+          "sortOrder": 13,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796553523632_ob1i",
           "title": "直線",
           "done": true,
-          "sortOrder": 13,
-          "updatedAt": 1798281869781
+          "sortOrder": 14,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796553528296_bikz",
           "title": "圓",
           "done": true,
-          "sortOrder": 14,
-          "updatedAt": 1798281869781
+          "sortOrder": 15,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796294155047_xcah",
           "title": "雙曲線",
           "done": true,
-          "sortOrder": 15,
-          "updatedAt": 1798281869781
+          "sortOrder": 16,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796294168909_i2rf",
           "title": "拋物線",
           "done": true,
-          "sortOrder": 16,
-          "updatedAt": 1798281869781
+          "sortOrder": 17,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796351398095_ufoz",
           "title": "向量",
           "done": true,
-          "sortOrder": 17,
-          "updatedAt": 1798281869781
+          "sortOrder": 18,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796217352846_r9bk",
           "title": "特殊數列",
           "done": true,
-          "sortOrder": 18,
-          "updatedAt": 1798281869781
+          "sortOrder": 19,
+          "updatedAt": 1798304259264
         },
         {
           "id": "st_1796227517911_1",
           "title": "港澳台聯考",
           "done": true,
-          "sortOrder": 19,
-          "updatedAt": 1798281869781
+          "sortOrder": 20,
+          "updatedAt": 1798304259264
         }
       ],
-      "updatedAt": 1798304125578
+      "updatedAt": 1798304259264
     },
     {
       "id": "lt_1796206133546",
@@ -752,7 +759,7 @@
         "originTaskId": "dt_1796217352846",
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1796217352846_r9bk",
-        "updatedAt": 1798281869781
+        "updatedAt": 1798304259264
       }
     ],
     "2026-12-03": [
@@ -784,7 +791,7 @@
         "subtaskId": "st_1796227517911_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227764925_n7qm",
-        "updatedAt": 1798281869781
+        "updatedAt": 1798304259264
       },
       {
         "id": "dt_1796227944618_u80t",
@@ -880,7 +887,7 @@
         "subtaskId": "st_1796351398095_ufoz",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796351413349_75ck",
-        "updatedAt": 1798281869781
+        "updatedAt": 1798304259264
       }
     ],
     "2026-12-05": [
@@ -928,7 +935,7 @@
         "subtaskId": "st_1796351398095_ufoz",
         "originDate": "2026-12-04",
         "originTaskId": "dt_1796351413349_75ck",
-        "updatedAt": 1798281869781
+        "updatedAt": 1798304259264
       },
       {
         "id": "dt_1796471143999_y4ov",
@@ -1023,7 +1030,7 @@
         "subtaskId": "st_1796294155047_xcah",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527376887_x26l",
-        "updatedAt": 1798281869781
+        "updatedAt": 1798304259264
       },
       {
         "id": "dt_1796527377390_zg2s",
@@ -1038,7 +1045,7 @@
         "subtaskId": "st_1796294168909_i2rf",
         "originDate": "2026-12-06",
         "originTaskId": "dt_1796527377390_zg2s",
-        "updatedAt": 1798281869781
+        "updatedAt": 1798304259264
       }
     ],
     "2026-12-07": [
@@ -1165,7 +1172,7 @@
         "subtaskId": "st_1796553523632_ob1i",
         "originDate": "2026-12-08",
         "originTaskId": "dt_1796737791291_jnos",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-08"
       },
       {
@@ -1181,7 +1188,7 @@
         "subtaskId": "st_1796553528296_bikz",
         "originDate": "2026-12-08",
         "originTaskId": "dt_1796737791859_sk2h",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-08"
       }
     ],
@@ -1390,7 +1397,7 @@
         "subtaskId": "st_1796294192535_zxe0",
         "originDate": "2026-12-11",
         "originTaskId": "dt_1796921121406_a734",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-12"
       }
     ],
@@ -1439,7 +1446,7 @@
         "subtaskId": "st_1796294192535_zxe0",
         "originDate": "2026-12-11",
         "originTaskId": "dt_1796921121406_a734",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-12"
       },
       {
@@ -1584,7 +1591,7 @@
         "subtaskId": "st_1796820996429_ehdx",
         "originDate": "2026-12-13",
         "originTaskId": "dt_1797152379931_svl9",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-13"
       }
     ],
@@ -1714,7 +1721,7 @@
         "subtaskId": "st_1796821339415_t2ru",
         "originDate": "2026-12-15",
         "originTaskId": "dt_1797301111723_kz0y",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-15"
       },
       {
@@ -1811,7 +1818,7 @@
         "subtaskId": "st_1796821332849_q2pz",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353725124_0qyq",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-17"
       },
       {
@@ -1905,7 +1912,7 @@
         "subtaskId": "st_1796821332849_q2pz",
         "originDate": "2026-12-16",
         "originTaskId": "dt_1797353725124_0qyq",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-17"
       },
       {
@@ -1968,7 +1975,7 @@
         "subtaskId": "st_1797561611079_uh5o",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561613727_41xr",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-22"
       },
       {
@@ -2126,7 +2133,7 @@
         "subtaskId": "st_1797561611079_uh5o",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561613727_41xr",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-22"
       },
       {
@@ -2238,7 +2245,7 @@
         "subtaskId": "st_1797561611079_uh5o",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561613727_41xr",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-22"
       },
       {
@@ -2335,7 +2342,7 @@
         "subtaskId": "st_1797561611079_uh5o",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561613727_41xr",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-22"
       },
       {
@@ -2447,7 +2454,7 @@
         "subtaskId": "st_1797561611079_uh5o",
         "originDate": "2026-12-18",
         "originTaskId": "dt_1797561613727_41xr",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-22"
       },
       {
@@ -2575,7 +2582,7 @@
         "subtaskId": "st_1797915806918_bc1q",
         "originDate": "2026-12-23",
         "originTaskId": "dt_1798012715779_bvge",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-23"
       },
       {
@@ -2655,7 +2662,7 @@
         "subtaskId": "st_1797949365289_hpxu",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102694000_uuxh",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-24"
       },
       {
@@ -2720,7 +2727,7 @@
         "subtaskId": "st_1798136738631_tzoa",
         "originDate": "2026-12-25",
         "originTaskId": "dt_1798136747837_ctn2",
-        "updatedAt": 1798281869781,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-25"
       },
       {
@@ -2909,7 +2916,7 @@
         "subtaskId": "st_1797949369531_d0ct",
         "originDate": "2026-12-26",
         "originTaskId": "dt_1798273409452_fng2",
-        "updatedAt": 1798304125578,
+        "updatedAt": 1798304259264,
         "completedOnDate": "2026-12-26"
       },
       {
