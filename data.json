@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798304109560,
+  "updatedAt": 1798304127275,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -300,7 +300,7 @@
           "title": "統計",
           "done": true,
           "sortOrder": 2,
-          "updatedAt": 1798304107554
+          "updatedAt": 1798304125578
         },
         {
           "id": "st_1798012771280_qver",
@@ -422,7 +422,7 @@
           "updatedAt": 1798281869781
         }
       ],
-      "updatedAt": 1798304107554
+      "updatedAt": 1798304125578
     },
     {
       "id": "lt_1796206133546",
@@ -2894,14 +2894,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 3,
+        "hours": 2.5,
         "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1797949369531_d0ct",
         "originDate": "2026-12-26",
         "originTaskId": "dt_1798273409452_fng2",
-        "updatedAt": 1798304107554,
+        "updatedAt": 1798304125578,
         "completedOnDate": "2026-12-26"
       },
       {
