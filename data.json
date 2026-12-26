@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798279404274,
+  "updatedAt": 1798279415710,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -433,9 +433,9 @@
         {
           "id": "st_1797162328897_9x33",
           "title": "情態動詞",
-          "done": false,
+          "done": true,
           "sortOrder": 0,
-          "updatedAt": 1798212458445
+          "updatedAt": 1798279414308
         },
         {
           "id": "st_1797248224590_aq8k",
@@ -606,7 +606,7 @@
           "updatedAt": 1798212458445
         }
       ],
-      "updatedAt": 1798212458445
+      "updatedAt": 1798279414308
     },
     {
       "id": "lt_1796206146425",
@@ -2635,14 +2635,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "hours": 1.5,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162328897_9x33",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102734798_kqxe",
-        "updatedAt": 1798212458445
+        "updatedAt": 1798279414307,
+        "completedOnDate": "2026-12-26"
       },
       {
         "id": "dt_1798102736960_qast",
@@ -2744,14 +2745,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "hours": 1.5,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162328897_9x33",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102734798_kqxe",
-        "updatedAt": 1798212458445
+        "updatedAt": 1798279414308,
+        "completedOnDate": "2026-12-26"
       },
       {
         "id": "dt_cp_1798191109299_5_6",
@@ -2822,14 +2824,15 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
-        "done": false,
+        "hours": 1.5,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797162328897_9x33",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102734798_kqxe",
-        "updatedAt": 1798273389202
+        "updatedAt": 1798279414308,
+        "completedOnDate": "2026-12-26"
       },
       {
         "id": "dt_cp_1798273389202_4_6",
