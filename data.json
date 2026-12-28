@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798472477778,
+  "updatedAt": 1798472493346,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -471,9 +471,9 @@
         {
           "id": "st_1798033867608_rutx",
           "title": "高考模擬卷",
-          "done": false,
+          "done": true,
           "sortOrder": 2,
-          "updatedAt": 1798281834373
+          "updatedAt": 1798472492075
         },
         {
           "id": "st_1798033875476_pk2u",
@@ -665,7 +665,7 @@
           "updatedAt": 1798281834373
         }
       ],
-      "updatedAt": 1798281834374
+      "updatedAt": 1798472492075
     },
     {
       "id": "lt_1796206146425",
@@ -2934,13 +2934,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798033867608_rutx",
         "originDate": "2026-12-26",
         "originTaskId": "dt_1798275513170_osa5",
-        "updatedAt": 1798281834374
+        "updatedAt": 1798472492074,
+        "completedOnDate": "2026-12-28"
       },
       {
         "id": "dt_1798304186586",
@@ -2997,13 +2998,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798033867608_rutx",
         "originDate": "2026-12-26",
         "originTaskId": "dt_1798275513170_osa5",
-        "updatedAt": 1798339491882
+        "updatedAt": 1798472492075,
+        "completedOnDate": "2026-12-28"
       },
       {
         "id": "dt_1798339503523_0cm2",
@@ -3104,13 +3106,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798033867608_rutx",
         "originDate": "2026-12-26",
         "originTaskId": "dt_1798275513170_osa5",
-        "updatedAt": 1798461934427
+        "updatedAt": 1798472492075,
+        "completedOnDate": "2026-12-28"
       },
       {
         "id": "dt_cp_1798461934427_4_3",
