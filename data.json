@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798568909231,
+  "updatedAt": 1798568923880,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -136,9 +136,9 @@
         {
           "id": "st_1796206442633_1",
           "title": "唐宋、元明清文學",
-          "done": true,
+          "done": false,
           "sortOrder": 0,
-          "updatedAt": 1798568905656
+          "updatedAt": 1798568922462
         },
         {
           "id": "st_1796206442633_2",
@@ -192,16 +192,16 @@
         {
           "id": "st_1798565973616_ketu",
           "title": "標點符號",
-          "done": true,
+          "done": false,
           "sortOrder": 8,
-          "updatedAt": 1798568900073
+          "updatedAt": 1798568920363
         },
         {
           "id": "st_1798565981928_m5f4",
           "title": "修辭手法",
-          "done": true,
+          "done": false,
           "sortOrder": 9,
-          "updatedAt": 1798568900591
+          "updatedAt": 1798568920727
         },
         {
           "id": "st_1797347438710_3pbq",
@@ -325,17 +325,17 @@
         {
           "id": "st_1798566139164_ihff",
           "title": "病句",
-          "done": true,
-          "updatedAt": 1798568901219
+          "done": false,
+          "updatedAt": 1798568921047
         },
         {
           "id": "st_1798566522392_5daq",
           "title": "文言實詞",
-          "done": true,
-          "updatedAt": 1798568902610
+          "done": false,
+          "updatedAt": 1798568921410
         }
       ],
-      "updatedAt": 1798568905656
+      "updatedAt": 1798568922462
     },
     {
       "id": "lt_1796205762387",
@@ -375,9 +375,9 @@
         {
           "id": "st_1798304258446_3vz4",
           "title": "統計",
-          "done": true,
+          "done": false,
           "sortOrder": 4,
-          "updatedAt": 1798568904767
+          "updatedAt": 1798568922069
         },
         {
           "id": "st_1797949369531_d0ct",
@@ -492,7 +492,7 @@
           "updatedAt": 1798304259264
         }
       ],
-      "updatedAt": 1798568904767
+      "updatedAt": 1798568922069
     },
     {
       "id": "lt_1796206133546",
@@ -532,16 +532,16 @@
         {
           "id": "st_1798212457857_9n89",
           "title": "高考英文詞匯",
-          "done": true,
+          "done": false,
           "sortOrder": 4,
-          "updatedAt": 1798568904329
+          "updatedAt": 1798568921731
         },
         {
           "id": "st_1798281799722_ijob",
           "title": "被動語態",
-          "done": true,
+          "done": false,
           "sortOrder": 5,
-          "updatedAt": 1798568899174
+          "updatedAt": 1798568919279
         },
         {
           "id": "st_1798281804487_mtp9",
@@ -553,9 +553,9 @@
         {
           "id": "st_1798281816423_6sbx",
           "title": "語法填空",
-          "done": true,
+          "done": false,
           "sortOrder": 7,
-          "updatedAt": 1798568898645
+          "updatedAt": 1798568919853
         },
         {
           "id": "st_1798281817775_vmxf",
@@ -567,9 +567,9 @@
         {
           "id": "st_1798281833775_mjov",
           "title": "閱讀理解",
-          "done": true,
+          "done": false,
           "sortOrder": 9,
-          "updatedAt": 1798568898113
+          "updatedAt": 1798568918725
         },
         {
           "id": "st_1797162328897_9x33",
@@ -712,7 +712,7 @@
           "updatedAt": 1798281834373
         }
       ],
-      "updatedAt": 1798568904329
+      "updatedAt": 1798568921731
     },
     {
       "id": "lt_1796206146425",
@@ -825,14 +825,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_1796227764925_n7qm",
@@ -890,14 +889,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1796319273246_1_2",
@@ -955,14 +953,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1796471083428_1_3",
@@ -1035,14 +1032,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1796527211081_1_3",
@@ -1179,14 +1175,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1796703752679_1_1",
@@ -1260,14 +1255,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1796816563817_1_1",
@@ -1405,14 +1399,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1796921083260_2_2",
@@ -1471,14 +1464,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797011266418_1_2",
@@ -1569,14 +1561,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797109912993_1_2",
@@ -1683,14 +1674,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797181161811_1_4",
@@ -1749,14 +1739,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797301106908_1_3",
@@ -1847,14 +1836,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797353723713_1_3",
@@ -1959,14 +1947,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797437671146_2_2",
@@ -2055,14 +2042,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797561870376_2_4",
@@ -2137,14 +2123,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797693208658_1_3",
@@ -2251,14 +2236,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797913070394_1_3",
@@ -2365,14 +2349,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797913071643_1_3",
@@ -2463,14 +2446,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1797925066180_1_3",
@@ -2593,14 +2575,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905655,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798012709032_1_3",
@@ -2691,14 +2672,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798102677974_1_3",
@@ -2821,14 +2801,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798191109299_1_3",
@@ -2935,14 +2914,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798273389202_1_5",
@@ -3049,14 +3027,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798339491882_1_5",
@@ -3097,14 +3074,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1798304258446_3vz4",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339503523_0cm2",
-        "updatedAt": 1798568904767,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922069
       },
       {
         "id": "dt_1798339521698_rt8l",
@@ -3129,14 +3105,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798568904329,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568921731
       },
       {
         "id": "dt_1798339567530",
@@ -3163,14 +3138,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798461934427_1_5",
@@ -3211,14 +3185,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1798304258446_3vz4",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339503523_0cm2",
-        "updatedAt": 1798568904767,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922069
       },
       {
         "id": "dt_cp_1798461934427_5_4",
@@ -3243,14 +3216,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798568904329,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568921731
       },
       {
         "id": "dt_cp_1798461934427_7_6",
@@ -3277,14 +3249,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798557550893_1_5",
@@ -3325,14 +3296,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1798304258446_3vz4",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339503523_0cm2",
-        "updatedAt": 1798568904767,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922069
       },
       {
         "id": "dt_cp_1798557550893_4_5",
@@ -3341,14 +3311,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798568904329,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568921731
       },
       {
         "id": "dt_cp_1798557550893_5_6",
@@ -3391,14 +3360,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 3,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1796206442633_1",
         "originDate": "2026-12-03",
         "originTaskId": "dt_1796227762578_9h6s",
-        "updatedAt": 1798568905656,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922462
       },
       {
         "id": "dt_cp_1798568804489_1_3",
@@ -3407,14 +3375,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205762387",
         "subtaskId": "st_1798304258446_3vz4",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339503523_0cm2",
-        "updatedAt": 1798568904767,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568922069
       },
       {
         "id": "dt_cp_1798568804489_2_5",
@@ -3423,14 +3390,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798568904329,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568921731
       },
       {
         "id": "dt_1798568810995_8nmh",
@@ -3439,14 +3405,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798566522392_5daq",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568810995_8nmh",
-        "updatedAt": 1798568902610,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568921410
       },
       {
         "id": "dt_1798568812327_tq0j",
@@ -3455,14 +3420,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798566139164_ihff",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568812327_tq0j",
-        "updatedAt": 1798568901219,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568921047
       },
       {
         "id": "dt_1798568814357_q06g",
@@ -3471,14 +3435,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565981928_m5f4",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568814357_q06g",
-        "updatedAt": 1798568900591,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568920727
       },
       {
         "id": "dt_1798568815455_rvmo",
@@ -3487,14 +3450,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565973616_ketu",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568815455_rvmo",
-        "updatedAt": 1798568900073,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568920363
       },
       {
         "id": "dt_1798568822945_hnyk",
@@ -3503,14 +3465,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798281799722_ijob",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568822945_hnyk",
-        "updatedAt": 1798568899174,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568919279
       },
       {
         "id": "dt_1798568823921_ak3f",
@@ -3519,14 +3480,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798281816423_6sbx",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568823921_ak3f",
-        "updatedAt": 1798568898645,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568919853
       },
       {
         "id": "dt_1798568827590_w7gp",
@@ -3535,14 +3495,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798281833775_mjov",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568827590_w7gp",
-        "updatedAt": 1798568898113,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798568918725
       }
     ]
   },
