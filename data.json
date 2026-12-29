@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798562868336,
+  "updatedAt": 1798562876617,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -291,11 +291,11 @@
         {
           "id": "st_1798557666002_rydy",
           "title": "標點符號",
-          "done": false,
-          "updatedAt": 1798562865616
+          "done": true,
+          "updatedAt": 1798562875161
         }
       ],
-      "updatedAt": 1798562865616
+      "updatedAt": 1798562875161
     },
     {
       "id": "lt_1796205762387",
@@ -3286,13 +3286,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2026-12-29",
         "originTaskId": "dt_1798557666001",
-        "updatedAt": 1798562865616,
+        "updatedAt": 1798562875161,
         "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1798557666002_rydy"
+        "subtaskId": "st_1798557666002_rydy",
+        "completedOnDate": "2026-12-29"
       }
     ]
   },
