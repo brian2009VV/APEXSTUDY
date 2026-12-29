@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798566142058,
+  "updatedAt": 1798566524175,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -316,9 +316,15 @@
           "title": "病句",
           "done": false,
           "updatedAt": 1798566139164
+        },
+        {
+          "id": "st_1798566522392_5daq",
+          "title": "文言實詞",
+          "done": false,
+          "updatedAt": 1798566522392
         }
       ],
-      "updatedAt": 1798566139164
+      "updatedAt": 1798566522392
     },
     {
       "id": "lt_1796205762387",
@@ -3467,6 +3473,21 @@
         "updatedAt": 1798566139164,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798566139164_ihff"
+      },
+      {
+        "id": "dt_1798566522392",
+        "title": "文言實詞",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 2,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-30",
+        "originTaskId": "dt_1798566522392",
+        "updatedAt": 1798566522392,
+        "longTermId": "lt_1796205528542",
+        "subtaskId": "st_1798566522392_5daq"
       }
     ]
   },
