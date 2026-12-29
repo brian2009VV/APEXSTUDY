@@ -614,7 +614,11 @@
                   <span>歷史累計學習時數</span>
                 </div>
                 <div id="stat-alltime-hours" class="text-2xl sm:text-3xl font-black mt-1">0.0 <span class="text-sm font-normal text-zinc-500">hr</span></div>
-                <div id="stat-alltime-days" class="text-[11px] text-zinc-400 mt-1">累計 0 天有完成紀錄</div>
+                <div class="text-[11px] text-zinc-400 mt-1 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
+                  <span id="stat-alltime-days">累計 0 天有完成紀錄</span>
+                  <span>·</span>
+                  <span id="stat-alltime-avg-hours" class="text-crimson-500 dark:text-crimson-400 font-semibold">平均每天 0.0 hr</span>
+                </div>
               </div>
               <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-crimson-600/15 text-crimson-500 border border-crimson-500/30 shrink-0">ALL TIME</span>
             </div>
@@ -4692,6 +4696,9 @@
       const allTimeComp = allTimeTotalTasks > 0
         ? Math.round((allTimeDoneTasks / allTimeTotalTasks) * 100)
         : 0;
+      const allTimeAvgHours = allTimeActiveDays > 0
+        ? (allTimeStudyHours / allTimeActiveDays)
+        : 0;
 
       const allTimeCompEl = document.getElementById('stat-alltime-completion');
       if (allTimeCompEl) {
@@ -4700,9 +4707,13 @@
         document.getElementById('stat-alltime-progress-bar').style.width = `${allTimeComp}%`;
         document.getElementById('stat-alltime-hours').innerHTML = `${allTimeStudyHours.toFixed(1)} <span class="text-sm font-normal text-zinc-500">hr</span>`;
         document.getElementById('stat-alltime-days').textContent = `累計 ${allTimeActiveDays} 天有完成紀錄`;
+        const avgHoursEl = document.getElementById('stat-alltime-avg-hours');
+        if (avgHoursEl) {
+          avgHoursEl.textContent = `平均每天 ${allTimeAvgHours.toFixed(1)} hr`;
+        }
       }
 
-      // 區間統計（近 7 天 / 近 30 天）
+      // 計算區間統計（近 7 天 / 近 30 天）
       const dates = [];
       const labels = [];
       const completedHoursArr = [];
