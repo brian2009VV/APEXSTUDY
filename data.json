@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798567659553,
+  "updatedAt": 1798567664378,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -73,7 +73,13 @@
     "dt_cp_1798566102026_1_4": 1798567350580,
     "dt_cp_1798566102026_0_0": 1798567657487,
     "dt_cp_1798566102026_2_3": 1798567658410,
-    "dt_cp_1798566102026_3_5": 1798567659197
+    "dt_cp_1798566102026_3_5": 1798567659197,
+    "dt_1798566108812_qhtd": 1798567660049,
+    "dt_1798566110291_vj8p": 1798567660909,
+    "dt_1798566120772_q6p7": 1798567661654,
+    "dt_1798566121574_dqxn": 1798567662487,
+    "dt_1798566139164": 1798567663266,
+    "dt_1798566522392": 1798567664115
   },
   "subjects": [
     {
@@ -3344,98 +3350,6 @@
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798557666002_rydy",
         "completedOnDate": "2026-12-29"
-      }
-    ],
-    "2026-12-30": [
-      {
-        "id": "dt_1798566108812_qhtd",
-        "title": "被動語態",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "longTermId": "lt_1796206133546",
-        "subtaskId": "st_1798281799722_ijob",
-        "originDate": "2026-12-30",
-        "originTaskId": "dt_1798566108812_qhtd",
-        "updatedAt": 1798566108812
-      },
-      {
-        "id": "dt_1798566110291_vj8p",
-        "title": "語法填空",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "longTermId": "lt_1796206133546",
-        "subtaskId": "st_1798281816423_6sbx",
-        "originDate": "2026-12-30",
-        "originTaskId": "dt_1798566110291_vj8p",
-        "updatedAt": 1798566110291
-      },
-      {
-        "id": "dt_1798566120772_q6p7",
-        "title": "修辭手法",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1798565981928_m5f4",
-        "originDate": "2026-12-30",
-        "originTaskId": "dt_1798566120772_q6p7",
-        "updatedAt": 1798566120772
-      },
-      {
-        "id": "dt_1798566121574_dqxn",
-        "title": "標點符號",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1798565973616_ketu",
-        "originDate": "2026-12-30",
-        "originTaskId": "dt_1798566121574_dqxn",
-        "updatedAt": 1798566121574
-      },
-      {
-        "id": "dt_1798566139164",
-        "title": "病句",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 1,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-30",
-        "originTaskId": "dt_1798566139164",
-        "updatedAt": 1798566139164,
-        "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1798566139164_ihff"
-      },
-      {
-        "id": "dt_1798566522392",
-        "title": "文言實詞",
-        "category": "學術",
-        "priority": "high",
-        "timeSlot": "",
-        "hours": 2,
-        "done": false,
-        "hoursCounted": true,
-        "originDate": "2026-12-30",
-        "originTaskId": "dt_1798566522392",
-        "updatedAt": 1798566522392,
-        "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1798566522392_5daq"
       }
     ]
   },
