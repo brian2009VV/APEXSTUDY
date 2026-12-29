@@ -585,6 +585,42 @@
           </div>
         </div>
 
+        <!-- 歷史總計（ALL TIME - 不受近 7 / 30 天篩選影響，無圖表） -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div class="p-4 rounded-xl bg-zinc-100/80 dark:bg-obsidian-850 border border-crimson-500/30 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-crimson-600"></div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="pl-2">
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid fa-layer-group text-crimson-500"></i>
+                  <span>歷史總計任務完成率</span>
+                </div>
+                <div id="stat-alltime-completion" class="text-2xl sm:text-3xl font-black text-crimson-500 mt-1">0%</div>
+                <div id="stat-alltime-tasks" class="text-[11px] text-zinc-400 mt-1">總計已完成 0 / 0 項任務</div>
+              </div>
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-crimson-600/15 text-crimson-500 border border-crimson-500/30 shrink-0">ALL TIME</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-obsidian-800 overflow-hidden mt-3 ml-2" style="width: calc(100% - 0.5rem);">
+              <div id="stat-alltime-progress-bar" class="h-full bg-gradient-to-r from-crimson-700 to-crimson-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-zinc-100/80 dark:bg-obsidian-850 border border-crimson-500/30 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-crimson-600"></div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="pl-2">
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid fa-clock text-crimson-500"></i>
+                  <span>歷史累計學習時數</span>
+                </div>
+                <div id="stat-alltime-hours" class="text-2xl sm:text-3xl font-black mt-1">0.0 <span class="text-sm font-normal text-zinc-500">hr</span></div>
+                <div id="stat-alltime-days" class="text-[11px] text-zinc-400 mt-1">累計 0 天有完成紀錄</div>
+              </div>
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-crimson-600/15 text-crimson-500 border border-crimson-500/30 shrink-0">ALL TIME</span>
+            </div>
+          </div>
+        </div>
+
         <!-- 統計摘要卡片 -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="p-4 rounded-xl bg-zinc-50 dark:bg-obsidian-850 border border-zinc-200/80 dark:border-zinc-800">
@@ -1243,7 +1279,7 @@
     };
 
     // ==================== 墓碑刪除標記與清理工具 (Tombstone Deletion Sync) ====================
-    const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000; // 保留 90 天刪除紀錄
+    const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 
     function pruneDeletedIds(rawDeletedIds) {
       const result = {};
@@ -1474,7 +1510,6 @@
       };
     }
 
-    // 時間戳優先陣列合併（確保較新一方的陣列排列順序與子任務手動排序完全保留、不被舊順序蓋回）
     function mergeStates(localState, remoteState) {
       if (!remoteState || typeof remoteState !== 'object') return normalizeStateStructure(localState);
       if (!localState || typeof localState !== 'object') return normalizeStateStructure(remoteState);
@@ -2488,7 +2523,7 @@
       }
     }
 
-    // ==================== 1. 最終目標管理 (含即時進度調整與確認刪除) ====================
+    // ==================== 1. 最終目標管理 ====================
     function renderGoals() {
       const container = document.getElementById('ultimate-goals-list');
       if (!appState.goals.length) {
@@ -2637,7 +2672,7 @@
       });
     };
 
-    // ==================== 2. 重要日子倒數管理（無標籤純淨設計 + 確認刪除） ====================
+    // ==================== 2. 重要日子倒數管理 ====================
     function renderKeyDates() {
       const container = document.getElementById('key-dates-list');
       if (!appState.keyDates.length) {
@@ -2744,7 +2779,7 @@
       });
     };
 
-    // ==================== 互動月曆總覽視圖 (Calendar View) ====================
+    // ==================== 互動月曆總覽視圖 ====================
     window.jumpToCalendarDate = function(dateStr) {
       if (!dateStr) return;
       selectedDate = dateStr;
@@ -2924,7 +2959,7 @@
       `;
     }
 
-    // ==================== 3. 長期任務與階段里程碑（全日期雙向同步 + 確認刪除） ====================
+    // ==================== 3. 長期任務與階段里程碑 ====================
     function populateExistingLongTermSelect(selectEl) {
       if (!selectEl) return;
       const list = appState.longTasks || [];
@@ -3048,7 +3083,6 @@
       }
     }
 
-    // 全日期唯一排程檢索：優先檢查選定當日 (selectedDate)，再檢查其他日期
     function findScheduledDailyRecord(ltId, stId = null) {
       if (!ltId || !appState.dailyPlans) return null;
       const activeDayList = appState.dailyPlans[selectedDate];
@@ -3097,7 +3131,6 @@
 
       container.innerHTML = sortedFiltered.map(lt => {
         const rawSubtasks = Array.isArray(lt.subtasks) ? lt.subtasks : [];
-        // 未完成的子任務排在上方（保留原自訂順序），已完成的子任務排在最底部
         const subtasks = [...rawSubtasks].sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)));
         const total = subtasks.length;
         const doneCount = subtasks.filter(s => s.done).length;
@@ -3382,7 +3415,6 @@
       }
     };
 
-    // 確保編輯長期任務時：未完成子任務在上，已完成子任務自動排列在最底部
     function sortModalSubtaskDrafts() {
       const unfinished = modalSubtaskDrafts.filter(st => !st.done);
       const finished = modalSubtaskDrafts.filter(st => Boolean(st.done));
@@ -4501,7 +4533,7 @@
       openModal('import-lt-modal');
     };
 
-    // ==================== 5. 每日身心狀態與心得日誌（純自動計算睡眠時長） ====================
+    // ==================== 5. 每日身心狀態與心得日誌 ====================
     function getOrCreateJournal(dateStr) {
       if (!appState.journals[dateStr]) {
         appState.journals[dateStr] = {
@@ -4634,6 +4666,43 @@
     };
 
     function renderAnalyticsCharts() {
+      // 計算歷史總計（ALL TIME - 不受近 7 天 / 近 30 天篩選影響）
+      let allTimeTotalTasks = 0;
+      let allTimeDoneTasks = 0;
+      let allTimeStudyHours = 0;
+      let allTimeActiveDays = 0;
+
+      Object.values(appState.dailyPlans || {}).forEach(dayTasks => {
+        if (!Array.isArray(dayTasks) || dayTasks.length === 0) return;
+        let hasDoneToday = false;
+        dayTasks.forEach(t => {
+          allTimeTotalTasks++;
+          if (t.done) {
+            allTimeDoneTasks++;
+            hasDoneToday = true;
+            // 沿用 hoursCounted !== false 規則，避免跨日補做任務重複計算學習時數
+            if (t.hoursCounted !== false) {
+              allTimeStudyHours += Number(t.hours) || 0;
+            }
+          }
+        });
+        if (hasDoneToday) allTimeActiveDays++;
+      });
+
+      const allTimeComp = allTimeTotalTasks > 0
+        ? Math.round((allTimeDoneTasks / allTimeTotalTasks) * 100)
+        : 0;
+
+      const allTimeCompEl = document.getElementById('stat-alltime-completion');
+      if (allTimeCompEl) {
+        allTimeCompEl.textContent = `${allTimeComp}%`;
+        document.getElementById('stat-alltime-tasks').textContent = `總計已完成 ${allTimeDoneTasks} / ${allTimeTotalTasks} 項任務`;
+        document.getElementById('stat-alltime-progress-bar').style.width = `${allTimeComp}%`;
+        document.getElementById('stat-alltime-hours').innerHTML = `${allTimeStudyHours.toFixed(1)} <span class="text-sm font-normal text-zinc-500">hr</span>`;
+        document.getElementById('stat-alltime-days').textContent = `累計 ${allTimeActiveDays} 天有完成紀錄`;
+      }
+
+      // 區間統計（近 7 天 / 近 30 天）
       const dates = [];
       const labels = [];
       const completedHoursArr = [];
