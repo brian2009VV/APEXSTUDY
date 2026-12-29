@@ -4679,10 +4679,10 @@
           allTimeTotalTasks++;
           if (t.done) {
             allTimeDoneTasks++;
-            hasDoneToday = true;
-            // 沿用 hoursCounted !== false 規則，避免跨日補做任務重複計算學習時數
+            // 沿用 hoursCounted !== false 規則，避免跨日補做任務重複計算學習時數與有效完成天數
             if (t.hoursCounted !== false) {
               allTimeStudyHours += Number(t.hours) || 0;
+              hasDoneToday = true;
             }
           }
         });
