@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798566057929,
+  "updatedAt": 1798566069411,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -488,9 +488,9 @@
         {
           "id": "st_1797957309380_79ff",
           "title": "七選五",
-          "done": false,
+          "done": true,
           "sortOrder": 1,
-          "updatedAt": 1798281834373
+          "updatedAt": 1798566068006
         },
         {
           "id": "st_1798033867608_rutx",
@@ -689,7 +689,7 @@
           "updatedAt": 1798281834373
         }
       ],
-      "updatedAt": 1798472492075
+      "updatedAt": 1798566068006
     },
     {
       "id": "lt_1796206146425",
@@ -2712,13 +2712,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797957309380_79ff",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102730012_7a7x",
-        "updatedAt": 1798281834374
+        "updatedAt": 1798566068006,
+        "completedOnDate": "2026-12-29"
       },
       {
         "id": "dt_1798102734798_kqxe",
@@ -2824,13 +2825,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797957309380_79ff",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102730012_7a7x",
-        "updatedAt": 1798281834374
+        "updatedAt": 1798566068006,
+        "completedOnDate": "2026-12-29"
       },
       {
         "id": "dt_cp_1798191109299_4_5",
@@ -3255,13 +3257,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 0.5,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1797957309380_79ff",
         "originDate": "2026-12-24",
         "originTaskId": "dt_1798102730012_7a7x",
-        "updatedAt": 1798557550893
+        "updatedAt": 1798566068006,
+        "completedOnDate": "2026-12-29"
       },
       {
         "id": "dt_cp_1798557550893_3_3",
