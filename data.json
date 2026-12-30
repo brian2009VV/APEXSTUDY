@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798652925989,
+  "updatedAt": 1798652931979,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -326,8 +326,8 @@
         {
           "id": "st_1798566139164_ihff",
           "title": "病句",
-          "done": true,
-          "updatedAt": 1798652923958
+          "done": false,
+          "updatedAt": 1798652930576
         },
         {
           "id": "st_1798566522392_5daq",
@@ -336,7 +336,7 @@
           "updatedAt": 1798569174956
         }
       ],
-      "updatedAt": 1798652923958
+      "updatedAt": 1798652930576
     },
     {
       "id": "lt_1796205762387",
@@ -3412,14 +3412,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798566139164_ihff",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568812327_tq0j",
-        "updatedAt": 1798652923958,
-        "completedOnDate": "2026-12-30"
+        "updatedAt": 1798652930576
       },
       {
         "id": "dt_1798568814357_q06g",
