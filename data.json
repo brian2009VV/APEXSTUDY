@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798643934239,
+  "updatedAt": 1798643961792,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -491,9 +491,15 @@
           "done": true,
           "sortOrder": 20,
           "updatedAt": 1798304259264
+        },
+        {
+          "id": "st_1798643960181_sxo8",
+          "title": "綜合練習",
+          "done": false,
+          "updatedAt": 1798643960181
         }
       ],
-      "updatedAt": 1798568922069
+      "updatedAt": 1798643960181
     },
     {
       "id": "lt_1796206133546",
@@ -3491,6 +3497,21 @@
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568827590_w7gp",
         "updatedAt": 1798569030637
+      },
+      {
+        "id": "dt_1798643960180",
+        "title": "綜合練習",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 1,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-30",
+        "originTaskId": "dt_1798643960180",
+        "updatedAt": 1798643960181,
+        "longTermId": "lt_1796205762387",
+        "subtaskId": "st_1798643960181_sxo8"
       }
     ]
   },
