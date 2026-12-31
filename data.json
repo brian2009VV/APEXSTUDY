@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798708150741,
+  "updatedAt": 1798708182518,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -216,9 +216,9 @@
         {
           "id": "st_1798705218596_9oce",
           "title": "修辭手法",
-          "done": false,
+          "done": true,
           "sortOrder": 11,
-          "updatedAt": 1798705227562
+          "updatedAt": 1798708181216
         },
         {
           "id": "st_1798565981928_m5f4",
@@ -347,7 +347,7 @@
           "updatedAt": 1798705219508
         }
       ],
-      "updatedAt": 1798708148972
+      "updatedAt": 1798708181216
     },
     {
       "id": "lt_1796205762387",
@@ -570,9 +570,9 @@
         {
           "id": "st_1798281804487_mtp9",
           "title": "主謂一致",
-          "done": false,
+          "done": true,
           "sortOrder": 6,
-          "updatedAt": 1798281834373
+          "updatedAt": 1798708179898
         },
         {
           "id": "st_1798281816423_6sbx",
@@ -584,9 +584,9 @@
         {
           "id": "st_1798281817775_vmxf",
           "title": "語法填空",
-          "done": false,
+          "done": true,
           "sortOrder": 8,
-          "updatedAt": 1798281834373
+          "updatedAt": 1798708180405
         },
         {
           "id": "st_1798281833775_mjov",
@@ -736,7 +736,7 @@
           "updatedAt": 1798281834373
         }
       ],
-      "updatedAt": 1798643645920
+      "updatedAt": 1798708180405
     },
     {
       "id": "lt_1796206146425",
@@ -3648,13 +3648,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798705218596_9oce",
         "originDate": "2026-12-31",
         "originTaskId": "dt_1798705221938_n4qv",
-        "updatedAt": 1798705227562
+        "updatedAt": 1798708181216,
+        "completedOnDate": "2026-12-31"
       },
       {
         "id": "dt_1798705267932_4hjc",
@@ -3663,13 +3664,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798281817775_vmxf",
         "originDate": "2026-12-31",
         "originTaskId": "dt_1798705267932_4hjc",
-        "updatedAt": 1798705267932
+        "updatedAt": 1798708180405,
+        "completedOnDate": "2026-12-31"
       },
       {
         "id": "dt_1798705269044_2msl",
@@ -3678,13 +3680,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798281804487_mtp9",
         "originDate": "2026-12-31",
         "originTaskId": "dt_1798705269044_2msl",
-        "updatedAt": 1798705269044
+        "updatedAt": 1798708179898,
+        "completedOnDate": "2026-12-31"
       }
     ]
   },
