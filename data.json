@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798705224425,
+  "updatedAt": 1798705229137,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -217,7 +217,7 @@
           "title": "修辭手法",
           "done": false,
           "sortOrder": 11,
-          "updatedAt": 1798705219508
+          "updatedAt": 1798705227562
         },
         {
           "id": "st_1798565981928_m5f4",
@@ -346,7 +346,7 @@
           "updatedAt": 1798705219508
         }
       ],
-      "updatedAt": 1798705219509
+      "updatedAt": 1798705227562
     },
     {
       "id": "lt_1796205762387",
@@ -3644,14 +3644,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 2,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798705218596_9oce",
         "originDate": "2026-12-31",
         "originTaskId": "dt_1798705221938_n4qv",
-        "updatedAt": 1798705221938
+        "updatedAt": 1798705227562
       }
     ]
   },
