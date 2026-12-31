@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798729016048,
+  "updatedAt": 1798729018795,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -195,9 +195,9 @@
         {
           "id": "st_1798565973616_ketu",
           "title": "標點符號",
-          "done": true,
+          "done": false,
           "sortOrder": 8,
-          "updatedAt": 1798729013855
+          "updatedAt": 1798729017135
         },
         {
           "id": "st_1798566139164_ihff",
@@ -347,7 +347,7 @@
           "updatedAt": 1798705219508
         }
       ],
-      "updatedAt": 1798729013855
+      "updatedAt": 1798729017135
     },
     {
       "id": "lt_1796205762387",
@@ -3468,14 +3468,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
-        "hoursCounted": false,
+        "done": false,
+        "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565973616_ketu",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568815455_rvmo",
-        "updatedAt": 1798729013855,
-        "completedOnDate": "2026-12-31"
+        "updatedAt": 1798729017135
       },
       {
         "id": "dt_1798568822945_hnyk",
@@ -3611,14 +3610,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565973616_ketu",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568815455_rvmo",
-        "updatedAt": 1798729013855,
-        "completedOnDate": "2026-12-31"
+        "updatedAt": 1798729017135
       },
       {
         "id": "dt_cp_1798705091848_6_8",
