@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798708206497,
+  "updatedAt": 1798708209798,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -216,9 +216,9 @@
         {
           "id": "st_1798705218596_9oce",
           "title": "修辭手法",
-          "done": true,
+          "done": false,
           "sortOrder": 11,
-          "updatedAt": 1798708181216
+          "updatedAt": 1798708208963
         },
         {
           "id": "st_1798565981928_m5f4",
@@ -347,7 +347,7 @@
           "updatedAt": 1798705219508
         }
       ],
-      "updatedAt": 1798708184111
+      "updatedAt": 1798708208963
     },
     {
       "id": "lt_1796205762387",
@@ -584,9 +584,9 @@
         {
           "id": "st_1798281817775_vmxf",
           "title": "語法填空",
-          "done": true,
+          "done": false,
           "sortOrder": 8,
-          "updatedAt": 1798708180405
+          "updatedAt": 1798708208011
         },
         {
           "id": "st_1798281833775_mjov",
@@ -736,7 +736,7 @@
           "updatedAt": 1798281834373
         }
       ],
-      "updatedAt": 1798708204945
+      "updatedAt": 1798708208011
     },
     {
       "id": "lt_1796206146425",
@@ -3659,14 +3659,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 2,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798705218596_9oce",
         "originDate": "2026-12-31",
         "originTaskId": "dt_1798705221938_n4qv",
-        "updatedAt": 1798708181216,
-        "completedOnDate": "2026-12-31"
+        "updatedAt": 1798708208963
       },
       {
         "id": "dt_1798705267932_4hjc",
@@ -3675,14 +3674,13 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": true,
+        "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798281817775_vmxf",
         "originDate": "2026-12-31",
         "originTaskId": "dt_1798705267932_4hjc",
-        "updatedAt": 1798708180405,
-        "completedOnDate": "2026-12-31"
+        "updatedAt": 1798708208011
       },
       {
         "id": "dt_1798705269044_2msl",
