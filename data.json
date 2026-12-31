@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798705093774,
+  "updatedAt": 1798705145338,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -497,9 +497,15 @@
           "title": "綜合",
           "done": true,
           "updatedAt": 1798652682042
+        },
+        {
+          "id": "st_1798705142857_tt0n",
+          "title": "綜合",
+          "done": false,
+          "updatedAt": 1798705142857
         }
       ],
-      "updatedAt": 1798652682042
+      "updatedAt": 1798705142857
     },
     {
       "id": "lt_1796206133546",
@@ -3620,6 +3626,21 @@
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568827590_w7gp",
         "updatedAt": 1798705091848
+      },
+      {
+        "id": "dt_1798705142857",
+        "title": "綜合",
+        "category": "學術",
+        "priority": "high",
+        "timeSlot": "",
+        "hours": 0.5,
+        "done": false,
+        "hoursCounted": true,
+        "originDate": "2026-12-31",
+        "originTaskId": "dt_1798705142857",
+        "updatedAt": 1798705142858,
+        "longTermId": "lt_1796205762387",
+        "subtaskId": "st_1798705142857_tt0n"
       }
     ]
   },
