@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798816433356,
+  "updatedAt": 1798819814205,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -119,7 +119,7 @@
       "statusNote": "",
       "targetDate": "2027-01-16",
       "progress": 65,
-      "updatedAt": 1798798947141
+      "updatedAt": 1798819813827
     }
   ],
   "keyDates": [
@@ -350,11 +350,11 @@
         {
           "id": "st_1798794594452_8ejw",
           "title": "病句",
-          "done": false,
-          "updatedAt": 1798794594452
+          "done": true,
+          "updatedAt": 1798819730983
         }
       ],
-      "updatedAt": 1798816431595
+      "updatedAt": 1798819730983
     },
     {
       "id": "lt_1796205762387",
@@ -3837,13 +3837,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "originDate": "2027-01-01",
         "originTaskId": "dt_1798794594451",
-        "updatedAt": 1798794594452,
+        "updatedAt": 1798819730983,
         "longTermId": "lt_1796205528542",
-        "subtaskId": "st_1798794594452_8ejw"
+        "subtaskId": "st_1798794594452_8ejw",
+        "completedOnDate": "2027-01-01"
       }
     ]
   },
@@ -4308,6 +4309,15 @@
       "energy": 5,
       "reflection": "全新一年！運氣MAX！",
       "updatedAt": 1798798842658
+    },
+    "2027-01-02": {
+      "bedtime": "23:30",
+      "waketime": "07:00",
+      "sleepHours": 7.5,
+      "sleepQuality": "良好",
+      "mood": "專注充實",
+      "energy": 4,
+      "reflection": ""
     }
   }
 }
