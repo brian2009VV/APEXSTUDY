@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798794596436,
+  "updatedAt": 1798794605889,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -572,7 +572,7 @@
           "title": "七選五",
           "done": false,
           "sortOrder": 5,
-          "updatedAt": 1798731840560
+          "updatedAt": 1798794603934
         },
         {
           "id": "st_1798281804487_mtp9",
@@ -764,7 +764,7 @@
           "updatedAt": 1798731840560
         }
       ],
-      "updatedAt": 1798731840561
+      "updatedAt": 1798794603934
     },
     {
       "id": "lt_1796206146425",
@@ -3801,14 +3801,14 @@
         "category": "學術",
         "priority": "high",
         "timeSlot": "",
-        "hours": 1,
+        "hours": 0.5,
         "done": false,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798731839958_9330",
         "originDate": "2027-01-01",
         "originTaskId": "dt_1798794567037_ywhi",
-        "updatedAt": 1798794567037
+        "updatedAt": 1798794603933
       },
       {
         "id": "dt_1798794567804_fwjm",
