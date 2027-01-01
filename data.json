@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798798845518,
+  "updatedAt": 1798798864963,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -549,9 +549,9 @@
         {
           "id": "st_1798212457857_9n89",
           "title": "高考英文詞匯",
-          "done": false,
+          "done": true,
           "sortOrder": 2,
-          "updatedAt": 1798731840560
+          "updatedAt": 1798798863502
         },
         {
           "id": "st_1798708326608_la5x",
@@ -764,7 +764,7 @@
           "updatedAt": 1798731840560
         }
       ],
-      "updatedAt": 1798798838818
+      "updatedAt": 1798798863502
     },
     {
       "id": "lt_1796206146425",
@@ -3157,13 +3157,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798731840561
+        "updatedAt": 1798798863502,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_1798339567530",
@@ -3268,13 +3269,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798731840561
+        "updatedAt": 1798798863502,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_cp_1798461934427_7_6",
@@ -3363,13 +3365,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798731840561
+        "updatedAt": 1798798863502,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_cp_1798557550893_5_6",
@@ -3427,13 +3430,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798731840561
+        "updatedAt": 1798798863502,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_1798568810995_8nmh",
@@ -3585,13 +3589,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798731840561
+        "updatedAt": 1798798863502,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_cp_1798705091848_3_2",
@@ -3742,13 +3747,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796206133546",
         "subtaskId": "st_1798212457857_9n89",
         "originDate": "2026-12-27",
         "originTaskId": "dt_1798339540693_4vxd",
-        "updatedAt": 1798794553874
+        "updatedAt": 1798798863502,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_cp_1798794553874_3_2",
