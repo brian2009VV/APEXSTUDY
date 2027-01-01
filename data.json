@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798819816678,
+  "updatedAt": 1798819829432,
   "deletedIds": {
     "lt_1796049023139": 1796274681654,
     "lt_1796048887187": 1796274683138,
@@ -196,9 +196,9 @@
         {
           "id": "st_1798565973616_ketu",
           "title": "標點符號",
-          "done": false,
+          "done": true,
           "sortOrder": 8,
-          "updatedAt": 1798729017135
+          "updatedAt": 1798819827431
         },
         {
           "id": "st_1798566139164_ihff",
@@ -354,7 +354,7 @@
           "updatedAt": 1798819730983
         }
       ],
-      "updatedAt": 1798819730983
+      "updatedAt": 1798819827431
     },
     {
       "id": "lt_1796205762387",
@@ -3490,13 +3490,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565973616_ketu",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568815455_rvmo",
-        "updatedAt": 1798729017135
+        "updatedAt": 1798819827431,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_1798568822945_hnyk",
@@ -3633,13 +3634,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
-        "hoursCounted": true,
+        "done": true,
+        "hoursCounted": false,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565973616_ketu",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568815455_rvmo",
-        "updatedAt": 1798729017135
+        "updatedAt": 1798819827431,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_cp_1798705091848_6_8",
@@ -3775,13 +3777,14 @@
         "priority": "high",
         "timeSlot": "",
         "hours": 1,
-        "done": false,
+        "done": true,
         "hoursCounted": true,
         "longTermId": "lt_1796205528542",
         "subtaskId": "st_1798565973616_ketu",
         "originDate": "2026-12-30",
         "originTaskId": "dt_1798568815455_rvmo",
-        "updatedAt": 1798794553874
+        "updatedAt": 1798819827431,
+        "completedOnDate": "2027-01-01"
       },
       {
         "id": "dt_cp_1798794553874_5_7",
